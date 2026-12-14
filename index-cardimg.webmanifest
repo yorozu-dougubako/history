@@ -1,0 +1,25 @@
+{
+ "name": "歴史系ツール集（カード背景・試作）",
+ "short_name": "歴史系ツール集（カード背景・",
+ "lang": "ja",
+ "start_url": "./index-cardimg.html",
+ "scope": "./",
+ "id": "./index-cardimg.html",
+ "display": "standalone",
+ "background_color": "#12283f",
+ "theme_color": "#12283f",
+ "icons": [
+  {
+   "src": "app-icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "app-icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}
