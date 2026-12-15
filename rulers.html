@@ -108,6 +108,23 @@ a{color:#dcbf85}
 .sitebar a:hover{color:var(--gold-bright)}
 .sitebar .sb-name{font-family:var(--serif);font-weight:600;letter-spacing:.06em}
 .sitebar .sb-tool{color:#9c937c;font-size:13px;letter-spacing:.05em}
+
+/* ===== 2026-12-15 品質改善 ===== */
+:focus-visible{outline:3px solid var(--gold-bright);outline-offset:2px}
+.year-steps,.search-filters,.recent-searches{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.year-steps button,.recent-searches button{background:rgba(255,255,255,.03);border:1px solid rgba(201,164,92,.35);border-radius:999px;color:var(--ink);padding:7px 12px;cursor:pointer;font:inherit;font-size:13px}
+.year-steps button:hover,.recent-searches button:hover{border-color:var(--gold)}
+.search-filters label{font-size:12.5px;color:#bfb498}
+.search-filters select,.search-filters input{padding:9px;border:1px solid rgba(201,164,92,.35);border-radius:6px;background:#0a1524;color:var(--ink);font:inherit;font-size:14px}
+html[data-color="aka"] .search-filters select,html[data-color="aka"] .search-filters input{background:#1e070c}
+.cluster-pin{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:rgba(10,21,36,.92);border:2px solid var(--gold);color:#f2ead2;font-weight:800;box-shadow:0 3px 10px rgba(0,0,0,.55)}
+.detail-extra{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.detail-extra h3{margin:12px 0 6px;font-family:var(--serif);font-size:15px;color:#f0e7cf}
+.timeline{margin:0;padding-left:20px}.timeline li{margin:2px 0}
+.mini-list{display:flex;flex-wrap:wrap;gap:6px}.mini-list button{background:rgba(255,255,255,.03);border:1px solid rgba(201,164,92,.3);border-radius:999px;color:var(--ink);padding:6px 10px;cursor:pointer;font:inherit;font-size:13px}
+.source-note{font-size:12.5px;color:var(--mut);border:1px dashed rgba(201,164,92,.4);border-radius:6px;padding:9px 11px;margin-top:12px}
+@media(max-width:640px){.sitebar .sb-in{flex-wrap:wrap;justify-content:flex-start}.sitebar .sb-name,.sitebar .sb-tool{white-space:nowrap}.sitebar .sb-in>*{flex:0 0 auto}}
+@media(prefers-reduced-motion:reduce){.pin-pulse{animation:none}}
 </style>
 <style id="rulers-color-style">
 /* ===== 統治者ページ専用 配色切替（紺金／赤金） ===== */
@@ -201,7 +218,7 @@ gtag('config', 'G-QQ4435VBMK');
 
   <div class="card intro-card">
     <h2>この名鑑について</h2>
-    <p>歴史の年表は、戦争や条約といった出来事の列として読まれることが多い。けれども、どの出来事の背後にも、その時代に国を治めていた人物がいる。このページは、紀元前3100年頃の古代エジプトのファラオ、ナルメルから現代まで、世界各地の皇帝・王・スルタン・大統領・首相・総書記など8,961人を収録し、「その年、世界を治めていたのは誰か」を世界地図の上で確かめられるようにした名鑑である。</p>
+    <p>歴史の年表は、戦争や条約といった出来事の列として読まれることが多い。けれども、どの出来事の背後にも、その時代に国を治めていた人物がいる。このページは、紀元前3100年頃の古代エジプトのファラオ、ナルメルから現代まで、世界各地の皇帝・王・スルタン・大統領・首相・総書記など8,944人を収録し、「その年、世界を治めていたのは誰か」を世界地図の上で確かめられるようにした名鑑である。</p>
     <p>歴史上の人物は、誰も一人では存在しません。統治者ならなおのことです。王位は親から子へ継がれ、婚姻は国と国を結び、家系の広がりがそのまま勢力の広がりになりました。その繋がりが見えたとき、歴史は点の集まりから一本の流れに変わります。このサイトは、歴史上の人物を一人ずつ紹介する名鑑ではなく、人物同士の繋がりを辿るための名鑑です。このページでは、家系や配偶者・兄弟姉妹の名前からも検索でき、在位の重なりを通じて同時代の統治者同士の関係をたどれます。</p>
     <p>年代を選ぶと、その年に在位・在職していた統治者が顔写真つきのピンで地図に並び、当時のおおよその国境も重なって表示される。点の集まりとして眺めていた世界史が、「同時代に、別の大陸で、別の王が治めていた」という実感に変わるはずだ。気になる人物から出発して、繋がりをたどる散歩を楽しんでください。まずは下の年代と地域の操作から、気になる時代へ移動してみてほしい。</p>
     <p>名鑑の読み方をまとめた解説記事「<a href="guide-rulers.html">統治者名鑑の読み方・見どころ</a>」も用意しています。名前・年代・地図の三つの入り口と、死因・最期や親族を辿る楽しみ方を案内しています。</p>
@@ -220,15 +237,19 @@ gtag('config', 'G-QQ4435VBMK');
       <input type="number" id="yearInput" value="1500" step="1" aria-label="任意の年">
       <button type="button" class="btn" id="yearBtn">表示</button>
     </div>
+    <div class="year-steps" aria-label="年代を前後へ移動">
+      <button type="button" data-year-step="-100">−100年</button><button type="button" data-year-step="-10">−10年</button><button type="button" data-year-step="-1">−1年</button><button type="button" data-year-step="1">＋1年</button><button type="button" data-year-step="10">＋10年</button><button type="button" data-year-step="100">＋100年</button>
+    </div>
+    <p class="note">紀元0年はありません。0を入力した場合は紀元前1年として扱います。</p>
     <label class="flabel">地域（同じ地図のまま拡大します）</label>
     <div class="seg" id="regionSeg">
-      <button type="button" data-region="world" class="on">世界</button>
-      <button type="button" data-region="eastasia">東アジア</button>
-      <button type="button" data-region="europe">ヨーロッパ</button>
-      <button type="button" data-region="mideast">中東・アフリカ</button>
-      <button type="button" data-region="namerica">北アメリカ</button>
-      <button type="button" data-region="samerica">南アメリカ</button>
-      <button type="button" data-region="oceania">オセアニア</button>
+      <button type="button" data-region="world" class="on" aria-pressed="true">世界</button>
+      <button type="button" data-region="eastasia" aria-pressed="false">東アジア</button>
+      <button type="button" data-region="europe" aria-pressed="false">ヨーロッパ</button>
+      <button type="button" data-region="mideast" aria-pressed="false">中東・アフリカ</button>
+      <button type="button" data-region="namerica" aria-pressed="false">北アメリカ</button>
+      <button type="button" data-region="samerica" aria-pressed="false">南アメリカ</button>
+      <button type="button" data-region="oceania" aria-pressed="false">オセアニア</button>
     </div>
   </div>
 
@@ -239,19 +260,25 @@ gtag('config', 'G-QQ4435VBMK');
       <input type="search" id="searchInput" placeholder="例：織田信長、フランス、ハプスブルク家、仏教、2月13日" aria-label="統治者・国名で検索" style="flex:1;min-width:200px">
       <button type="button" class="btn" id="searchClear" style="display:none">クリア</button>
     </div>
+    <div class="search-filters">
+      <label>対象 <select id="searchScope" aria-label="検索対象"><option value="all">すべて</option><option value="person">人物</option><option value="polity">国・王朝</option><option value="house">家系</option><option value="religion">宗教</option><option value="family">親族名</option></select></label>
+      <label>分類 <select id="searchKind" aria-label="分類"><option value="">すべて</option><option value="王族">王族</option><option value="政治家">政治家</option></select></label>
+      <label>在位年 <input type="number" id="searchYear" placeholder="例：1500" style="width:110px" aria-label="在位年で絞り込み"></label>
+    </div>
+    <div class="recent-searches" id="recentSearches" aria-label="最近の検索"></div>
     <div class="search-results" id="searchResults" style="display:none"></div>
-    <p class="note" id="searchNote" style="display:none;margin:8px 0 0"></p>
+    <p class="note" id="searchNote" style="display:none;margin:8px 0 0" aria-live="polite"></p>
   </div>
 
   <div class="card">
     <h2 id="mapTitle">1500年ごろの世界の統治者</h2>
-    <div class="mapbox"><div id="map"></div></div>
+    <div class="mapbox"><div id="map" role="application" aria-label="統治者の世界地図。ピンを選ぶと詳細を表示します"></div></div>
     <p class="note" id="snapNote" style="margin:8px 0 0">国境データを読み込んでいます…</p>
   </div>
 
   <div class="card" id="detailCard">
     <h2>統治者の詳細</h2>
-    <div id="detailBody"><p class="note">地図のピン、または下の一覧をタップすると、ここに詳細を表示します。</p></div>
+    <div id="detailBody" aria-live="polite"><p class="note">地図のピン、または下の一覧をタップすると、ここに詳細を表示します。</p></div>
   </div>
 
   <div class="card">
@@ -263,7 +290,7 @@ gtag('config', 'G-QQ4435VBMK');
   <section class="card reading-card">
     <h2>この名鑑が集めたもの</h2>
     <p>収録対象は、王や皇帝だけではない。ファラオやスルタンのような古代・中世の君主から、近現代の大統領・首相・総書記まで、「ある時点で国やそれに準ずる政治共同体を治めていた人物」を幅広く集めている。対象となる国や王朝などのまとまりは734種類にのぼり、なかでも日本の統治者が1,358人と最も多い。これは天皇をはじめとする歴代の統治者を細かく収録しているためで、次いでワラキア公国やモルダヴィア公国、ローマ帝国、ビザンツ帝国などが続く。在位の始まりは紀元前3100年頃までさかのぼり、現代の在職者までが一つのデータに連なっている。</p>
-    <p>一人ひとりについて用意しているのは、名前と英語名、肩書き、国・王朝、在位・在職期間を基本に、資料で確認できた場合の家系、生没年と出身地・没地、宗教、家族関係、死因や最期などである。肖像画像がある人は3,863人、Wikipediaへのリンクがある人は8,447人で、画像がない人は名前の頭文字をピンに表示している。情報の量には人物によって大きな差があるが、その差は資料の残り方の差でもある。古代の王では在位期間すら諸説ある一方、近現代の指導者では生年月日まで正確に分かる、といった違いを、そのまま受け取ってほしい。</p>
+    <p>一人ひとりについて用意しているのは、名前と英語名、肩書き、国・王朝、在位・在職期間を基本に、資料で確認できた場合の家系、生没年と出身地・没地、宗教、家族関係、死因や最期などである。肖像画像がある人は3,850人、Wikipediaへのリンクがある人は8,436人で、画像がない人は名前の頭文字をピンに表示している。情報の量には人物によって大きな差があるが、その差は資料の残り方の差でもある。古代の王では在位期間すら諸説ある一方、近現代の指導者では生年月日まで正確に分かる、といった違いを、そのまま受け取ってほしい。</p>
     <h3>データの出典と、「不明」をそのまま出す方針</h3>
     <p>データはWikidataや日本語版Wikipediaをはじめとする公開資料に基づいて収集・整理している。肖像画像はWikipediaおよびWikimedia Commonsのものを使用し、各画像のライセンスは詳細画面の出典リンクから確認できる。国境はHistorical Basemapsの歴史地図データに基づき、選んだ年に最も近い時点のスナップショットを表示している。分からない項目は推測で埋めず、「不明」と正直に表示するのがこのサイト全体の方針である。たとえば古代の統治者では、死因について「死因は不明（資料に確かな記録なし）」と明記している場合がある。分からないことを分からないと書くのは、名鑑としての誠実さだと考えている。</p>
     <h3>ページの使い方</h3>
@@ -338,16 +365,17 @@ var landData = null, borderData = null;
 var borderCache = {};
 var map = null, landLayer = null, borderLayer = null, markerLayer = null;
 
+function normalizeYear(y){ y = Math.round(y); return y === 0 ? -1 : y; }
 function fmtYear(y){
+  y = normalizeYear(y);
   if (y < 0) return "紀元前" + (-y) + "年";
-  if (y === 0) return "紀元前1年";
   return y + "年";
 }
 function fmtDate(s, y){
   if (!s) return fmtYear(y);
   var m = /^(-?\d+)-(\d{2})-(\d{2})$/.exec(s);
   if (!m) return fmtYear(y);
-  var yr = parseInt(m[1], 10);
+  var yr = normalizeYear(parseInt(m[1], 10));
   var ys = yr < 0 ? "紀元前" + (-yr) + "年" : yr + "年";
   return ys + parseInt(m[2], 10) + "月" + parseInt(m[3], 10) + "日";
 }
@@ -410,6 +438,7 @@ function initMap(){
   }
   if (borderData) setBorders(borderData);
   applyMapTheme();
+  map.on("zoomend", renderMarkers);
 }
 function pinLatLng(r, j){
   if (!j) return [r.lat, r.lng];
@@ -420,8 +449,9 @@ function pinIcon(r, isSel){
   var pal = palette();
   var size = isSel ? 54 : 36;
   var letter = '<span class="pin-letter" style="background:hsl(' + hashHue(r.polity + r.name) + ',45%,52%)">' + esc(r.name.charAt(0)) + '</span>';
-  var face = r.img
-    ? letter + '<img class="pin-img" src="' + esc(r.img) + '" alt="" onerror="this.remove()">'
+  var pinImg = safeUrl(r.img, true);
+  var face = pinImg
+    ? letter + '<img class="pin-img" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="' + esc(pinImg) + '" alt="" onerror="this.remove()">'
     : letter;
   var html = '<div class="pin' + (isSel ? ' sel' : '') + '">' +
     (isSel ? '<span class="pin-pulse" style="border-color:' + pal.sel + '"></span>' : '') +
@@ -433,25 +463,58 @@ function renderMarkers(){
   if (!map || !markerLayer) return;
   markerLayer.clearLayers();
   var list = currentRulers();
-  var groups = {}, order = [];
+  var buckets = {}, order = [];
   list.forEach(function(r){
-    var k = r.lat.toFixed(2) + "," + r.lng.toFixed(2);
-    if (!groups[k]){ groups[k] = []; order.push(k); }
-    groups[k].push(r);
+    if (state.selected === r){ order.push([r]); return; }
+    var pt;
+    try{ pt = map.latLngToContainerPoint([r.lat, r.lng]); }catch(e){ pt = {x:r.lng*10,y:r.lat*10}; }
+    var k = Math.floor(pt.x / 72) + ":" + Math.floor(pt.y / 72);
+    if (!buckets[k]){ buckets[k] = []; order.push(buckets[k]); }
+    buckets[k].push(r);
   });
-  order.forEach(function(k){
-    groups[k].forEach(function(r, j){
-      var isSel = state.selected === r;
-      var mk = L.marker(pinLatLng(r, j), { icon: pinIcon(r, isSel), zIndexOffset: isSel ? 1000 : 0, keyboard: false });
+  order.forEach(function(group){
+    if (group.length === 1){
+      var r = group[0], isSel = state.selected === r;
+      var mk = L.marker([r.lat, r.lng], { icon: pinIcon(r, isSel), zIndexOffset: isSel ? 1000 : 0, keyboard: true, title: r.name + "（" + r.polity + "）" });
       mk.on("click", function(){ selectRuler(r); });
       mk.addTo(markerLayer);
+      return;
+    }
+    var lat = group.reduce(function(s,x){return s+x.lat;},0)/group.length;
+    var lng = group.reduce(function(s,x){return s+x.lng;},0)/group.length;
+    var icon = L.divIcon({className:"pin-wrap",html:'<div class="cluster-pin" aria-label="'+group.length+'人の統治者">'+group.length+'</div>',iconSize:[44,44],iconAnchor:[22,22]});
+    var cmk = L.marker([lat,lng],{icon:icon,keyboard:true,title:group.length+"人の統治者（選ぶと拡大、または一覧表示）"});
+    cmk.on("click",function(){
+      var samePlace = group.every(function(x){return x.lat===group[0].lat && x.lng===group[0].lng;});
+      if (!samePlace && map.getZoom() < 7){ map.flyTo([lat,lng],Math.min(7,map.getZoom()+2),{duration:0.6}); return; }
+      showClusterChoices(group);
     });
+    cmk.addTo(markerLayer);
   });
 }
+function showClusterChoices(group){
+  var body=document.getElementById("detailBody");
+  body.innerHTML='<h3 style="margin:0 0 8px">この付近の統治者（'+group.length+'人）</h3><div class="mini-list"></div>';
+  var box=body.querySelector(".mini-list");
+  group.slice().sort(function(a,b){return a.polity.localeCompare(b.polity,"ja")||a.name.localeCompare(b.name,"ja");}).forEach(function(r){
+    var b=document.createElement("button"); b.type="button"; b.textContent=r.name+"（"+r.polity+"）";
+    b.addEventListener("click",function(){selectRuler(r);});
+    box.appendChild(b);
+  });
+  document.getElementById("detailCard").scrollIntoView({behavior:"smooth",block:"center"});
+}
+
 function esc(s){
   return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
     return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
   });
+}
+function safeUrl(u, imageOnly){
+  try{
+    var url = new URL(String(u || ""), location.href);
+    if (url.protocol === "https:" || (!imageOnly && url.protocol === "http:")) return url.href;
+  }catch(e){}
+  return "";
 }
 /* ===== 詳細パネルの親族リンク（名簿内の親族をリンク化し、クリックでその人物へジャンプ） =====
    家系図ページ genealogy.html の relList（親族名ボタン→focusPerson でジャンプ）と同じ流儀で、
@@ -546,11 +609,36 @@ function relFieldHTML(owner, value){
     return '<button type="button" class="rel-link" data-rel-idx="' + idx + '">' + esc(seg) + '</button>';
   }).join("、");
 }
+
+function rulerButton(r,label){
+  return '<button type="button" class="mini-ruler" data-ruler-idx="'+RULERS.indexOf(r)+'">'+esc(label||r.name)+'</button>';
+}
+function detailExtraHTML(r){
+  var events=[];
+  if(r.birth)events.push([relYearOf(r.birth),"誕生："+fmtBirth(r.birth)]);
+  events.push([r.start,"即位・就任："+fmtDate(r.sd,r.start)]);
+  events.push([r.end,(r.end>=2026&&!r.ed?"現在も在位・在職":"退位・退任："+fmtDate(r.ed,r.end))]);
+  if(r.death&&r.fate!=="存命")events.push([relYearOf(r.death),"死亡："+fmtBirth(r.death)]);
+  events.sort(function(a,b){return (a[0]==null?9999:a[0])-(b[0]==null?9999:b[0]);});
+  var same=RULERS.filter(function(x){return x!==r&&x.polity===r.polity;}).sort(function(a,b){return a.start-b.start||a.end-b.end;});
+  var prev=null,next=null;
+  same.forEach(function(x){ if(x.end<=r.start&&(!prev||x.end>prev.end))prev=x; if(x.start>=r.end&&(!next||x.start<next.start))next=x; });
+  var contemporary=RULERS.filter(function(x){return x!==r&&x.polity!==r.polity&&x.start<=r.end&&x.end>=r.start;})
+    .sort(function(a,b){return a.polity.localeCompare(b.polity,"ja")||a.name.localeCompare(b.name,"ja");}).slice(0,24);
+  var uncertain=/諸説|不明|推定|頃/.test([r.birth,r.death,r.fate,r.note].join(" "));
+  var html='<div class="detail-extra"><h3>生涯年表</h3><ol class="timeline">'+events.map(function(e){return '<li>'+esc(e[1])+'</li>';}).join("")+'</ol>';
+  html+='<h3>同じ国・王朝の継承</h3><div class="mini-list">'+(prev?rulerButton(prev,"前任候補："+prev.name):'<span class="note">前任候補は収録データにありません</span>')+(next?rulerButton(next,"後継候補："+next.name):'<span class="note">後継候補は収録データにありません</span>')+'</div>';
+  html+='<p class="note">継承候補は同じ国・王朝名の中で在位期間が前後する人物を機械的に示したもので、正式な継承関係を断定するものではありません。共同統治・摂政・名目上の統治者と実権者は、肩書きと出典で確認してください。</p>';
+  if(contemporary.length)html+='<h3>同時代の他国の統治者</h3><div class="mini-list">'+contemporary.map(function(x){return rulerButton(x,x.name+"（"+x.polity+"）");}).join("")+'</div>';
+  html+='<div class="source-note"><b>出典と確度：</b>この名鑑は項目ごとの出典までは保持していません。生没年・在位・親族関係・死因は、上のWikipediaリンクと画像出典から確認してください。'+(uncertain?'この人物の情報には「諸説あり」「不明」「推定」など不確実さを示す記述が含まれます。確定情報として扱わないでください。':'不確実さを示す語は検出されませんでしたが、それだけで確定情報とは限りません。')+'</div></div>';
+  return html;
+}
 function selectRuler(r){
   state.selected = r;
-  var face = r.img
-    ? '<img src="' + esc(r.img) + '" alt="' + esc(r.name) + 'の肖像">'
-    : '<div class="dph" style="background:hsl(' + hashHue(r.polity + r.name) + ',45%,52%)">' + esc(r.name.charAt(0)) + '</div>';
+  var detailImg = safeUrl(r.img, true);
+  var face = detailImg
+    ? '<img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="' + esc(detailImg) + '" alt="' + esc(r.name) + 'の肖像">'
+    : '<div class="dph" role="img" aria-label="肖像画像なし" style="background:hsl(' + hashHue(r.polity + r.name) + ',45%,52%)">' + esc(r.name.charAt(0)) + '</div>';
   document.getElementById("detailBody").innerHTML =
     '<div class="detail"><div class="dface">' + face + '</div><div class="dinfo">' +
     '<div class="dname">' + esc(r.name) + '<span class="den">' + esc(r.nameEn) + '</span></div>' +
@@ -572,15 +660,18 @@ function selectRuler(r){
     '<div class="drow"><b>没地：</b>' + esc(r.deathplace || '不明') + '</div>' +
     '<div class="drow"><b>享年：</b>' + (r.fate === '存命' ? '存命' : (r.age != null ? esc(String(r.age)) + '歳' : '不明')) + '</div>' +
     '<div class="drow"><b>死因・最期：</b>' + esc(r.fate || '不明') + '</div>' +
-    (r.wiki ? '<div class="drow"><b>Wikipedia：</b><a href="' + esc(r.wiki) + '" target="_blank" rel="noopener">Wikipediaで見る</a></div>' : '') +
-    (r.cp ? '<div class="drow"><b>画像：</b>' + (r.ca ? esc(r.ca) + ' ' : '') + (r.cl ? (r.clu ? '<a href="' + esc(r.clu) + '" target="_blank" rel="noopener">' + esc(r.cl) + '</a>' : esc(r.cl)) + ' ' : '') + '／出典：<a href="' + esc(r.cp) + '" target="_blank" rel="noopener">' + (r.cp.indexOf('commons') >= 0 ? 'Wikimedia Commons' : 'Wikipedia') + '</a></div>' : '') +
-    (r.note ? '<p class="dnote">' + esc(r.note) + '</p>' : '') +
+    (safeUrl(r.wiki) ? '<div class="drow"><b>Wikipedia：</b><a href="' + esc(safeUrl(r.wiki)) + '" target="_blank" rel="noopener">Wikipediaで見る</a></div>' : '') +
+    (safeUrl(r.cp) ? '<div class="drow"><b>画像：</b>' + (r.ca ? esc(r.ca) + ' ' : '') + (r.cl ? (safeUrl(r.clu) ? '<a href="' + esc(safeUrl(r.clu)) + '" target="_blank" rel="noopener">' + esc(r.cl) + '</a>' : esc(r.cl)) + ' ' : '') + '／出典：<a href="' + esc(safeUrl(r.cp)) + '" target="_blank" rel="noopener">' + (r.cp.indexOf('commons') >= 0 ? 'Wikimedia Commons' : 'Wikipedia') + '</a></div>' : '') +
+    (r.note ? '<p class="dnote">' + esc(r.note) + '</p>' : '') + detailExtraHTML(r) +
     '</div></div>';
+  document.querySelectorAll("#detailBody .mini-ruler").forEach(function(b){
+    b.addEventListener("click", function(){ jumpToRuler(RULERS[parseInt(b.dataset.rulerIdx, 10)]); });
+  });
   document.querySelectorAll("#detailBody .rel-link").forEach(function(b){
     b.addEventListener("click", function(){ jumpToRuler(RULERS[parseInt(b.dataset.relIdx, 10)]); });
   });
   document.querySelectorAll(".ruler-item").forEach(function(it){
-    it.classList.toggle("sel", it._ruler === r);
+    var on = it._ruler === r; it.classList.toggle("sel", on); if(on) it.setAttribute("aria-current","true"); else it.removeAttribute("aria-current");
   });
   renderMarkers();
 }
@@ -612,7 +703,7 @@ function renderList(){
 function loadBorders(y){
   state.snapYear = y;
   var noteEl = document.getElementById("snapNote");
-  noteEl.textContent = "国境は" + fmtYear(y) + "時点のデータ（おおよそ）です。当時の国境を正確に再現したものではありません。";
+  noteEl.textContent = "選択年：" + fmtYear(state.year) + "／表示する国境：" + fmtYear(y) + "時点の近似データです" + (y!==state.year ? "（選択年そのものの国境ではありません）" : "") + "。推定境界・係争地・支配範囲の細部は確定した国境として扱わないでください。";
   if (borderCache[y]){ setBorders(borderCache[y]); return; }
   fetch("borders/world_" + y + ".geojson").then(function(res){ return res.json(); }).then(function(j){
     borderCache[y] = j;
@@ -625,7 +716,7 @@ function loadBorders(y){
 }
 function applyYear(y){
   if (isNaN(y)) return;
-  y = Math.max(-3200, Math.min(2026, Math.round(y)));
+  y = normalizeYear(Math.max(-3200, Math.min(2026, Math.round(y))));
   state.year = y;
   state.selected = null;
   document.getElementById("detailBody").innerHTML = '<p class="note">地図のピン、または下の一覧をタップすると、ここに詳細を表示します。</p>';
@@ -645,15 +736,30 @@ document.getElementById("yearBtn").addEventListener("click", function(){
 document.getElementById("yearInput").addEventListener("keydown", function(e){
   if (e.key === "Enter") applyYear(parseInt(this.value, 10));
 });
+document.querySelectorAll("[data-year-step]").forEach(function(b){
+  b.addEventListener("click",function(){
+    var y=state.year+parseInt(b.dataset.yearStep,10);
+    if(state.year<0&&y>=0)y+=1; if(state.year>0&&y<=0)y-=1;
+    applyYear(y);
+  });
+});
 document.querySelectorAll("#regionSeg button").forEach(function(b){
   b.addEventListener("click", function(){
-    document.querySelectorAll("#regionSeg button").forEach(function(x){ x.classList.remove("on"); });
-    b.classList.add("on");
+    document.querySelectorAll("#regionSeg button").forEach(function(x){ x.classList.remove("on"); x.setAttribute("aria-pressed","false"); });
+    b.classList.add("on"); b.setAttribute("aria-pressed","true");
     state.region = b.dataset.region;
     if (map) map.flyToBounds(REGION_BOUNDS[state.region], { duration: 0.8 });
   });
 });
-function normStr(s){ return String(s == null ? "" : s).toLowerCase().replace(/\s+/g, ""); }
+var OLD_KANJI={"國":"国","舊":"旧","澤":"沢","廣":"広","應":"応","德":"徳","惠":"恵","龍":"竜","齊":"斉","齋":"斎","邊":"辺","邉":"辺","濱":"浜","嶋":"島","﨑":"崎","髙":"高","神":"神","敎":"教","佛":"仏","圓":"円","萬":"万","與":"与","專":"専","將":"将","戰":"戦","爭":"争","條":"条","禮":"礼","樂":"楽","藥":"薬","醫":"医","鐵":"鉄","鑄":"鋳","鑛":"鉱","鹽":"塩","壓":"圧","圍":"囲","圖":"図","團":"団","圓":"円","壞":"壊","壤":"壌","壯":"壮","奧":"奥","奬":"奨","孃":"嬢","寢":"寝","專":"専","屆":"届","屬":"属","峯":"峰","巖":"岩","帶":"帯","廣":"広","廳":"庁","彈":"弾","彌":"弥","德":"徳","徵":"徴","恆":"恒","惠":"恵","惡":"悪","應":"応","懷":"懐","戰":"戦","戲":"戯","戶":"戸","拂":"払","拜":"拝","擇":"択","擔":"担","據":"拠","擴":"拡","攝":"摂","收":"収","敍":"叙","敎":"教","數":"数","齋":"斎","斷":"断","旣":"既","晚":"晩","曆":"暦","條":"条","榮":"栄","樂":"楽","樣":"様","樞":"枢","權":"権","歡":"歓","步":"歩","歷":"歴","歸":"帰","殘":"残","殼":"殻","每":"毎","氣":"気","沒":"没","淚":"涙","淨":"浄","渴":"渇","濟":"済","涉":"渉","澀":"渋","澤":"沢","濕":"湿","濱":"浜","灣":"湾","燒":"焼","營":"営","爭":"争","爲":"為","爺":"爺","狀":"状","獨":"独","獸":"獣","獻":"献","畫":"画","當":"当","疊":"畳","發":"発","盜":"盗","盡":"尽","眞":"真","硏":"研","碎":"砕","祕":"秘","稱":"称","稻":"稲","竊":"窃","競":"競","絲":"糸","經":"経","總":"総","緣":"縁","繩":"縄","纖":"繊","缺":"欠","罐":"缶","聽":"聴","肅":"粛","腦":"脳","膽":"胆","舊":"旧","莊":"荘","萬":"万","藏":"蔵","藝":"芸","藥":"薬","處":"処","號":"号","蠶":"蚕","衞":"衛","裝":"装","覽":"覧","觀":"観","觸":"触","譯":"訳","證":"証","譯":"訳","讀":"読","讓":"譲","豐":"豊","賴":"頼","贊":"賛","轉":"転","輕":"軽","辭":"辞","辯":"弁","遞":"逓","遲":"遅","邊":"辺","鄕":"郷","醉":"酔","醫":"医","釋":"釈","錄":"録","錢":"銭","鐵":"鉄","鑄":"鋳","鑛":"鉱","長":"長","門":"門","關":"関","陷":"陥","險":"険","隨":"随","隱":"隠","雙":"双","雜":"雑","靈":"霊","靜":"静","顯":"顕","風":"風","飮":"飲","餘":"余","驛":"駅","驗":"験","髓":"髄","體":"体","髮":"髪","鬥":"闘","鹽":"塩","麗":"麗","麥":"麦","點":"点","黨":"党","齊":"斉","龍":"竜"};
+function normStr(s){
+  var out=String(s==null?"":s).normalize("NFKC").toLowerCase().replace(/\s+/g,"");
+  out=out.replace(/[ァ-ヶ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0x60);});
+  out=out.replace(/[ー－―]/g,"").replace(/づ/g,"ず").replace(/ぢ/g,"じ").replace(/を/g,"お");
+  out=out.split("").map(function(c){return OLD_KANJI[c]||c;}).join("");
+  try{out=out.normalize("NFD").replace(/[\u0300-\u036f]/g,"");}catch(e){}
+  return out;
+}
 function fmtBirth(b){
   if (!b) return "";
   var s = String(b);
@@ -661,7 +767,7 @@ function fmtBirth(b){
   s = s.replace(/（諸説あり）/g, "");
   var m = /^(-?\d+)(?:-(\d{2}))?(?:-(\d{2}))?$/.exec(s);
   if (!m) return String(b);
-  var y = parseInt(m[1], 10);
+  var y = normalizeYear(parseInt(m[1], 10));
   var out = y < 0 ? "紀元前" + (-y) + "年" : y + "年";
   if (m[2]) out += parseInt(m[2], 10) + "月";
   if (m[3]) out += parseInt(m[3], 10) + "日";
@@ -675,6 +781,13 @@ function birthKeys(b){
   if (m && m[2] && m[3]) keys.push(parseInt(m[2], 10) + "月" + parseInt(m[3], 10) + "日");
   return keys;
 }
+var SEARCH_INDEX=RULERS.map(function(r){
+  return {
+    all:normStr([r.name,r.nameEn,r.title,r.polity,r.house,r.religion,r.spouses,r.siblings,r.father,r.mother,r.children].join(" ")+" "+birthKeys(r.birth).join(" ")+" "+birthKeys(r.death).join(" ")),
+    person:normStr(r.name+" "+r.nameEn+" "+r.title), polity:normStr(r.polity), house:normStr(r.house),
+    religion:normStr(r.religion), family:normStr([r.father,r.mother,r.siblings,r.spouses,r.children].join(" "))
+  };
+});
 function jumpToRuler(r){
   applyYear(Math.max(-3200, Math.min(2026, r.start)));
   selectRuler(r);
@@ -740,7 +853,7 @@ function syncSearchUrl(raw){
   }catch(e){}
   if (q){
     document.title = q + "｜世界の歴代の統治者";
-    if (metaDesc) metaDesc.setAttribute("content", "「" + q + "」の検索結果。紀元前3100年頃から現代までの皇帝・王・大統領・首相など8,961人を収録した統治者名鑑で、在位した時代と同時代の統治者を地図で辿れます。");
+    if (metaDesc) metaDesc.setAttribute("content", "「" + q + "」の検索結果。紀元前3100年頃から現代までの皇帝・王・大統領・首相など8,944人を収録した統治者名鑑で、在位した時代と同時代の統治者を地図で辿れます。");
   }else{
     document.title = DEFAULT_TITLE;
     if (metaDesc) metaDesc.setAttribute("content", DEFAULT_DESC);
@@ -771,13 +884,14 @@ function doSearch(){
     });
     return;
   }
-  var hits = RULERS.filter(function(r){
-    return normStr(r.name).indexOf(q) >= 0 || normStr(r.nameEn).indexOf(q) >= 0 ||
-           normStr(r.polity).indexOf(q) >= 0 || normStr(r.house).indexOf(q) >= 0 ||
-           normStr(r.religion).indexOf(q) >= 0 || normStr(r.spouses).indexOf(q) >= 0 ||
-           normStr(r.siblings).indexOf(q) >= 0 ||
-           birthKeys(r.birth).some(function(k){ return normStr(k).indexOf(q) >= 0; }) ||
-           birthKeys(r.death).some(function(k){ return normStr(k).indexOf(q) >= 0; });
+  var scope=document.getElementById("searchScope").value;
+  var kind=document.getElementById("searchKind").value;
+  var yearRaw=document.getElementById("searchYear").value;
+  var yearFilter=yearRaw===""?null:normalizeYear(parseInt(yearRaw,10));
+  var hits = RULERS.filter(function(r,i){
+    if(kind&&r.kind!==kind)return false;
+    if(yearFilter!=null&&!(r.start<=yearFilter&&r.end>=yearFilter))return false;
+    return SEARCH_INDEX[i][scope].indexOf(q)>=0;
   });
   hits.sort(function(a, b){ return (a.start - b.start) || a.name.localeCompare(b.name, "ja"); });
   box.innerHTML = "";
@@ -787,9 +901,12 @@ function doSearch(){
     note.textContent = "「" + input.value + "」に一致する統治者は、収録データにありません。";
     return;
   }
-  note.textContent = hits.length + "件見つかりました。タップすると、その人の時代へ移動して詳細を表示します。";
+  var polityCount=new Set(hits.map(function(r){return r.polity;})).size;
+  var houseCount=new Set(hits.map(function(r){return r.house;}).filter(Boolean)).size;
+  var shown=Math.min(hits.length,200);
+  note.textContent = hits.length + "人・" + polityCount + "国／王朝・" + houseCount + "家系が見つかりました" + (hits.length>shown ? "（先頭"+shown+"人を表示。対象・分類・在位年で絞り込んでください）" : "") + "。タップすると、その人の時代へ移動して詳細を表示します。";
   box.style.display = "grid";
-  hits.forEach(function(r){
+  hits.slice(0,shown).forEach(function(r){
     var b = document.createElement("button");
     b.type = "button";
     b.className = "ruler-item";
@@ -808,9 +925,33 @@ function doSearch(){
 document.getElementById("searchInput").addEventListener("input", doSearch);
 document.getElementById("searchClear").addEventListener("click", function(){
   document.getElementById("searchInput").value = "";
+  document.getElementById("searchScope").value="all";
+  document.getElementById("searchKind").value="";
+  document.getElementById("searchYear").value="";
   doSearch();
   document.getElementById("searchInput").focus();
 });
+["searchScope","searchKind","searchYear"].forEach(function(id){document.getElementById(id).addEventListener("input",doSearch);});
+function renderRecentSearches(){
+  var box=document.getElementById("recentSearches"); box.innerHTML="";
+  var items=[]; try{items=JSON.parse(localStorage.getItem("rulers_recent_searches")||"[]");}catch(e){}
+  if(!items.length)return;
+  var label=document.createElement("span"); label.className="note"; label.textContent="最近の検索："; box.appendChild(label);
+  items.forEach(function(q){
+    var b=document.createElement("button"); b.type="button"; b.textContent=q;
+    b.addEventListener("click",function(){document.getElementById("searchInput").value=q;doSearch();});
+    box.appendChild(b);
+  });
+}
+document.getElementById("searchInput").addEventListener("change",function(){
+  var q=this.value.trim(); if(!q)return;
+  try{
+    var items=JSON.parse(localStorage.getItem("rulers_recent_searches")||"[]").filter(function(x){return x!==q;});
+    items.unshift(q); localStorage.setItem("rulers_recent_searches",JSON.stringify(items.slice(0,8)));
+  }catch(e){}
+  renderRecentSearches();
+});
+renderRecentSearches();
 try{
   var initialQ = new URLSearchParams(location.search).get("q");
   if (initialQ){ document.getElementById("searchInput").value = initialQ; doSearch(); }
