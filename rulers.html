@@ -112,7 +112,7 @@ a{color:#dcbf85}
 /* ===== 2026-12-15 品質改善 ===== */
 :focus-visible{outline:3px solid var(--gold-bright);outline-offset:2px}
 .year-steps,.search-filters,.recent-searches{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px}
-.year-steps button,.recent-searches button{background:rgba(255,255,255,.03);border:1px solid rgba(201,164,92,.35);border-radius:999px;color:var(--ink);padding:7px 12px;cursor:pointer;font:inherit;font-size:13px}
+.year-steps button,.recent-searches button{background:rgba(255,255,255,.03);border:1px solid rgba(201,164,92,.35);border-radius:999px;color:var(--ink);padding:7px 12px;min-height:40px;cursor:pointer;font:inherit;font-size:13px}
 .year-steps button:hover,.recent-searches button:hover{border-color:var(--gold)}
 .search-filters label{font-size:12.5px;color:#bfb498}
 .search-filters select,.search-filters input{padding:9px;border:1px solid rgba(201,164,92,.35);border-radius:6px;background:#0a1524;color:var(--ink);font:inherit;font-size:14px}
@@ -210,19 +210,11 @@ gtag('config', 'G-QQ4435VBMK');
 <header>
   <div class="wrap">
     <h1>世界の <span class="accent">歴代の統治者</span></h1>
-    <p>年代を選ぶと、その時代に世界中で国を治めていた皇帝・王・大統領・首相などを、世界地図の上に顔写真つきで表示します。当時の国境の色分けつきで、地図は自由に拡大・縮小・移動できます。</p>
+    <p>年代を選ぶと、その時代の皇帝・王・大統領・首相などが、当時の国境と一緒に世界地図へ並びます。</p>
   </div>
 </header>
 
 <div class="wrap">
-
-  <div class="card intro-card">
-    <h2>この名鑑について</h2>
-    <p>歴史の年表は、戦争や条約といった出来事の列として読まれることが多い。けれども、どの出来事の背後にも、その時代に国を治めていた人物がいる。このページは、紀元前3100年頃の古代エジプトのファラオ、ナルメルから現代まで、世界各地の皇帝・王・スルタン・大統領・首相・総書記など8,944人を収録し、「その年、世界を治めていたのは誰か」を世界地図の上で確かめられるようにした名鑑である。</p>
-    <p>歴史上の人物は、誰も一人では存在しません。統治者ならなおのことです。王位は親から子へ継がれ、婚姻は国と国を結び、家系の広がりがそのまま勢力の広がりになりました。その繋がりが見えたとき、歴史は点の集まりから一本の流れに変わります。このサイトは、歴史上の人物を一人ずつ紹介する名鑑ではなく、人物同士の繋がりを辿るための名鑑です。このページでは、家系や配偶者・兄弟姉妹の名前からも検索でき、在位の重なりを通じて同時代の統治者同士の関係をたどれます。</p>
-    <p>年代を選ぶと、その年に在位・在職していた統治者が顔写真つきのピンで地図に並び、当時のおおよその国境も重なって表示される。点の集まりとして眺めていた世界史が、「同時代に、別の大陸で、別の王が治めていた」という実感に変わるはずだ。気になる人物から出発して、繋がりをたどる散歩を楽しんでください。まずは下の年代と地域の操作から、気になる時代へ移動してみてほしい。</p>
-    <p>名鑑の読み方をまとめた解説記事「<a href="guide-rulers.html">統治者名鑑の読み方・見どころ</a>」も用意しています。名前・年代・地図の三つの入り口と、死因・最期や親族を辿る楽しみ方を案内しています。</p>
-  </div>
 
   <div class="card">
     <h2>年代と地域</h2>
@@ -254,8 +246,19 @@ gtag('config', 'G-QQ4435VBMK');
   </div>
 
   <div class="card">
+    <h2 id="mapTitle">1500年ごろの世界の統治者</h2>
+    <div class="mapbox"><div id="map" role="application" aria-label="統治者の世界地図。ピンを選ぶと詳細を表示します"></div></div>
+    <p class="note" id="snapNote" style="margin:8px 0 0">国境データを読み込んでいます…</p>
+  </div>
+
+  <div class="card" id="detailCard">
+    <h2>統治者の詳細</h2>
+    <div id="detailBody" aria-live="polite"><p class="note">地図のピン、または下の一覧をタップすると、ここに詳細を表示します。</p></div>
+  </div>
+
+  <div class="card">
     <h2>名前・国名で検索</h2>
-    <label class="flabel">統治者の名前・英語名、国や王朝の名前、家系、宗教、生年月日、死亡日、兄弟姉妹・配偶者の名前でも検索できます（年代は問いません。全データから探します）</label>
+    <label class="flabel">名前・国名・家系・宗教・親族名などで検索（年代は問いません）</label>
     <div class="yr-row">
       <input type="search" id="searchInput" placeholder="例：織田信長、フランス、ハプスブルク家、仏教、2月13日" aria-label="統治者・国名で検索" style="flex:1;min-width:200px">
       <button type="button" class="btn" id="searchClear" style="display:none">クリア</button>
@@ -271,20 +274,17 @@ gtag('config', 'G-QQ4435VBMK');
   </div>
 
   <div class="card">
-    <h2 id="mapTitle">1500年ごろの世界の統治者</h2>
-    <div class="mapbox"><div id="map" role="application" aria-label="統治者の世界地図。ピンを選ぶと詳細を表示します"></div></div>
-    <p class="note" id="snapNote" style="margin:8px 0 0">国境データを読み込んでいます…</p>
-  </div>
-
-  <div class="card" id="detailCard">
-    <h2>統治者の詳細</h2>
-    <div id="detailBody" aria-live="polite"><p class="note">地図のピン、または下の一覧をタップすると、ここに詳細を表示します。</p></div>
-  </div>
-
-  <div class="card">
     <h2 id="listTitle">この年の統治者一覧</h2>
     <div class="ruler-list" id="rulerList"></div>
+    <p class="note" id="listLoading" aria-live="polite">読み込み中…</p>
     <p class="note" id="listEmpty" style="display:none">この年に在位中の統治者は、収録データにありません。</p>
+  </div>
+
+  <div class="card intro-card">
+    <h2>この名鑑について</h2>
+    <p>歴史の年表は、戦争や条約といった出来事の列として読まれることが多い。けれども、どの出来事の背後にも、その時代に国を治めていた人物がいる。このページは、紀元前3100年頃の古代エジプトのファラオ、ナルメルから現代まで、世界各地の皇帝・王・スルタン・大統領・首相・総書記など8,944人を収録し、「その年、世界を治めていたのは誰か」を世界地図の上で確かめられるようにした名鑑である。</p>
+    <p>歴史上の人物は、誰も一人では存在しません。統治者ならなおのことです。王位は親から子へ継がれ、婚姻は国と国を結び、家系の広がりがそのまま勢力の広がりになりました。その繋がりが見えたとき、歴史は点の集まりから一本の流れに変わります。このサイトは、歴史上の人物を一人ずつ紹介する名鑑ではなく、人物同士の繋がりを辿るための名鑑です。このページでは、家系や配偶者・兄弟姉妹の名前からも検索でき、在位の重なりを通じて同時代の統治者同士の関係をたどれます。</p>
+    <p>名鑑の読み方をまとめた解説記事「<a href="guide-rulers.html">統治者名鑑の読み方・見どころ</a>」も用意しています。名前・年代・地図の三つの入り口と、死因・最期や親族を辿る楽しみ方を案内しています。</p>
   </div>
 
   <section class="card reading-card">
@@ -292,24 +292,17 @@ gtag('config', 'G-QQ4435VBMK');
     <p>収録対象は、王や皇帝だけではない。ファラオやスルタンのような古代・中世の君主から、近現代の大統領・首相・総書記まで、「ある時点で国やそれに準ずる政治共同体を治めていた人物」を幅広く集めている。対象となる国や王朝などのまとまりは734種類にのぼり、なかでも日本の統治者が1,358人と最も多い。これは天皇をはじめとする歴代の統治者を細かく収録しているためで、次いでワラキア公国やモルダヴィア公国、ローマ帝国、ビザンツ帝国などが続く。在位の始まりは紀元前3100年頃までさかのぼり、現代の在職者までが一つのデータに連なっている。</p>
     <p>一人ひとりについて用意しているのは、名前と英語名、肩書き、国・王朝、在位・在職期間を基本に、資料で確認できた場合の家系、生没年と出身地・没地、宗教、家族関係、死因や最期などである。肖像画像がある人は3,850人、Wikipediaへのリンクがある人は8,436人で、画像がない人は名前の頭文字をピンに表示している。情報の量には人物によって大きな差があるが、その差は資料の残り方の差でもある。古代の王では在位期間すら諸説ある一方、近現代の指導者では生年月日まで正確に分かる、といった違いを、そのまま受け取ってほしい。</p>
     <h3>データの出典と、「不明」をそのまま出す方針</h3>
-    <p>データはWikidataや日本語版Wikipediaをはじめとする公開資料に基づいて収集・整理している。肖像画像はWikipediaおよびWikimedia Commonsのものを使用し、各画像のライセンスは詳細画面の出典リンクから確認できる。国境はHistorical Basemapsの歴史地図データに基づき、選んだ年に最も近い時点のスナップショットを表示している。分からない項目は推測で埋めず、「不明」と正直に表示するのがこのサイト全体の方針である。たとえば古代の統治者では、死因について「死因は不明（資料に確かな記録なし）」と明記している場合がある。分からないことを分からないと書くのは、名鑑としての誠実さだと考えている。</p>
+    <p>データはWikidataや日本語版Wikipediaをはじめとする公開資料に基づいて収集・整理している。肖像画像はWikipediaおよびWikimedia Commonsのものを使用し、各画像のライセンスは詳細画面の出典リンクから確認できる。国境はHistorical Basemapsの歴史地図データに基づき、選んだ年以前で最も新しい時点のスナップショットを表示している。分からない項目は推測で埋めず、「不明」と正直に表示するのがこのサイト全体の方針である。たとえば古代の統治者では、死因について「死因は不明（資料に確かな記録なし）」と明記している場合がある。分からないことを分からないと書くのは、名鑑としての誠実さだと考えている。</p>
     <h3>ページの使い方</h3>
     <p>基本の操作は年代選びである。プリセットから選ぶか、任意の年を入力すると、その年に在位・在職していた統治者が地図と一覧に表示される。紀元前の年はマイナスで入力する。地域ボタンを使うと、同じ地図のまま東アジア・ヨーロッパ・中東・アフリカ・北アメリカ・南アメリカ・オセアニアへ拡大でき、地図自体も自由に拡大・縮小・移動できる。ピンを選ぶと詳細パネルにその人の情報が表示される。</p>
     <p>もう一つの入り口が検索である。統治者の名前や英語名だけでなく、国や王朝の名前、家系、宗教、生年月日や死亡日の月日、配偶者や兄弟姉妹の名前からも、年代を問わず全データから探せる。検索結果を選ぶと、その人の在位が始まった時代へ自動で移動し、詳細が開く。たとえば一つの家系の名前で検索すると、時代を超えて同じ家系から出た統治者を並べて見ることができる。</p>
     <h3>読みどころ――在位と国境をどう見るか</h3>
     <p>このページの一番の読みどころは「同時代性」である。年代を固定して地図を眺めると、日本で戦国大名が割拠していた頃、ヨーロッパや中東、アメリカ大陸では誰が治めていたのかが一目で分かる。教科書では地域ごとに別々に学ぶ歴史が、同じ時間の上に並ぶことで、交易や遠征、宗教の広がりといった地域を越えたつながりを想像しやすくなる。在位期間の長さにも注目してほしい。数十年治めた安定した君主と、短期間で交代していく時代とでは、地図の顔ぶれの変わり方がまったく違う。</p>
-    <p>国境のスナップショットは、その理解を助けるためのものである。国境データは用意された時点ごとの区切りでしか存在しないため、選んだ年そのものの国境ではなく、最も近い時点の国境を表示し、その旨を地図の下に注記している。大帝国の拡大や分裂、植民地の広がりといった変化は、年代を少しずつ進めながら国境の形を追うと実感しやすい。ただし国境は「おおよそ」の再現であり、境界の細部や帰属には諸説がある地域も多い。形の変化という大まかな流れをつかむための道具として使ってほしい。</p>
+    <p>国境のスナップショットは、その理解を助けるためのものである。国境データは用意された時点ごとの区切りでしか存在しないため、選んだ年そのものの国境ではない場合がある（表示している時点は地図の下に注記している）。大帝国の拡大や分裂、植民地の広がりといった変化は、年代を少しずつ進めながら国境の形を追うと実感しやすい。ただし国境は「おおよそ」の再現であり、境界の細部や帰属には諸説がある地域も多い。形の変化という大まかな流れをつかむための道具として使ってほしい。</p>
     <h3>データの限界と注意</h3>
     <p>最後に限界を挙げておく。在位期間や生没年には諸説がある人物が多く、特に古代・中世では年代自体が研究者によって異なる場合がある。国境データも概略であり、当時の国境を正確に再現したものではないことは、フッターにも明記しているとおりである。また収録は公開資料に基づくため、資料の多い地域や時代に偏りがあり、すべての統治者を網羅しているわけではない。気になる人物については詳細画面からWikipediaの記事へ進み、出典を確認しながら読むことをおすすめする。この名鑑は、世界史を一望するための地図であり、一人ひとりについて調べ始めるための入口である。</p>
   </section>
 
-  <section class="ai-summary" style="max-width:760px;margin:22px auto;padding:0 4px;font-size:13px;line-height:1.8;opacity:.78"><h2 style="font-size:14px;margin:0 0 6px">このツールについて</h2><p style="margin:0">紀元前3100年ごろから現代まで、世界各地の皇帝・王・ファラオ・スルタン・大統領・首相・総書記などを収録。年代を選ぶと、その年に在位・在職していた統治者を世界地図の上に顔写真つきで表示し、あわせて当時の国境（近くの年のスナップショット）を色分けで重ねます。統治者の名前・英語名、国や王朝の名前、家系の名前からは、年代を問わず全データから検索もできます。詳細には家系（ハプスブルク家・皇室など、資料で確認できた人）も表示します。地図は自由に拡大・縮小・移動でき、地域ボタンで東アジア・ヨーロッパなどへ一気に移動できます。処理はブラウザ内で完結し、入力データを外部送信しません。</p></section>
-
-  <details data-fold-guide="1" style="margin:1.5rem auto;max-width:960px;padding:0 1rem;line-height:1.8;"><summary style="cursor:pointer;font-weight:bold;">まず1500年ごろから、その時代の顔ぶれを地図で</summary><div style="border:1px solid rgba(128,128,128,.45);border-radius:12px;padding:1rem 1.2rem;background:rgba(128,128,128,.08);">
-<h3 style="margin:1rem 0 .3rem;font-size:1.05em;">年を入れると地図に顔ぶれが並ぶ</h3><p style="margin:.3rem 0;">年代プリセットか任意の年（紀元前はマイナス表記）を入れると、その年に世界各地を治めていた皇帝・王・大統領・首相が地図上に並びます。地域ボタンで同じ地図のまま拡大でき、名前・国名・家系・宗教などでも検索できます。まず「1500年ごろ」のような節目の年から眺めると、同時代の並びが掴みやすくなります。</p>
-<h3 style="margin:1rem 0 .3rem;font-size:1.05em;">国境データと在位期間の突き合わせ</h3><p style="margin:.3rem 0;">国境の色分けは年代ごとの境界データ、統治者は在位期間データと突き合わせて表示しています。検索は年代を問わず全データから探すので、地図の年と検索結果の時代がずれることがあります。</p>
-<h3 style="margin:1rem 0 .3rem;font-size:1.05em;">共同統治や摂政は扱いが難しい</h3><p style="margin:.3rem 0;">在位の開始・終了年や国境の線引きには諸説があり、共同統治・摂政・名目上の君主など扱いが難しいケースもあります。地図は当時の勢力図の概略として見てください。</p>
-</div></details>
 <!-- yd-related:start -->
 <nav aria-label="関連ツール" style="max-width:960px;margin:28px auto;padding:16px 20px;border:1px solid rgba(128,128,128,.45);border-radius:12px;line-height:1.6;">
   <h2 style="font-size:1.05rem;margin:0 0 8px;">関連ツール</h2>
@@ -319,10 +312,7 @@ gtag('config', 'G-QQ4435VBMK');
     <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/history/genealogy.html" style="color:inherit;">家系図</a> <span style="opacity:.65;font-size:.88em;">（歴史）</span></li>
     <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/history/religion.html" style="color:inherit;">宗教家名簿</a> <span style="opacity:.65;font-size:.88em;">（歴史）</span></li>
     <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/history/creators.html" style="color:inherit;">クリエイター名鑑</a> <span style="opacity:.65;font-size:.88em;">（歴史）</span></li>
-    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/math/similarity-congruence.html" style="color:inherit;">相似・合同の証明</a> <span style="opacity:.65;font-size:.88em;">（数学）</span></li>
-    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/diary/war-history.html" style="color:inherit;">戦争史コーナーを作ろうと言ったら、熊八は各国の言い分を並べてきた</a> <span style="opacity:.65;font-size:.88em;">（管理人達の日記）</span></li>
-    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.github.io/insurance/social.html" style="color:inherit;">社会保険料計算</a> <span style="opacity:.65;font-size:.88em;">（保険）</span></li>
-  </ul>
+              </ul>
 </nav>
 <!-- yd-related:end -->
 <footer>
@@ -340,6 +330,13 @@ gtag('config', 'G-QQ4435VBMK');
 <script src="rulers-data.js"></script>
 <script src="leaflet.js"></script>
 <script>
+if (typeof RULERS === "undefined" || !Array.isArray(RULERS)){
+  var loadMsg = "統治者データを読み込めませんでした。通信環境を確認して、ページを再読み込みしてください。";
+  var ll = document.getElementById("listLoading"); if (ll) ll.textContent = loadMsg;
+  var sn = document.getElementById("snapNote"); if (sn) sn.textContent = loadMsg;
+  var db = document.getElementById("detailBody"); if (db) db.innerHTML = '<p class="note">' + loadMsg + '</p>';
+  throw new Error("rulers-data.js failed to load");
+}
 var SNAP_YEARS = [-3000,-2000,-1500,-1000,-700,-500,-400,-323,-300,-200,-100,-1,100,200,300,400,500,600,700,800,900,1000,1100,1200,1279,1300,1400,1492,1500,1530,1600,1650,1700,1715,1783,1800,1815,1878,1880,1900,1914,1920,1930,1938,1945,1960,1994,2000,2010];
 var REGION_BOUNDS = {
   world:    [[-58, -180], [84, 180]],
@@ -351,10 +348,12 @@ var REGION_BOUNDS = {
   oceania:  [[-50, 90], [6, 180]]
 };
 var state = { year: 1500, region: "world", snapYear: null, selected: null };
+var suppressHashSync = true;
 (function(){
   var sel = document.getElementById("eraSel");
   var html = "";
   for (var y = -3100; y <= -50; y += 50) html += '<option value="' + y + '">紀元前' + (-y) + '年</option>';
+  html += '<option value="-1">紀元前1年</option>';
   html += '<option value="1">1年</option>';
   for (var y2 = 50; y2 <= 2000; y2 += 50) html += '<option value="' + y2 + '">' + y2 + '年</option>';
   html += '<option value="2026">現代</option>';
@@ -633,8 +632,18 @@ function detailExtraHTML(r){
   html+='<div class="source-note"><b>出典と確度：</b>この名鑑は項目ごとの出典までは保持していません。生没年・在位・親族関係・死因は、上のWikipediaリンクと画像出典から確認してください。'+(uncertain?'この人物の情報には「諸説あり」「不明」「推定」など不確実さを示す記述が含まれます。確定情報として扱わないでください。':'不確実さを示す語は検出されませんでしたが、それだけで確定情報とは限りません。')+'</div></div>';
   return html;
 }
+function syncHash(){
+  if (suppressHashSync) return;
+  var h = "#y=" + state.year;
+  var idx = state.selected ? RULERS.indexOf(state.selected) : -1;
+  if (idx >= 0) h += "&r=" + idx;
+  if (location.hash !== h){
+    try{ history.replaceState(null, "", location.pathname + location.search + h); }catch(e){}
+  }
+}
 function selectRuler(r){
   state.selected = r;
+  syncHash();
   var detailImg = safeUrl(r.img, true);
   var face = detailImg
     ? '<img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="' + esc(detailImg) + '" alt="' + esc(r.name) + 'の肖像">'
@@ -683,6 +692,7 @@ function renderList(){
   });
   var el = document.getElementById("rulerList");
   el.innerHTML = "";
+  document.getElementById("listLoading").style.display = "none";
   document.getElementById("listEmpty").style.display = list.length ? "none" : "block";
   list.forEach(function(r){
     var b = document.createElement("button");
@@ -728,6 +738,7 @@ function applyYear(y){
   renderList();
   loadBorders(snapFor(y));
   renderMarkers();
+  syncHash();
 }
 document.getElementById("eraSel").addEventListener("change", function(){ applyYear(parseInt(this.value, 10)); });
 document.getElementById("yearBtn").addEventListener("click", function(){
@@ -800,15 +811,37 @@ function jumpToRuler(r){
    その人の時代へ移動し、詳細パネル・地図ピン（選択ハイライト）を開く。
    一致が無い・デコードできないハッシュでは何もしない（通常表示を壊さない）。 */
 function openFromHash(){
-  if (!location.hash || location.hash.length < 2) return;
-  var name = "";
-  try{ name = decodeURIComponent(location.hash.slice(1)); }catch(e){ return; }
-  if (!name) return;
-  var target = null;
-  for (var i = 0; i < RULERS.length; i++){
-    if (RULERS[i].name === name){ target = RULERS[i]; break; }
+  if (!location.hash || location.hash.length < 2) return false;
+  var raw = location.hash.slice(1);
+  if (/(^|&)y=/.test(raw) || /(^|&)r=/.test(raw)){
+    var params;
+    try{ params = new URLSearchParams(raw); }catch(e){ return false; }
+    var rIdx = params.get("r") != null ? parseInt(params.get("r"), 10) : -1;
+    var target = (rIdx >= 0 && rIdx < RULERS.length) ? RULERS[rIdx] : null;
+    var y = params.get("y") != null ? parseInt(params.get("y"), 10) : NaN;
+    if (isNaN(y) && !target) return false;
+    suppressHashSync = true;
+    applyYear(isNaN(y) ? target.start : y);
+    if (target) selectRuler(target);
+    suppressHashSync = false;
+    syncHash();
+    if (target){
+      if (map) map.flyTo([target.lat, target.lng], Math.max(map.getZoom(), 3), { duration: 0.8 });
+      document.getElementById("detailCard").scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+    return true;
   }
-  if (target) jumpToRuler(target);
+  var name = "";
+  try{ name = decodeURIComponent(raw); }catch(e){ return false; }
+  if (!name) return false;
+  var legacy = null;
+  for (var i = 0; i < RULERS.length; i++){
+    if (RULERS[i].name === name){ legacy = RULERS[i]; break; }
+  }
+  if (!legacy) return false;
+  suppressHashSync = false;
+  jumpToRuler(legacy);
+  return true;
 }
 window.addEventListener("hashchange", openFromHash);
 var ANDY_EGG = { name: "andy", den: "わんこ堂", label: "andy（わんこ堂）", img: "andy-portrait.jpg", lat: 35.6762, lng: 139.6503, sub: "このページ（2026/11/24〜）｜サイト作者",
@@ -819,6 +852,7 @@ var EGGS = [ANDY_EGG, KUMA_EGG];
 var EGG_QUERIES = ["このサイト", "このウェブページ", "このwebページ", "このページ", "この資料", "このホームページ", "このウェブサイト", "このサイトについて", "このページについて", "この資料について"];
 function selectEgg(egg){
   state.selected = egg;
+  syncHash();
   var rowsHtml = egg.rows.map(function(rw){ return '<div class="drow"><b>' + esc(rw[0]) + '：</b>' + esc(rw[1]) + '</div>'; }).join("");
   document.getElementById("detailBody").innerHTML =
     '<div class="detail"><div class="dface"><img src="' + esc(egg.img) + '" alt="' + esc(egg.name) + 'の肖像"></div><div class="dinfo">' +
@@ -966,7 +1000,7 @@ fetch("land.geojson").then(function(res){ return res.json(); }).then(function(j)
 }).catch(function(){});
 initMap();
 applyYear(1500);
-openFromHash();
+if (!openFromHash()){ suppressHashSync = false; syncHash(); }
 </script>
 <script>
 (function(){
@@ -986,7 +1020,7 @@ openFromHash();
       <p><strong>入力データについて：</strong>ツールに入力した内容は、お使いの端末のブラウザの中だけで処理され、サーバーへ送信されることはありません。ツールによっては、入力内容や設定を、お使いのブラウザの localStorage にのみ保存する場合があります。</p>
       <p><strong>広告について：</strong>当サイトは、第三者配信の広告サービス（Google AdSense）を利用する場合があります。広告配信事業者は、ユーザーの興味に応じた広告を表示するため Cookie を使用することがあります。パーソナライズ広告は、Google の「広告設定」から無効にできます。</p>
       <p><strong>アクセス解析について：</strong>当サイトは、アクセス解析ツール「Google アナリティクス」を使用しています。Google アナリティクスは Cookie を使用してサイトの利用状況を収集しますが、個人を特定する情報は含まれません。</p>
-      <p><strong>免責事項：</strong>計算結果や占い結果は目安・娯楽であり、実際の料金や判断は各事業者・専門家の公式情報をご確認ください。当サイトの利用によって生じた損害について、運営者は責任を負いません。</p>
+      <p><strong>免責事項：</strong>掲載する在位期間・国境などは公開資料に基づく概略であり、年代や境界には諸説があります。正確な情報は各出典・専門家の公式情報をご確認ください。当サイトの利用によって生じた損害について、運営者は責任を負いません。</p>
       <p><strong>お問い合わせ：</strong>当サイトは個人運営のツールサイトです。</p>
       <p>制定日：2026年11月15日</p>
     </div>
