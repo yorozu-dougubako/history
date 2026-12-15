@@ -40,6 +40,16 @@ header p{margin:6px 0 0;font-size:13px;color:#cfd9e4}
 .sitebar a{color:#fff;text-decoration:none;font-size:13px}
 .sitebar a:hover{color:var(--amber)}
 .sitebar .sb-name{font-weight:700;letter-spacing:.03em;color:#fff;font-size:13px}
+.hatsumode-banner{display:flex;gap:14px;align-items:center;justify-content:space-between;margin:16px 0 4px;padding:16px 18px;border-radius:12px;background:linear-gradient(135deg,#7c1d12,#b03a2e);color:#fff;text-decoration:none;box-shadow:0 4px 14px rgba(124,29,18,.25)}
+.hatsumode-banner:hover{filter:brightness(1.06)}
+.hatsumode-banner .hb-kicker{font-size:12px;font-weight:700;letter-spacing:.12em;color:#ffd9a8}
+.hatsumode-banner .hb-title{font-size:20px;font-weight:800;line-height:1.35;margin:2px 0}
+.hatsumode-banner .hb-desc{font-size:13px;color:#ffe9e2}
+.hatsumode-banner .hb-go{flex:none;font-weight:800;background:#fff;color:#7c1d12;border-radius:999px;padding:9px 14px;font-size:13px}
+.crosslinks{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.crosslinks a{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 13px;font-size:13px;color:var(--ink);text-decoration:none}
+.crosslinks a:hover{border-color:var(--amber)}
+@media(max-width:640px){.hatsumode-banner{align-items:flex-start}.hatsumode-banner .hb-title{font-size:18px}}
 .searchbox{margin:18px 0 6px}
 .searchbox input{
   width:100%;padding:16px 18px;font-size:18px;border:2px solid var(--navy);border-radius:12px;background:#fff;color:var(--ink);
@@ -213,7 +223,7 @@ gtag('config', 'G-QQ4435VBMK');
 <!-- /yd-pwa -->
 </head>
 <body>
-<div class="sitebar"><div class="sb-in"><span class="sb-name">歴史系ツール集</span><span style="display:flex;align-items:center;gap:12px;"><a href="https://yorozu-dougubako.github.io/">よろず道具箱</a><div class="ido-theme-switch" role="group" aria-label="表示モード切替"><button type="button" data-ido-theme="kuma" aria-pressed="true">DEF</button><button type="button" data-ido-theme="andy" aria-pressed="false">HUD</button></div></span></div></div>
+<div class="sitebar"><div class="sb-in"><span class="sb-name">歴史系ツール集</span><span style="display:flex;align-items:center;gap:12px;"><a href="https://yorozu-dougubako.github.io/">よろず道具箱</a><div class="ido-theme-switch" role="group" aria-label="表示モード切替"><button type="button" data-ido-theme="kuma" aria-pressed="true" title="標準表示" aria-label="標準表示（DEF）">DEF</button><button type="button" data-ido-theme="andy" aria-pressed="false" title="HUD表示" aria-label="HUD表示">HUD</button></div></span></div></div>
 <header>
   <div class="wrap">
     <h1>歴史系 <span class="accent">ツール集</span></h1>
@@ -222,22 +232,40 @@ gtag('config', 'G-QQ4435VBMK');
 </header>
 
 <div class="wrap">
+  <a class="hatsumode-banner" href="hatsumode.html">
+    <span><span class="hb-kicker">年末年始の特集</span><span class="hb-title" style="display:block">初詣特集｜参拝者数ランキング・ご利益別</span><span class="hb-desc">全国129社の正月三が日の人出を、出典つきで比べられます。都道府県別・ご利益別の一覧つき。</span></span>
+    <span class="hb-go">特集を見る →</span>
+  </a>
   <div class="searchbox">
     <div class="search-field">
-      <input type="search" id="searchBox" placeholder="ツールを検索（例：世界の王、医療保険、タロット）" autocomplete="off">
+      <input type="search" id="searchBox" placeholder="ツールを検索（例：世界の王、神社、家系図）" autocomplete="off">
       <div class="suggest" id="suggest" hidden></div>
     </div>
     <p class="searchinfo" id="searchInfo"></p>
-    <p class="searchinfo">ここに表示されている以外のツールもあります。詳細は検索ボックスから</p>
+    <p class="searchinfo">歴史系ツールは全11件を下に表示しています。検索すると、よろず道具箱の他コーナーのツールも含めて探せます。</p>
     <p class="legend"><span class="lg-item"><span class="badge badge-kind-tool">ツール</span>ツール本体</span><span class="lg-item"><span class="badge badge-kind-guide">楽しみ方</span>ガイド（解説記事）</span></p>
   </div>
 
-  <div class="cards" id="cards"></div>
+  <div class="cards" id="cards">
+<a class="tool-card kind-tool" href="rulers.html"><div class="tc-head"><h2>世界の歴代の統治者</h2><span class="badge badge-hist">歴史</span><span class="badge badge-kind-tool">ツール</span></div><div class="tc-cat">世界の統治者</div><p>年代を選ぶと、その時代に世界中で国を治めていた皇帝・王・大統領・首相などを、世界地図の上に顔写真つきで表示します。当時の国境の色分けつき。</p></a>
+<a class="tool-card kind-tool" href="creators.html"><div class="tc-head"><h2>クリエイター名鑑</h2><span class="badge badge-hist">歴史</span><span class="badge badge-kind-tool">ツール</span></div><div class="tc-cat">クリエイター</div><p>美術・詩歌・小説・音楽・映画・写真の6分野を横断するクリエイター30,199人と音楽グループ2,808件の統合名鑑です。分野フィルター（複数選択可）と分野内の細分、名前・出生地の検索、年代スライダー、出生地の地図で絞り込めます。</p></a>
+<a class="tool-card kind-tool" href="religion.html"><div class="tc-head"><h2>宗教家名簿</h2><span class="badge badge-hist">歴史</span><span class="badge badge-kind-tool">ツール</span></div><div class="tc-cat">宗教家</div><p>世界の宗教家4,935人の名簿です。宗教・宗派・階位や布教の足跡、生没年などを表示します。出生地の地図つき。</p></a>
+<a class="tool-card kind-tool" href="genealogy.html"><div class="tc-head"><h2>家系図</h2><span class="badge badge-hist">歴史</span><span class="badge badge-kind-tool">ツール</span></div><div class="tc-cat">家系図</div><p>源氏・平家など日本の氏族と、古事記・ギリシア神話の神々の家系図です。拡大縮小・移動しながら系図をたどれ、名前検索でその人の場所をハイライトします。</p></a>
+<a class="tool-card kind-tool" href="war.html"><div class="tc-head"><h2>戦争史</h2><span class="badge badge-hist">歴史</span><span class="badge badge-kind-tool">ツール</span></div><div class="tc-cat">戦争史</div><p>戦争と国を選ぶと、その国の目線で戦争を新聞として追えるコーナーです。戦況だけでなく、経済・食料・技術の変化もあわせて報じます。第二次世界大戦・第一次世界大戦から、日露戦争・南北戦争・ナポレオン戦争・七年戦争・大阪の陣・元寇・百年戦争まで、各国の公式資料に基づく単一視点で公開中です。古代のペルシア戦争は、文字ではなく絵で読む壁画・レリーフ風の形式で公開しています。</p></a>
+<a class="tool-card kind-tool" href="shrine.html"><div class="tc-head"><h2>神社神名録</h2><span class="badge badge-hist">歴史</span><span class="badge badge-kind-tool">ツール</span></div><div class="tc-cat">神社・神様</div><p>全国105,936社の神社について、どの神社にどの神様が祀られているかを分類した神社神名録です。神様名で検索すると祀る神社が分かり、神社名で検索すると祭神と関係する神社が辿れます。神様の系譜・何の神様か・出典別の記述つき。</p></a>
+<a class="tool-card kind-tool" href="hatsumode.html"><div class="tc-head"><h2>初詣特集（参拝者数ランキング・ご利益別）</h2><span class="badge badge-hist">歴史</span><span class="badge badge-kind-tool">ツール</span></div><div class="tc-cat">神社・神様</div><p>初詣の参拝者数が公表されている全国129社のランキングと、都道府県別・ご利益別（縁結び・商売繁盛・学業成就・厄除けなど）の初詣スポット一覧。正月三が日の人出を集計年・期間・出典つきで比べられます。年間参拝者数とは別です。</p></a>
+<a class="tool-card kind-guide" href="guide-kami.html"><div class="tc-head"><h2>神々の系図の歩き方</h2><span class="badge badge-hist">歴史</span><span class="badge badge-kind-guide">楽しみ方</span></div><div class="tc-cat">解説記事</div><p>家系図（古事記の神々）の解説記事です。別天津神・神世七代から天孫降臨まで、系図の見方と関係線の工夫を案内します。</p></a>
+<a class="tool-card kind-guide" href="guide-rulers.html"><div class="tc-head"><h2>統治者名鑑の読み方・見どころ</h2><span class="badge badge-hist">歴史</span><span class="badge badge-kind-guide">楽しみ方</span></div><div class="tc-cat">解説記事</div><p>統治者名鑑の解説記事です。名前・年代・地図の三つの入り口と、死因・最期や親族を辿る楽しみ方を案内します。</p></a>
+<a class="tool-card kind-guide" href="guide-creators.html"><div class="tc-head"><h2>クリエイター名鑑の楽しみ方</h2><span class="badge badge-hist">歴史</span><span class="badge badge-kind-guide">楽しみ方</span></div><div class="tc-cat">解説記事</div><p>クリエイター名鑑の解説記事です。分野フィルターと細分チップ、年代スライダーと出生地の地図、分野ごとに変わる詳細パネルの見方を案内します。</p></a>
+<a class="tool-card kind-guide" href="guide-war.html"><div class="tc-head"><h2>戦争史の楽しみ方</h2><span class="badge badge-hist">歴史</span><span class="badge badge-kind-guide">楽しみ方</span></div><div class="tc-cat">解説記事</div><p>戦争史の解説記事です。再生でめくれる紙面、読み比べの三層構造、発端リンクの使い方と、各国の公式資料を最優先する史実の扱いを案内します。</p></a>
+</div>
   <div class="noresult" id="noResult">見つかりませんでした。別の言葉で試してみてください。</div>
 </div>
 
-<section class="ai-summary" style="max-width:760px;margin:22px auto;padding:0 16px;font-size:13px;line-height:1.8;opacity:.78"><h2 style="font-size:14px;margin:0 0 6px">このツールについて</h2><p style="margin:0">世界の歴代の統治者、クリエイター名鑑（30,199人）、宗教家名簿、家系図、戦争史、そして全国105,936社の神社と祭神を引ける神社神名録まで。歴史まわりの資料集を無料・登録なしで使えます。 いずれのツールも無料・登録不要で、処理はブラウザ内で完結し、入力データを外部送信しません。</p><p style="margin:8px 0 0">このサイトは、教科書の年表を眺めるだけでは見えにくい「同じ時代に、世界のあちこちで何が起きていたのか」を、地図と人物から立体的に楽しむための歴史の見取り図です。年代を選ぶと、その時代に各国を治めていた皇帝・王・大統領・首相を世界地図の上に表示する「世界の歴代の統治者」を中心に、画家や作曲家などの「クリエイター名鑑」、宗教家を集めた「宗教家名簿」、神々や源氏・平家などのつながりをたどる「家系図」、全国105,936社の神社と祀られている神様を調べられる「神社神名録」、そして戦争の経緯をたどる「戦争史」などを収録しています。楽しみ方ガイド（解説記事）も用意し、初めての人でも入口から迷わず歩けるようにしています。</p><p style="margin:8px 0 0">出典の方針として、在位期間・国境・生没年などの情報はWikipediaをはじめとする公開資料に基づく概略であり、年代や境界、系譜には諸説がある場合があります。領土や条約など国際関係に関わる事項については、日本の公式資料・公式見解を優先して扱います。神社神名録の祭神情報は、神社庁などの公的な一括データを土台に、出典のあるものだけを載せる方針で拡充中です。学術的な正確さを保証するものではないため、研究や発表など正確さが求められる場面では、原典や専門書もあわせてご確認ください。</p></section>
-<p style="text-align:center;font-size:0.85em;margin:1.5rem 0 0;">姉妹プロジェクト：<a href="https://yorozu-dougubako.github.io/ai-connector-recipes/">AI Agent Connector Recipes &amp; Field Notes</a>（AIエージェント向けの連携レシピと試行錯誤の記録）</p>
+<div class="wrap"><nav class="crosslinks" aria-label="横へ渡るリンク">
+<a href="rulers.html">統治者の年代から見る →</a><a href="war.html">同時代の戦争史へ →</a><a href="genealogy.html">神々の系図から →</a><a href="shrine.html">祀る神社を引く →</a><a href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">誤りを報告する</a>
+</nav></div>
+<section class="ai-summary" style="max-width:760px;margin:22px auto;padding:0 16px;font-size:13px;line-height:1.8;opacity:.78"><h2 style="font-size:14px;margin:0 0 6px">このツール集について</h2><p style="margin:0">世界の歴代の統治者、クリエイター名鑑（30,199人）、宗教家名簿、家系図、戦争史、全国105,936社の神社神名録まで、歴史まわりの資料集を無料・登録なしで使えます。処理はブラウザ内で完結し、入力データを外部送信しません。</p><p style="margin:8px 0 0">在位期間・国境・生没年などはWikipediaをはじめとする公開資料に基づく概略で、年代や境界、系譜には諸説がある場合があります。領土や条約など国際関係に関わる事項は、日本の公式資料・公式見解を優先します。学術的な正確さを保証するものではないため、研究や発表など正確さが求められる場面では原典や専門書もご確認ください。誤りを見つけた場合は<a href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ</a>からご連絡ください。</p></section>
 <details data-fold-guide="1" style="margin:1.5rem auto;max-width:960px;padding:0 1rem;line-height:1.8;"><summary style="cursor:pointer;font-weight:bold;">気になった名前を手がかりに横へ渡り歩く</summary><div style="border:1px solid rgba(128,128,128,.45);border-radius:12px;padding:1rem 1.2rem;background:rgba(128,128,128,.08);">
 <h3 style="margin:1rem 0 .3rem;font-size:1.05em;">目的で入口を選ぶ</h3><p style="margin:.3rem 0;">まず目的で入口を選んでください。時代の世界地図なら「世界の歴代の統治者」、人物のつながりなら家系図やクリエイター名鑑、戦争を当事国の目線で追うなら戦争史、という具合です。各ツールは独立しているので、気になった名前や年号を手がかりに横へ渡り歩く読み方が向いています。</p>
 <h3 style="margin:1rem 0 .3rem;font-size:1.05em;">データは静的埋め込み、検索はブラウザ内</h3><p style="margin:.3rem 0;">収録データは公開資料をもとに静的に埋め込んだもので、検索や絞り込みはブラウザの中で完結します。外部のデータベースへ問い合わせる作りではないため、表示は速い反面、最新の研究成果が即座に反映されるわけではありません。</p>
@@ -248,6 +276,7 @@ gtag('config', 'G-QQ4435VBMK');
     <p class="note">本サイトは非公式の個人ツールです。在位期間・国境などの歴史情報は、Wikipediaなどの公開資料に基づく概略です。年代や境界には諸説があり、学術的な正確さを保証するものではありません。</p>
     <p class="credit"><span style="display:inline-block">著作権は andy に帰属します。</span><span style="display:inline-block">無断転載を禁止します</span><span style="display:inline-block">（リンクは自由です）。</span><span style="display:inline-block">iframe等による埋め込み表示は、</span><span style="display:inline-block">埋め込み先できちんと</span><span style="display:inline-block">動作するか確認したうえで</span><span style="display:inline-block">自由です（動作は保証しません）。</span><span style="display:inline-block">プログラムの複製・転用も</span><span style="display:inline-block">禁止します。</span><span style="display:inline-block">｜© 2026 andy（わんこ堂）</span></p>
     <p class="credit">制作：andy（わんこ堂）× 熊八 🐾（Muse Spark）</p>
+    <p class="note">姉妹プロジェクト：<a href="https://yorozu-dougubako.github.io/ai-connector-recipes/" style="color:#cfd9e4">AI Agent Connector Recipes &amp; Field Notes</a>（AIエージェント向けの連携レシピと試行錯誤の記録）</p>
   </div>
   <p class="pp-footer" style="display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:4px;row-gap:2px;"><a class="pp-link" style="white-space:nowrap" href="https://yorozu-dougubako.github.io/privacy.html">プライバシーポリシー</a><a class="pp-link" style="white-space:nowrap" href="https://yorozu-dougubako.github.io/about.html">運営者情報</a><a class="pp-link" style="white-space:nowrap" href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p>
 </footer>
@@ -595,7 +624,7 @@ doSearch();
       <p><strong>入力データについて：</strong>ツールに入力した内容は、お使いの端末のブラウザの中だけで処理され、サーバーへ送信されることはありません。ツールによっては、入力内容や設定を、お使いのブラウザの localStorage にのみ保存する場合があります。</p>
       <p><strong>広告について：</strong>当サイトは、第三者配信の広告サービス（Google AdSense）を利用する場合があります。広告配信事業者は、ユーザーの興味に応じた広告を表示するため Cookie を使用することがあります。パーソナライズ広告は、Google の「広告設定」から無効にできます。</p>
       <p><strong>アクセス解析について：</strong>当サイトは、アクセス解析ツール「Google アナリティクス」を使用しています。Google アナリティクスは Cookie を使用してサイトの利用状況を収集しますが、個人を特定する情報は含まれません。</p>
-      <p><strong>免責事項：</strong>計算結果や占い結果は目安・娯楽であり、実際の料金や判断は各事業者・専門家の公式情報をご確認ください。当サイトの利用によって生じた損害について、運営者は責任を負いません。</p>
+      <p><strong>免責事項：</strong>在位期間・国境・生没年などの歴史情報は公開資料に基づく概略であり、諸説がある場合があります。正確さが求められる場面では、原典や専門資料をご確認ください。当サイトの利用によって生じた損害について、運営者は責任を負いません。</p>
       <p><strong>お問い合わせ：</strong>当サイトは個人運営のツールサイトです。</p>
       <p>制定日：2026年11月15日</p>
     </div>
