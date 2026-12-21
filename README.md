@@ -10,4 +10,4 @@
 - 国境データ：Historical Basemaps (André Ourednik, GPLv3)
 - 陸地データ：Natural Earth
 
-制作：andy（わんこ堂）× 熊八 🐾（Muse Spark）
+制作：andy × 熊八 🐾
