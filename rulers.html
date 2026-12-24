@@ -336,7 +336,7 @@ gtag('config', 'G-QQ4435VBMK');
 
 </div>
 
-<script src="rulers-data.js?v=20261225c"></script>
+<script src="rulers-data.js?v=20261225d"></script>
 <script src="leaflet.js"></script>
 <script>
 if (typeof RULERS === "undefined" || !Array.isArray(RULERS)){
@@ -518,8 +518,9 @@ function esc(s){
   });
 }
 function safeUrl(u, imageOnly){
+  if (!u) return "";
   try{
-    var url = new URL(String(u || ""), location.href);
+    var url = new URL(String(u), location.href);
     if (url.protocol === "https:" || (!imageOnly && url.protocol === "http:")) return url.href;
   }catch(e){}
   return "";
@@ -657,6 +658,7 @@ function selectRuler(r){
   var face = detailImg
     ? '<img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="' + esc(detailImg) + '" alt="' + esc(r.name) + 'の肖像">'
     : '<div class="dph" role="img" aria-label="肖像画像なし" style="background:hsl(' + hashHue(r.polity + r.name) + ',45%,52%)">' + esc(r.name.charAt(0)) + '</div>';
+  try{
   document.getElementById("detailBody").innerHTML =
     '<div class="detail"><div class="dface">' + face + '</div><div class="dinfo">' +
     '<div class="dname">' + esc(r.name) + '<span class="den">' + esc(r.nameEn) + '</span></div>' +
@@ -682,6 +684,16 @@ function selectRuler(r){
     (safeUrl(r.cp) ? '<div class="drow"><b>画像：</b>' + (r.ca ? esc(r.ca) + ' ' : '') + (r.cl ? (safeUrl(r.clu) ? '<a href="' + esc(safeUrl(r.clu)) + '" target="_blank" rel="noopener">' + esc(r.cl) + '</a>' : esc(r.cl)) + ' ' : '') + '／出典：<a href="' + esc(safeUrl(r.cp)) + '" target="_blank" rel="noopener">' + (r.cp.indexOf('commons') >= 0 ? 'Wikimedia Commons' : 'Wikipedia') + '</a></div>' : '<div class="drow"><b>画像：</b>不明</div>') +
     '<div class="drow"><b>詳細：</b></div>' + (r.note ? '<p class="dnote">' + esc(r.note) + '</p>' : '<p class="dnote">不明</p>') + detailExtraHTML(r) +
     '</div></div>';
+  }catch(e){
+    document.getElementById("detailBody").innerHTML =
+      '<div class="detail"><div class="dface">' + face + '</div><div class="dinfo">' +
+      '<div class="dname">' + esc(r.name) + '<span class="den">' + esc(r.nameEn || "") + '</span></div>' +
+      '<div class="drow"><b>肩書き：</b>' + esc(r.title || "不明") + '</div>' +
+      '<div class="drow"><b>国・王朝：</b>' + esc(r.polity || "不明") + '</div>' +
+      '<div class="drow"><b>在位・在職：</b>' + esc(reignText(r)) + '</div>' +
+      '<div class="drow"><b>詳細：</b></div>' + (r.note ? '<p class="dnote">' + esc(r.note) + '</p>' : '<p class="dnote">不明</p>') +
+      '</div></div>';
+  }
   document.querySelectorAll("#detailBody .mini-ruler").forEach(function(b){
     b.addEventListener("click", function(){ jumpToRuler(RULERS[parseInt(b.dataset.rulerIdx, 10)]); });
   });
