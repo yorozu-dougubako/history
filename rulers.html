@@ -678,9 +678,9 @@ function selectRuler(r){
     '<div class="drow"><b>没地：</b>' + esc(r.deathplace || '不明') + '</div>' +
     '<div class="drow"><b>享年：</b>' + (r.fate === '存命' ? '存命' : (r.age != null ? esc(String(r.age)) + '歳' : '不明')) + '</div>' +
     '<div class="drow"><b>死因・最期：</b>' + esc(r.fate || '不明') + '</div>' +
-    (safeUrl(r.wiki) ? '<div class="drow"><b>Wikipedia：</b><a href="' + esc(safeUrl(r.wiki)) + '" target="_blank" rel="noopener">Wikipediaで見る</a></div>' : '') +
-    (safeUrl(r.cp) ? '<div class="drow"><b>画像：</b>' + (r.ca ? esc(r.ca) + ' ' : '') + (r.cl ? (safeUrl(r.clu) ? '<a href="' + esc(safeUrl(r.clu)) + '" target="_blank" rel="noopener">' + esc(r.cl) + '</a>' : esc(r.cl)) + ' ' : '') + '／出典：<a href="' + esc(safeUrl(r.cp)) + '" target="_blank" rel="noopener">' + (r.cp.indexOf('commons') >= 0 ? 'Wikimedia Commons' : 'Wikipedia') + '</a></div>' : '') +
-    (r.note ? '<p class="dnote">' + esc(r.note) + '</p>' : '') + detailExtraHTML(r) +
+    (safeUrl(r.wiki) ? '<div class="drow"><b>Wikipedia：</b><a href="' + esc(safeUrl(r.wiki)) + '" target="_blank" rel="noopener">Wikipediaで見る</a></div>' : '<div class="drow"><b>Wikipedia：</b>不明</div>') +
+    (safeUrl(r.cp) ? '<div class="drow"><b>画像：</b>' + (r.ca ? esc(r.ca) + ' ' : '') + (r.cl ? (safeUrl(r.clu) ? '<a href="' + esc(safeUrl(r.clu)) + '" target="_blank" rel="noopener">' + esc(r.cl) + '</a>' : esc(r.cl)) + ' ' : '') + '／出典：<a href="' + esc(safeUrl(r.cp)) + '" target="_blank" rel="noopener">' + (r.cp.indexOf('commons') >= 0 ? 'Wikimedia Commons' : 'Wikipedia') + '</a></div>' : '<div class="drow"><b>画像：</b>不明</div>') +
+    '<div class="drow"><b>詳細：</b></div>' + (r.note ? '<p class="dnote">' + esc(r.note) + '</p>' : '<p class="dnote">不明</p>') + detailExtraHTML(r) +
     '</div></div>';
   document.querySelectorAll("#detailBody .mini-ruler").forEach(function(b){
     b.addEventListener("click", function(){ jumpToRuler(RULERS[parseInt(b.dataset.rulerIdx, 10)]); });
