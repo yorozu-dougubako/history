@@ -950,8 +950,13 @@ return '<div class="sys">系統：'+esc(sys)+'</div>';}
    ライセンス上必要な帰属表示は「この名録について」にまとめてある。
    カードには利用者に役立つリンク（公式サイト等・神社庁公式）と法人番号だけ残す。
    kamiSources/detailSourcesのデータ自体は有名順スコアで使うため保持する。 */
+function googleMapURL(sh){
+const c=mapCoord(sh);
+const q=c?c[0]+","+c[1]:[sh.shrine,locationText(sh)].filter(Boolean).join(" ");
+return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);}
 function sourceHTML(sh){
 const bits=[];
+bits.push('<a href="'+esc(googleMapURL(sh))+'" target="_blank" rel="noopener">Googleマップで見る</a>');
 if(!sh.extra&&sh.source)bits.push('<a href="'+esc(sh.source)+'" target="_blank" rel="noopener">公式サイト等</a>');
 else if(sh.srcType==="jinjacho"&&sh.source)bits.push('<a href="'+esc(sh.source)+'" target="_blank" rel="noopener">神社庁公式</a>');
 if(sh.corporateNumber)bits.push("法人番号 "+esc(sh.corporateNumber));
