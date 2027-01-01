@@ -2960,7 +2960,7 @@ function shelf(spinesId,detailId,books){
   let links="";
   if(Array.isArray(b.hosted))links+=b.hosted.map(h=>'<button type="button" data-file="'+h[1]+'">'+h[0]+"</button>").join("");
   if(b.read)links+=b.read.map(r=>'<a href="'+r[1]+'" target="_blank" rel="noopener">'+r[0]+"</a>").join("");
-  detail.innerHTML="<h3>"+b.name+' <span class="tag">'+b.sub+'</span>'+(b.year?'<span class="tag">成立：'+b.year+'</span>':'')+'<span class="tag">'+b.full+"</span></h3><p>"+b.desc+"</p>"+(links?'<div class="readlinks">'+links+"</div>":"")+'<div class="reader" hidden></div>';
+  detail.innerHTML="<h3>"+b.name+' <span class="tag">'+b.sub+'</span>'+(b.year?'<span class="tag">成立：'+b.year+'</span>':'')+'<span class="tag">'+b.full+"</span></h3><p>"+b.desc+"</p>"+(links?'<div class="readlinks">'+links+"</div>":"")+(Array.isArray(b.hosted)&&b.hosted.length?'<p class="note" style="margin-top:12px">本文中の□は、OCRで判読できなかった文字（底本の欠字を含む）です。ルビ・注記・柱・頁番号が本文に混ざる箇所があります。正確な本文は底本画像で確認してください。</p>':"")+'<div class="reader" hidden></div>';
   if(scroll)detail.scrollIntoView({behavior:"smooth",block:"start"});
   detail.querySelectorAll("[data-file]").forEach(btn=>{
    btn.onclick=async()=>{

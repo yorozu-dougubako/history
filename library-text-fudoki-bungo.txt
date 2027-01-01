@@ -1,4 +1,5 @@
 豊後国風土記
+注：本文中の□は、判読できなかった文字・欠字を表します。ルビ・注記が本文に混ざって読みにくい箇所があります。
 底本：群書類従 第十七輯（https://dl.ndl.go.jp/pid/1879565）
 本文・訳ともCC0 1.0（雲居の文庫公開版）により掲載。取得元：https://informanellica.com/kumoi-no-fumigura/text/gunsho17-bungo-fudoki.html
 OCRから起こした本文のため誤りを含む場合があります。
