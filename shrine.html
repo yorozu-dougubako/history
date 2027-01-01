@@ -1628,7 +1628,9 @@ function coEnshrinedHTML(kami,p,shs){
 function relLinks(names){if(!names||!names.length)return "—"; const seen=new Set(),out=[]; for(const n of names){const k=kamiNameKey(n);if(!k||seen.has(k))continue;seen.add(k);out.push(n);} return out.length?out.map(n=>'<span class="rel" data-kami="'+esc(canonKami(n))+'">'+esc(cleanKamiDisplay(n))+'</span>').join("、"):"—";}
 function renderProfile(kami){
 const canon=canonKami(kami);if(canon!==kami&&PROFILES[canon])kami=canon;
-currentKami=kami;const p=PROFILES[kami];const box=document.getElementById("profile");
+const _prevKami=currentKami;currentKami=kami;const p=PROFILES[kami];
+/* 検索・選択した神名で記述がある本をデフォルト表示（神が変わった時だけ初期選択を合わせる） */
+if(p&&_prevKami!==kami){const _first=MODES.find(m=>((p.modes||{})[m]||[]).length);if(_first)currentMode=_first;}const box=document.getElementById("profile");
 const shs=shrinesOf(kami);
 if(!p){box.innerHTML='<div class="card"><h2>'+esc(cleanKamiDisplay(kami))+kanaSpan((window.SHRINE_KAMI_KANA||{})[kami])+"</h2>"+'<div class="loc">祭神として収録（詳細プロフィールは未収録）</div>'
 +'<dl class="kv">'+coEnshrinedHTML(kami,null,shs)+'<dt>何から生まれたか</dt><dd>未確認</dd></dl>'
