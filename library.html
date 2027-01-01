@@ -63,8 +63,8 @@ h2.sec-head::after{content:"";display:block;width:1px;height:26px;background:var
 .readlinks{display:flex;gap:8px 10px;flex-wrap:wrap;justify-content:center;margin-top:16px;position:relative;z-index:1}
 .readlinks a,.readlinks button{font:inherit;font-size:12.5px;letter-spacing:.1em;background:none;border:1px solid var(--accent);border-radius:999px;padding:8px 18px;min-height:44px;color:var(--accent);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
 .readlinks a:hover,.readlinks button:hover{background:var(--accent);color:var(--paper)}
-.reader{margin-top:18px;border-top:1px solid var(--line);padding-top:16px;position:relative;z-index:1}
-.reader pre{white-space:pre-wrap;word-break:break-word;font-family:var(--serif);font-size:14px;line-height:2.05;color:var(--ink-soft);max-height:70vh;overflow:auto;text-align:left;padding-right:6px}
+.reader{margin-top:18px;border-top:1px solid var(--line);padding-top:16px;position:relative;z-index:1;max-height:70vh;overflow:auto}
+.reader pre{white-space:pre-wrap;word-break:break-word;font-family:var(--serif);font-size:14px;line-height:2.05;color:var(--ink-soft);text-align:left;padding-right:6px}
 .tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 12px;font-size:11.5px;letter-spacing:.1em;color:var(--ink-soft);margin:0 4px 6px}
 .filters{display:flex;gap:8px 10px;flex-wrap:wrap;justify-content:center;align-items:center;margin:12px 0 22px}
 .filters button{font:inherit;font-size:12px;letter-spacing:.16em;background:none;border:1px solid var(--line);border-radius:999px;padding:8px 18px;min-height:44px;color:var(--ink-soft);cursor:pointer}
@@ -89,6 +89,7 @@ h2.sec-head::after{content:"";display:block;width:1px;height:26px;background:var
 footer{border-top:1px solid var(--line);padding:44px 24px 54px;text-align:center;margin-top:70px}
 footer p{font-size:10.5px;color:var(--ink-faint);letter-spacing:.08em;line-height:2.1}
 @media(max-width:640px){.sb-in{padding:9px 20px}header{padding:52px 20px 0}.theme-toggle{top:14px;right:20px}.wrap{padding:0 8px}.shelf{padding:16px 5px 12px}.spines{display:grid;grid-template-columns:repeat(8,1fr);column-gap:2px;row-gap:8px}#spines{display:flex;justify-content:center;gap:2px}#spines .book{flex:0 0 calc((100% - 14px)/8)}.book,.book.small{width:auto;min-width:0}.bookdetail,.ep{padding:26px 22px 20px}footer{padding:38px 20px 48px}}
+button.cell.jump{cursor:pointer;font:inherit}button.cell.jump:hover{border-color:var(--accent);color:var(--accent)}mark{background:#f3d27a;color:#1c1b18;padding:0 2px}
 </style>
 <script>try{if(localStorage.getItem("shrine-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
 </head>
@@ -104,12 +105,12 @@ footer p{font-size:10.5px;color:var(--ink-faint);letter-spacing:.08em;line-heigh
 <div class="wrap">
 
 <h2 class="sec-head">書架</h2>
-<p class="shelf-label">古代の出典（エピソード一致率の分母に含む6冊）</p>
+<p class="shelf-label">古代の出典（エピソード一致率の分母に含む7冊）</p>
 <div class="shelf" id="book-fudoki"><div class="spines" id="spines"></div></div>
 <div class="bookdetail" id="bookdetail"></div>
 <p class="note">竹内文書・九鬼文書は、原文の全文が一般公開されていないため、この棚の比較対象には入れていません（神様紹介の出典としては、公開資料で確認できた範囲だけを載せています）。秀真伝・上記は後世に成立・伝来した文献で、記紀とは記述が異なる場合があります。どちらが正しいかを断定する棚ではなく、記述の有無と違いを並べる棚です。</p>
 
-<p class="shelf-label">後世の風土記・地誌（エピソード一致率の分母に含む31点）</p>
+<p class="shelf-label">後世の風土記・地誌（エピソード一致率の分母に含む30点）</p>
 <div class="shelf"><div class="spines" id="spines2"></div></div>
 <div class="bookdetail" id="bookdetail2"></div>
 <p class="note">古代の風土記は713年の官命で諸国が提出したものですが、まとまって残るのは五か国と他書引用の逸文だけです。江戸時代以降、「風土記」を名乗る地誌が各地で編まれ、村ごとの社寺・伝承を記しました。古代の出典とは層が違うため棚を分けていますが、エピソード一致率の分母には含めています。グレーの短冊は公開先未確認の本で、押しても開きません（存在しないという意味ではありません）。</p>
@@ -119,8 +120,13 @@ footer p{font-size:10.5px;color:var(--ink-faint);letter-spacing:.08em;line-heigh
 <p class="note">明治初年、政府は各藩・県に大小神社の取調帳・明細帳を出させました。全国まとまった一冊ではなく、各地の公文書館・図書館に散らばっています。色の付いた短冊を押すと、その地域で確認できた所蔵先と公開状況が出ます。グレーの短冊は公開先未確認の地域で、押しても開きません。「公開先未確認」は、ネットで画像・目録を確認できなかったという意味で、存在しないという意味ではありません。確認できた地域から順にリンクを足していきます。</p>
 
 
+<p class="shelf-label">古史古伝（後世に伝わる文献・一致率の分母には含めません）</p>
+<div class="shelf"><div class="spines" id="spines4"></div></div>
+<div class="bookdetail" id="bookdetail4"></div>
+<p class="note">古史古伝は、成立・伝来に諸説がある後世の文献群です。ここでは公開資料で確認できた範囲だけを並べ、本文が取れるものはこの棚で読める形にし、取れないものはグレーの短冊にしています。記紀の記述とどちらが正しいかを断定する棚ではありません。エピソード一致率の分母には含めていません（全エピソードの判定が済んでいないため）。</p>
+
 <h2 class="sec-head">エピソード一致率</h2>
-<p>同じ出来事が、分母37冊（古代の出典6冊＋後世の風土記・地誌31点）のうち何冊に「内容ほぼ一致」で載っているかをパーセンテージで示し、高い順に並べています。風土記は五風土記＋逸文で1冊と数えます。内容が異なる形で載っている本は「異なる」と区別して数えません。「未確認」は、公開されている原文・訳文で裏が取れなかったもので、分母に含めたまま一致には数えていません。後世地誌31点は個別の全文照合が済んでいないため、現時点では全件「未確認」として分母に入れています。そのため率は「確認できた一致」の下限で、後世地誌の照合が進めば上がる可能性があります。</p>
+<p>同じ出来事が、分母37冊（古代の出典7冊＋後世の風土記・地誌30点）のうち何冊に「内容ほぼ一致」で載っているかをパーセンテージで示し、高い順に並べています。風土記は五風土記＋逸文で1冊と数えます。内容が異なる形で載っている本は「異なる」と区別して数えません。「未確認」は、公開されている原文・訳文で裏が取れなかったもので、分母に含めたまま一致には数えていません。後世地誌30点と延喜式神名帳は個別の全文照合が済んでいないため、現時点では全件「未確認」として分母に入れています。そのため率は「確認できた一致」の下限で、後世地誌の照合が進めば上がる可能性があります。</p>
 <div class="filters" id="filters" role="group" aria-label="一致率フィルター">
 <button data-min="11" aria-pressed="false">11%だけ</button>
 <button data-min="8" aria-pressed="false">8%以上</button>
@@ -144,15 +150,17 @@ footer p{font-size:10.5px;color:var(--ink-faint);letter-spacing:.08em;line-heigh
 <script>
 document.getElementById("themeToggle").onclick=function(){var d=document.documentElement.getAttribute("data-theme")==="dark";if(d)document.documentElement.removeAttribute("data-theme");else document.documentElement.setAttribute("data-theme","dark");try{localStorage.setItem("shrine-theme",d?"light":"dark");}catch(e){}};
 const BOOKS=[
- {id:"kojiki",name:"古事記",cls:"b1",sub:"712年",desc:"太安万侶が編纂し元明天皇に献上された、日本最古の歴史書。神代から推古天皇まで。",full:"全文取得可（青空文庫・國學院大學ビューアー・Wikisource）",read:[["本文を読む（國學院大學 古事記ビューアー・外部）","https://kojiki.kokugakuin.ac.jp"],["現代語訳を読む（青空文庫・外部）","https://www.aozora.gr.jp/cards/001518/card51732.html"]]},
- {id:"shoki",name:"日本書紀",cls:"b2",sub:"720年",desc:"舎人親王らが編纂した正史。神代から持統天皇まで30巻。一書（異伝）を併記する。",full:"全文取得可（Wikisource原文・NDL国史大系）",read:[["本文を読む（Wikisource 新譯日本書紀 巻第一・外部）","https://ja.wikisource.org/wiki/%E6%96%B0%E8%AD%AF%E6%97%A5%E6%9C%AC%E6%9B%B8%E7%B4%80_(%E9%A3%AF%E7%94%B0%E5%BC%9F%E6%B2%BB%E8%A8%B3)/%E5%8D%B7%E7%AC%AC%E4%B8%80"]]},
- {id:"kuji",name:"先代旧事本紀",cls:"b3",sub:"平安初期頃",desc:"物部氏・尾張氏の伝承を含む全10巻。成立は記紀より後とされる。",full:"全文取得可（Wikisource）",read:[["本文を読む（Wikisource・外部）","https://ja.wikisource.org/wiki/%E5%85%88%E4%BB%A3%E6%97%A7%E4%BA%8B%E6%9C%AC%E7%B4%80"]]},
- {id:"uetsu",name:"上記鈔訳",cls:"b4",sub:"ウエツフミ",desc:"豊後国に伝わる上記（ウエツフミ）の鈔訳（1877年、吉良義風）。原本は大分県立図書館で画像公開（CC BY）。",full:"鈔訳の全文取得可（NDL近代デジタルライブラリー）",read:[["本文を読む（上記鈔訳・NDLデジタルコレクション・外部）","https://dl.ndl.go.jp/pid/1103458"]]},
+ {id:"kojiki",name:"古事記",cls:"b1",sub:"712年",desc:"太安万侶が編纂し元明天皇に献上された、日本最古の歴史書。神代から推古天皇まで。",full:"本文をこの棚で読めます（書き下し・訳CC0）",hosted:[["本文をここで読む（書き下し・訳、CC0）", "library-text-kojiki.txt"]],read:[["本文を読む（國學院大學 古事記ビューアー・外部）","https://kojiki.kokugakuin.ac.jp"],["現代語訳を読む（青空文庫・外部）","https://www.aozora.gr.jp/cards/001518/card51732.html"]]},
+ {id:"shoki",name:"日本書紀",cls:"b2",sub:"720年",desc:"舎人親王らが編纂した正史。神代から持統天皇まで30巻。一書（異伝）を併記する。",full:"本文をこの棚で読めます（訓読・訳CC0）",hosted:[["本文をここで読む（訓読・訳、CC0）", "library-text-shoki.txt"]],read:[["本文を読む（Wikisource 新譯日本書紀 巻第一・外部）","https://ja.wikisource.org/wiki/%E6%96%B0%E8%AD%AF%E6%97%A5%E6%9C%AC%E6%9B%B8%E7%B4%80_(%E9%A3%AF%E7%94%B0%E5%BC%9F%E6%B2%BB%E8%A8%B3)/%E5%8D%B7%E7%AC%AC%E4%B8%80"]]},
+ {id:"kuji",name:"先代旧事本紀",cls:"b3",sub:"平安初期頃",desc:"物部氏・尾張氏の伝承を含む全10巻。成立は記紀より後とされる。",full:"本文をこの棚で読めます（NDL OCR・誤読含む）",hosted:[["本文を読む（NDL OCR・その1）", "library-text-kuji-1.txt"], ["本文を読む（NDL OCR・その2）", "library-text-kuji-2.txt"], ["本文を読む（NDL OCR・その3）", "library-text-kuji-3.txt"], ["本文を読む（NDL OCR・その4）", "library-text-kuji-4.txt"], ["本文を読む（NDL OCR・その5）", "library-text-kuji-5.txt"]],read:[["本文を読む（Wikisource・外部）","https://ja.wikisource.org/wiki/%E5%85%88%E4%BB%A3%E6%97%A7%E4%BA%8B%E6%9C%AC%E7%B4%80"]]},
+ {id:"uetsu",name:"上記鈔訳",cls:"b4",sub:"ウエツフミ",desc:"豊後国に伝わる上記（ウエツフミ）の鈔訳（1877年、吉良義風）。原本は大分県立図書館で画像公開（CC BY）。",full:"本文をこの棚で読めます（NDL OCR・誤読含む）",hosted:[["本文を読む（NDL OCR・歴史部1）", "library-text-uetsu-1.txt"], ["本文を読む（NDL OCR・歴史部2）", "library-text-uetsu-2.txt"], ["本文を読む（NDL OCR・歴史部3）", "library-text-uetsu-3.txt"]],read:[["本文を読む（上記鈔訳・NDLデジタルコレクション・外部）","https://dl.ndl.go.jp/pid/1103458"]]},
  {id:"hotsuma",name:"秀真伝",cls:"b5",sub:"ホツマツタエ",desc:"ヲシテ文字で記されたと伝わる文献。訳文が公開されている。",full:"写本画像は国立公文書館デジタルアーカイブで公開（内閣文庫本）。訳文の公的公開先は未確認",read:[["写本画像を見る（国立公文書館デジタルアーカイブで「ホツマツタヱ」と検索・外部）","https://www.digital.archives.go.jp"],["訳書の目録（NDLサーチ・外部）","https://ndlsearch.ndl.go.jp/books/R100000002-I000002970406"]]},
- {id:"fudoki",name:"風土記",cls:"b6",sub:"五風土記＋逸文",desc:"和銅6年（713）の官命で諸国が提出した地誌。現存は出雲・常陸・播磨・豊後・肥前の五か国と、他書引用の逸文（41か国189条）。一致率では1冊と数えます。",full:"五風土記＋逸文の原文取得可（栗田寛『標注古風土記』1899・『古風土記逸文』底本の公開テキスト／NDLデジタルコレクション）",hosted:"itsubun",read:[["五風土記の底本画像『標注古風土記』（NDLデジタルコレクション・外部）","https://dl.ndl.go.jp/pid/993215"]]},
+ {id:"fudoki",name:"風土記",cls:"b6",sub:"五風土記＋逸文",desc:"和銅6年（713）の官命で諸国が提出した地誌。現存は出雲・常陸・播磨・豊後・肥前の五か国と、他書引用の逸文（41か国189条）。一致率では1冊と数えます。",full:"五風土記＋逸文の原文取得可（栗田寛『標注古風土記』1899・『古風土記逸文』底本の公開テキスト／NDLデジタルコレクション）",hosted:[["出雲国風土記（CC0）", "library-text-fudoki-izumo.txt"], ["常陸国風土記（CC0）", "library-text-fudoki-hitachi.txt"], ["播磨国風土記（CC0）", "library-text-fudoki-harima.txt"], ["豊後国風土記（CC0）", "library-text-fudoki-bungo.txt"], ["肥前国風土記（CC0）", "library-text-fudoki-hizen.txt"], ["古風土記逸文（CC0）", "library-text-itsubun.txt"]],read:[["五風土記の底本画像『標注古風土記』（NDLデジタルコレクション・外部）","https://dl.ndl.go.jp/pid/993215"]]},
+ {id:"engishiki",name:"延喜式神名帳",cls:"b2",sub:"927年",desc:"延喜式巻九・巻十の神名帳。式内社2861座の一覧で、古代の神社を知る基本資料です。",full:"本文をこの棚で読めます（国史大系・NDL OCR）",hosted:[["延喜式の本文を読む（NDL OCR）","library-text-engishiki-1.txt"]],read:[["式内社を引く（國學院大學・外部）","https://d-museum.kokugakuin.ac.jp/sikisyanai/explanatorynote/"]]},
 ];
-const BOOKS2=[{"name": "会津風土記", "cls": "c1", "sub": "福島・会津", "desc": "保科正之が編纂させた会津4郡の地誌。（1666年）", "full": "インターネット公開なし（書陵部画像は利用申請要）"}, {"name": "新編会津風土記", "cls": "c2", "sub": "福島・会津", "desc": "会津藩の官撰地誌。村ごとに社寺・旧跡を記す。（1809年・120巻）", "full": "NDLデジタルコレクション・会津若松市デジタルアーカイブ（インターネット公開）", "read": [["本文画像を読む（NDL・外部）", "https://dl.ndl.go.jp/pid/1179220/1/67"], ["本文画像を読む（会津若松市・外部）", "https://adeac.jp/city-aizuwakamatsu/texthtml/d200020/mp800040-100080/ht000090"]]}, {"name": "新撰陸奥風土記", "cls": "c3", "sub": "東北", "desc": "陸奥国の地誌。（江戸後期）", "full": "公開先未確認"}, {"name": "前橋風土記", "cls": "c4", "sub": "群馬・前橋", "desc": "前橋藩領の地誌。（江戸後期）", "full": "公開先未確認"}, {"name": "佐倉風土記", "cls": "c5", "sub": "千葉・佐倉", "desc": "佐倉藩領の地誌。（江戸後期）", "full": "公開先未確認"}, {"name": "新編武蔵風土記稿", "cls": "c6", "sub": "東京・埼玉", "desc": "幕府地誌調所が編んだ武蔵22郡（御府内除く）の地誌。（1830年・265巻）", "full": "NDLデジタルコレクション（インターネット公開）", "read": [["本文画像を読む（NDL・外部）", "https://dl.ndl.go.jp/pid/763984"]]}, {"name": "御府内備考", "cls": "c1", "sub": "東京・江戸", "desc": "江戸御府内の地誌。大日本地誌大系収録。（江戸後期）", "full": "大日本地誌大系収録（NDLデジタルコレクション）"}, {"name": "新編相模国風土記稿", "cls": "c2", "sub": "神奈川", "desc": "幕府による相模国の地誌。（1841年・125巻）", "full": "NDLデジタルコレクション（インターネット公開）", "read": [["本文画像を読む（NDL・外部）", "https://dl.ndl.go.jp/pid/763967"]]}, {"name": "新編鎌倉志・鎌倉攬勝考", "cls": "c3", "sub": "神奈川・鎌倉", "desc": "鎌倉の地誌。大日本地誌大系収録。（江戸後期）", "full": "大日本地誌大系収録"}, {"name": "甲斐国志", "cls": "c4", "sub": "山梨", "desc": "甲斐国の地誌。大日本地誌大系別巻。（江戸後期）", "full": "大日本地誌大系収録"}, {"name": "斐太後風土記", "cls": "c5", "sub": "岐阜・飛騨", "desc": "富田礼彦編、飛騨国の地誌。大日本地誌大系収録。（江戸後期）", "full": "国立公文書館デジタルアーカイブ・NDLデジタルコレクション", "read": [["本文画像を読む（国立公文書館・外部）", "https://www.digital.archives.go.jp/item/en/4141254"]]}, {"name": "木曽路名所図会", "cls": "c6", "sub": "長野・岐阜", "desc": "木曽路の名所図会。大日本地誌大系・諸国叢書収録。（江戸後期）", "full": "大日本地誌大系収録"}, {"name": "遠江国風土記伝", "cls": "c1", "sub": "静岡・遠江", "desc": "遠江国の地誌。（江戸後期）", "full": "公開先未確認"}, {"name": "三国地誌", "cls": "c2", "sub": "三重・伊賀伊勢志摩", "desc": "伊賀・伊勢・志摩三国の地誌。大日本地誌大系収録。（江戸後期）", "full": "大日本地誌大系収録"}, {"name": "伊勢参宮名所図会", "cls": "c3", "sub": "三重・伊勢", "desc": "伊勢参宮の名所図会。大日本地誌大系収録。（江戸後期）", "full": "大日本地誌大系収録"}, {"name": "若狭郡県志", "cls": "c4", "sub": "福井・若狭", "desc": "若狭国の地誌。大日本地誌大系・諸国叢書北陸収録。（江戸後期）", "full": "大日本地誌大系収録"}, {"name": "越前名勝志", "cls": "c5", "sub": "福井・越前", "desc": "越前国の地誌。大日本地誌大系・諸国叢書北陸収録。（江戸後期）", "full": "大日本地誌大系収録"}, {"name": "能登名跡志", "cls": "c6", "sub": "石川・能登", "desc": "能登国の地誌。大日本地誌大系・諸国叢書北陸収録。（江戸後期）", "full": "大日本地誌大系収録"}, {"name": "越中旧事記", "cls": "c1", "sub": "富山・越中", "desc": "越中国の地誌。大日本地誌大系・諸国叢書北陸収録。（江戸後期）", "full": "大日本地誌大系収録"}, {"name": "三州地理志稿", "cls": "c2", "sub": "新潟・越後ほか", "desc": "富田景周原著の地誌。大日本地誌大系収録。（江戸後期）", "full": "大日本地誌大系収録"}, {"name": "山州名跡志", "cls": "c3", "sub": "京都・山城", "desc": "山城国の名跡地誌。大日本地誌大系収録。（江戸後期）", "full": "大日本地誌大系収録"}, {"name": "近江国輿地志略", "cls": "c4", "sub": "滋賀・近江", "desc": "近江国の地誌。大日本地誌大系収録。（江戸後期）", "full": "大日本地誌大系収録"}, {"name": "摂陽群談", "cls": "c5", "sub": "大阪・摂津", "desc": "摂津国の地誌。大日本地誌大系収録。（江戸後期）", "full": "大日本地誌大系収録"}, {"name": "五畿内志・泉州志", "cls": "c6", "sub": "近畿", "desc": "五畿内と和泉国の地誌。大日本地誌大系収録。（江戸後期）", "full": "大日本地誌大系収録"}, {"name": "紀伊続風土記", "cls": "c1", "sub": "和歌山・紀伊", "desc": "仁井田好古ら編、紀伊国の地誌。神社考定を含む。（1839年頃）", "full": "NDLデジタルコレクション収録（明治43年刊本）", "read": [["本文画像を読む（NDL・外部）", "https://dl.ndl.go.jp/info:ndljp/pid/765518/291"]]}, {"name": "雲陽誌", "cls": "c2", "sub": "島根・出雲", "desc": "出雲国の地誌。大日本地誌大系収録。（江戸後期）", "full": "NDLデジタルコレクション（インターネット公開）", "read": [["本文画像を読む（NDL・外部）", "https://dl.ndl.go.jp/pid/1194083"]]}, {"name": "豊前志", "cls": "c3", "sub": "福岡・大分", "desc": "豊前国の地誌。大日本地誌大系収録。（江戸後期）", "full": "大日本地誌大系収録"}, {"name": "筑前国続風土記", "cls": "c4", "sub": "福岡・筑前", "desc": "貝原益軒による筑前15郡の地誌。（1703年）", "full": "インターネット公開なし（写本画像は書陵部申請要、活字本は書籍・NDL送信限定）"}, {"name": "壱岐国続風土記", "cls": "c5", "sub": "長崎・壱岐", "desc": "壱岐国の地誌。（江戸後期）", "full": "公開先未確認"}, {"name": "日本地誌提要", "cls": "c6", "sub": "全国", "desc": "明治の官撰全国地誌。全国分が完成した唯一の例。（1874〜79年・77巻）", "full": "国立公文書館デジタルアーカイブ・NDLデジタルコレクション", "read": [["本文画像を読む（国立公文書館・外部）", "https://www.digital.archives.go.jp/file/1259498"]]}, {"name": "延喜式神名帳", "cls": "c1", "sub": "全国", "desc": "風土記ではないが近い棚。式内社2861処の一覧。（927年）", "full": "國學院大學延喜式内社データベース", "read": [["式内社を引く（國學院大學・外部）", "https://d-museum.kokugakuin.ac.jp/sikisyanai/explanatorynote/"]]}];
+const BOOKS2=[{"name": "会津風土記", "cls": "c1", "sub": "福島・会津", "desc": "保科正之が編纂させた会津4郡の地誌。（1666年）", "full": "インターネット公開なし（書陵部画像は利用申請要）"}, {"name": "新編会津風土記", "cls": "c2", "sub": "福島・会津", "desc": "会津藩の官撰地誌。村ごとに社寺・旧跡を記す。（1809年・120巻）", "full": "NDLデジタルコレクション・会津若松市デジタルアーカイブ（インターネット公開）／OCR本文をこの棚で読めます", "read": [["本文画像を読む（NDL・外部）", "https://dl.ndl.go.jp/pid/1179220/1/67"], ["本文画像を読む（会津若松市・外部）", "https://adeac.jp/city-aizuwakamatsu/texthtml/d200020/mp800040-100080/ht000090"]], "hosted": [["本文を読む（NDL OCR・第１−１０）", "library-text-shinpen-aizu-1.txt"], ["本文を読む（NDL OCR・第１１−１７）", "library-text-shinpen-aizu-2.txt"], ["本文を読む（NDL OCR・第１８−２４）", "library-text-shinpen-aizu-3.txt"], ["本文を読む（NDL OCR・第２５−３４）", "library-text-shinpen-aizu-4.txt"], ["本文を読む（NDL OCR・第３５−４７）", "library-text-shinpen-aizu-5.txt"], ["本文を読む（NDL OCR・第４８−５３）", "library-text-shinpen-aizu-6.txt"], ["本文を読む（NDL OCR・第５４−６１）", "library-text-shinpen-aizu-7.txt"], ["本文を読む（NDL OCR・第６２−６８）", "library-text-shinpen-aizu-8.txt"], ["本文を読む（NDL OCR・第６９−７９）", "library-text-shinpen-aizu-9.txt"], ["本文を読む（NDL OCR・第８０−８９）", "library-text-shinpen-aizu-10.txt"], ["本文を読む（NDL OCR・第９９−１０８）", "library-text-shinpen-aizu-11.txt"], ["本文を読む（NDL OCR・第１０９−１２０）", "library-text-shinpen-aizu-12.txt"]]}, {"name": "新撰陸奥風土記", "cls": "c3", "sub": "東北", "desc": "陸奥国の地誌。（江戸後期）", "full": "公開先未確認"}, {"name": "前橋風土記", "cls": "c4", "sub": "群馬・前橋", "desc": "前橋藩領の地誌。（江戸後期）", "full": "公開先未確認"}, {"name": "佐倉風土記", "cls": "c5", "sub": "千葉・佐倉", "desc": "佐倉藩領の地誌。（江戸後期）", "full": "公開先未確認"}, {"name": "新編武蔵風土記稿", "cls": "c6", "sub": "東京・埼玉", "desc": "幕府地誌調所が編んだ武蔵22郡（御府内除く）の地誌。（1830年・265巻）", "full": "NDLデジタルコレクション（インターネット公開）／OCR本文をこの棚で読めます", "read": [["本文画像を読む（NDL・外部）", "https://dl.ndl.go.jp/pid/763984"]], "hosted": [["本文を読む（NDL OCR・巻之１　総国図説，巻之２　建置沿革，巻之３　建置沿革，巻之４　建置沿革，巻之５　任国革表）", "library-text-musashi-1.txt"], ["本文を読む（NDL OCR・巻之６　山川，巻之７　山川，巻之８　芸文，巻之９　豊島郡之１，巻之１０　豊島郡之２）", "library-text-musashi-2.txt"], ["本文を読む（NDL OCR・巻之１１　豊島郡之３，巻之１２　豊島郡之４，巻之１３　豊島郡之５，巻之１４　豊島郡之６，巻之１５　豊島郡之７，巻之１６　豊島郡之８，巻之１７　豊島郡之９）", "library-text-musashi-3.txt"], ["本文を読む（NDL OCR・巻之１８　豊島郡之１０，巻之１９　豊島郡之１１，巻之２０　葛飾郡之１，巻之２１　葛飾郡之２，巻之２２　葛飾郡之３，巻之２３　葛飾郡之４，巻之２４　葛飾郡之５）", "library-text-musashi-4.txt"], ["本文を読む（NDL OCR・巻之２５　葛飾郡之６，巻之２６　葛飾郡之７，巻之２７　葛飾郡之８，巻之２８　葛飾郡之９，巻之２９　葛飾郡之１０，巻之３０　葛飾郡之１１，巻之３１　葛飾郡之１２）", "library-text-musashi-5.txt"], ["本文を読む（NDL OCR・巻之３２　葛飾郡之１３，巻之３３　葛飾郡之１４，巻之３４　葛飾郡之１５，巻之３５　葛飾郡之１６，巻之３６　葛飾郡之１７，巻之３７　葛飾郡之１８，巻之３８　葛飾郡之１９，巻之３９　荏原郡之１）", "library-text-musashi-6.txt"], ["本文を読む（NDL OCR・巻之４０　荏原郡之２，巻之４１　荏原郡之３，巻之４２　荏原郡之４，巻之４３　荏原郡之５，巻之４４　荏原郡之６，巻之４５　荏原郡之７，巻之４６　荏原郡之８，巻之４７　荏原郡之９）", "library-text-musashi-7.txt"], ["本文を読む（NDL OCR・巻之４８　荏原郡之１０，巻之４９　荏原郡之１１，巻之５０　荏原郡之１２，巻之５１　荏原郡之１３，巻之５２　荏原郡之１４，巻之５３　荏原郡之１５，巻之５４　荏原郡之１６，巻之５５　荏原郡之１７）", "library-text-musashi-8.txt"], ["本文を読む（NDL OCR・巻之５６　荏原郡之１８，巻之５７　荏原郡之１９，巻之５８　橘樹郡之１，巻之５９　橘樹郡之２，巻之６０　橘樹郡之３，巻之６１　橘樹郡之４，巻之６２　橘樹郡之５）", "library-text-musashi-9.txt"], ["本文を読む（NDL OCR・巻之６３　橘樹郡之６，巻之６４　橘樹郡之７，巻之６５　橘樹郡之８，巻之６６　橘樹郡之９，巻之６７　橘樹郡之１０，巻之６８　橘樹郡之１１）", "library-text-musashi-10.txt"], ["本文を読む（NDL OCR・巻之６９　橘樹郡之１２，巻之７０　橘樹郡之１３，巻之７１　橘樹郡之１４，巻之７２　橘樹郡之１５，巻之７３　久良岐郡之１，巻之７４　久良岐郡之２，巻之７５　久良岐郡之３）", "library-text-musashi-11.txt"], ["本文を読む（NDL OCR・巻之７６　久良岐郡之４，巻之７７　久良岐郡之５，巻之７８　久良岐郡之６，巻之７９　久良岐郡之７，巻之８０　久良岐郡之８，）", "library-text-musashi-12.txt"], ["本文を読む（NDL OCR・巻之８１　都筑郡之１，巻之８２　都筑郡之２，巻之８３　都筑郡之３，巻之８４　都筑郡之４，巻之８５　都筑郡之５，巻之８６　都筑郡之６，巻之８７　都筑郡之７，巻之８８　都筑郡之８）", "library-text-musashi-13.txt"], ["本文を読む（NDL OCR・巻之８９　多磨郡之１，巻之９０　多磨郡之２，巻之９１　多磨郡之３，巻之９２　多磨郡之４）", "library-text-musashi-14.txt"], ["本文を読む（NDL OCR・巻之９３　多磨郡之５，巻之９４　多磨郡之６，巻之９５　多磨郡之７，巻之９６　多磨郡之８，巻之９７　多磨郡之９）", "library-text-musashi-15.txt"], ["本文を読む（NDL OCR・巻之９８　多磨郡之１０，巻之９９　多磨郡之１１，巻之１００　多磨郡之１２，巻之１０１　多磨郡之１３，巻之１０２上　多磨郡之１４上，巻之１０２下　多磨郡之１４下）", "library-text-musashi-16.txt"], ["本文を読む（NDL OCR・巻之１０３　多磨郡之１５，巻之１０４　多磨郡之１６，巻之１０５　多磨郡之１７，巻之１０６　多磨郡之１８）", "library-text-musashi-17.txt"], ["本文を読む（NDL OCR・巻之１０７　多磨郡之１９，巻之１０８　多磨郡之２０，巻之１０９　多磨郡之２１，巻之１１０上　多磨郡之２２上，巻之１１０下　多磨郡之２２下）", "library-text-musashi-18.txt"], ["本文を読む（NDL OCR・巻之１１１　多磨郡之２３，巻之１１２　多磨郡之２４，巻之１１３　多磨郡之２５，巻之１１４　多磨郡之２６，巻之１１５　多磨郡之２７，巻之１１６　多磨郡之２８）", "library-text-musashi-19.txt"], ["本文を読む（NDL OCR・巻之１１７　多磨郡之２９，巻之１１８　多磨郡之３０，巻之１１９　多磨郡之３１，巻之１２０　多磨郡之３２，巻之１２１　多磨郡之３３）", "library-text-musashi-20.txt"], ["本文を読む（NDL OCR・巻之１２２　多磨郡之３４，巻之１２３　多磨郡之３５，巻之１２４　多磨郡之３６，巻之１２５　多磨郡之３７，巻之１２６　多磨郡之３８，巻之１２７　多磨郡之３９，巻之１２８　多磨郡之４０）", "library-text-musashi-21.txt"], ["本文を読む（NDL OCR・巻之１２９　新座郡之１，巻之１３０　新座郡之２，巻之１３１　新座郡之３，巻之１３２　新座郡之４，巻之１３３　新座郡之５，巻之１３４　新座郡之６）", "library-text-musashi-22.txt"], ["本文を読む（NDL OCR・巻之１３５　足立郡之１，巻之１３６ 足立郡之２，巻之１３７　足立郡之３，巻之１３８　足立郡之４，巻之１３９　足立郡之５）", "library-text-musashi-23.txt"], ["本文を読む（NDL OCR・巻之１４０　足立郡之６，巻之１４１　足立郡之７，巻之１４２　足立郡之８，巻之１４３　足立郡之９，巻之１４４　足立郡之１０）", "library-text-musashi-24.txt"], ["本文を読む（NDL OCR・巻之１４５　足立郡之１１，巻之１４６　足立郡之１２，巻之１４７　足立郡之１３，巻之１４８　足立郡之１４，巻之１４９　足立郡之１５，巻之１５０　足立郡之１６）", "library-text-musashi-25.txt"], ["本文を読む（NDL OCR・巻之１５１　足立郡之１７，巻之１５２　足立郡之１８，巻之１５３　足立郡之１９，巻之１５４　足立郡之２０）", "library-text-musashi-26.txt"], ["本文を読む（NDL OCR・巻之１５５　足立郡之２１，巻之１５６　入間郡之１，巻之１５７　入間郡之２，巻之１５８　入間郡之３，巻之１５９　入間郡之４）", "library-text-musashi-27.txt"], ["本文を読む（NDL OCR・巻之１６０　入間郡之５，巻之１６１　入間郡之６，巻之１６２　入間郡之７，巻之１６３　入間郡之８，巻之１６４　入間郡之９，巻之１６５　入間郡之１０，巻之１６６　入間郡之１１，巻之１６７　入間郡之１２）", "library-text-musashi-28.txt"], ["本文を読む（NDL OCR・巻之１６８　入間郡之１３，巻之１６９　入間郡之１４，巻之１７０　入間郡之１５，巻之１７１　入間郡之１６，巻之１７２　入間郡之１７，巻之１７３　入間郡之１８，巻之１７４　入間郡之１９，巻之１７５　入間郡之２０）", "library-text-musashi-29.txt"], ["本文を読む（NDL OCR・巻之１７６　高麗郡之１，巻之１７７　高麗郡之２，巻之１７８　高麗郡之３，巻之１７９　高麗郡之４，巻之１８０　高麗郡之５，巻之１８１　高麗郡之６）", "library-text-musashi-30.txt"], ["本文を読む（NDL OCR・巻之１８２　高麗郡之７，巻之１８３　高麗郡之８，巻之１８４　高麗郡之９，巻之１８５　高麗郡之１０，巻之１８６　比企郡之１，巻之１８７　比企郡之２，巻之１８８　比企郡之３，巻之１８９　比企郡之４）", "library-text-musashi-31.txt"], ["本文を読む（NDL OCR・巻之１９０　比企郡之５，巻之１９１　比企郡之６，巻之１９２　比企郡之７，巻之１９３　比企郡之８，巻之１９４　比企郡之９，巻之１９５　比企郡之１０）", "library-text-musashi-32.txt"], ["本文を読む（NDL OCR・巻之１９６　横見郡之１，巻之１９７　横見郡之２，巻之１９８　横見郡之３，巻之１９９　崎玉郡之１，巻之２００　崎玉郡之２，巻之２０１　崎玉郡之３，巻之２０２　崎玉郡之４，）", "library-text-musashi-33.txt"], ["本文を読む（NDL OCR・巻之２０３　崎玉郡之５，巻之２０４　崎玉郡之６，巻之２０５　崎玉郡之７，巻之２０６　崎玉郡之８，巻之２０７　崎玉郡之９，巻之２０８　崎玉郡之１０，巻之２０９　崎玉郡之１１，巻之２１０　崎玉郡之１２）", "library-text-musashi-34.txt"], ["本文を読む（NDL OCR・巻之２１１　崎玉郡之１３，巻之２１２　崎玉郡之１４，巻之２１３　崎玉郡之１５，巻之２１４　崎玉郡之１６，巻之２１５　崎玉郡之１７，巻之２１６　崎玉郡之１８，巻之２１７　崎玉郡之１９，巻之２１８　崎玉郡之２０）", "library-text-musashi-35.txt"], ["本文を読む（NDL OCR・巻之２１９　大里郡之１，巻之２２０　大里郡之２，巻之２２１　大里郡之３，巻之２２２　男衾郡之１，巻之２２３　男衾郡之２，巻之２２４　男衾郡之３，巻之２２５　男衾郡之４）", "library-text-musashi-36.txt"], ["本文を読む（NDL OCR・巻之２２６　幡羅郡之１，巻之２２７　幡羅郡之２，巻之２２８　幡羅郡之３，巻之２２９　幡羅郡之４，巻之２３０　榛沢郡之１，巻之２３１　榛沢郡之２，巻之２３２　榛沢郡之３，巻之２３３　榛沢郡之４，巻之２３４　榛沢郡之５）", "library-text-musashi-37.txt"], ["本文を読む（NDL OCR・巻之２３５　那賀郡之１，巻之２３６　那賀郡之２，巻之２３７　那賀郡之３，巻之２３８　児玉郡之１，巻之２３９　児玉郡之２，巻之２４０　児玉郡之３，巻之２４１　児玉郡之４，巻之２４２　児玉郡之５，巻之２４３　加美郡之１，巻之２４４　加美郡之２，巻之２４５　加美郡之３）", "library-text-musashi-38.txt"], ["本文を読む（NDL OCR・巻之２４６　秩父郡之１，巻之２４７　秩父郡之２，巻之２４８　秩父郡之３，巻之２４９　秩父郡之４，巻之２５０　秩父郡之５，巻之２５１　秩父郡之６，巻之２５２　秩父郡之７，巻之２５３　秩父郡之８，巻之２５４　秩父郡之９，巻之２５５　秩父郡之１０）", "library-text-musashi-39.txt"], ["本文を読む（NDL OCR・巻之２５６　秩父郡之１１，巻之２５７　秩父郡之１２，巻之２５８　秩父郡之１３，巻之２５９　秩父郡之１４，巻之２６０　秩父郡之１５，巻之２６１　秩父郡之１６，巻之２６２　秩父郡之１７，巻之２６３　秩父郡之１８，巻之２６４　秩父郡之１９，巻之２６５　秩父郡之２０，附録１巻　編集姓氏）", "library-text-musashi-40.txt"], ["本文を読む（NDL OCR・巻158）", "library-text-musashi-41.txt"]]}, {"name": "御府内備考", "cls": "c1", "sub": "東京・江戸", "desc": "江戸御府内の地誌。大日本地誌大系収録。（江戸後期）", "full": "大日本地誌大系収録（NDLデジタルコレクション）／OCR本文をこの棚で読めます", "hosted": [["本文を読む（NDL OCR・第1巻）", "library-text-gofunai-1.txt"], ["本文を読む（NDL OCR・第2巻）", "library-text-gofunai-2.txt"], ["本文を読む（NDL OCR・第3巻）", "library-text-gofunai-3.txt"], ["本文を読む（NDL OCR・第4巻）", "library-text-gofunai-4.txt"]]}, {"name": "新編相模国風土記稿", "cls": "c2", "sub": "神奈川", "desc": "幕府による相模国の地誌。（1841年・125巻）", "full": "NDLデジタルコレクション（インターネット公開）／OCR本文をこの棚で読めます", "read": [["本文画像を読む（NDL・外部）", "https://dl.ndl.go.jp/pid/763967"]], "hosted": [["本文を読む（NDL OCR・第1輯）", "library-text-sagami-1.txt"], ["本文を読む（NDL OCR・第2輯）", "library-text-sagami-2.txt"], ["本文を読む（NDL OCR・第3輯）", "library-text-sagami-3.txt"], ["本文を読む（NDL OCR・第4輯）", "library-text-sagami-4.txt"], ["本文を読む（NDL OCR・第5輯）", "library-text-sagami-5.txt"]]}, {"name": "新編鎌倉志・鎌倉攬勝考", "cls": "c3", "sub": "神奈川・鎌倉", "desc": "鎌倉の地誌。大日本地誌大系収録。（江戸後期）", "full": "大日本地誌大系収録"}, {"name": "甲斐国志", "cls": "c4", "sub": "山梨", "desc": "甲斐国の地誌。大日本地誌大系別巻。（江戸後期）", "full": "大日本地誌大系収録／OCR本文をこの棚で読めます", "hosted": [["本文を読む（NDL OCR・上）", "library-text-kai-1.txt"], ["本文を読む（NDL OCR・下）", "library-text-kai-2.txt"]]}, {"name": "斐太後風土記", "cls": "c5", "sub": "岐阜・飛騨", "desc": "富田礼彦編、飛騨国の地誌。大日本地誌大系収録。（江戸後期）", "full": "国立公文書館デジタルアーカイブ・NDLデジタルコレクション／OCR本文をこの棚で読めます", "read": [["本文画像を読む（国立公文書館・外部）", "https://www.digital.archives.go.jp/item/en/4141254"]], "hosted": [["本文を読む（NDL OCR・上）", "library-text-hida-1.txt"], ["本文を読む（NDL OCR・下）", "library-text-hida-2.txt"]]}, {"name": "木曽路名所図会", "cls": "c6", "sub": "長野・岐阜", "desc": "木曽路の名所図会。大日本地誌大系・諸国叢書収録。（江戸後期）", "full": "大日本地誌大系収録"}, {"name": "遠江国風土記伝", "cls": "c1", "sub": "静岡・遠江", "desc": "遠江国の地誌。（江戸後期）", "full": "本文をこの棚で読めます（NDL OCR・誤読含む）", "hosted": [["本文を読む（NDL OCR・全）", "library-text-toomi-1.txt"]]}, {"name": "三国地誌", "cls": "c2", "sub": "三重・伊賀伊勢志摩", "desc": "伊賀・伊勢・志摩三国の地誌。大日本地誌大系収録。（江戸後期）", "full": "上巻（巻1〜56）のOCR本文をこの棚で読めます。下巻は未取り込み", "hosted": [["本文を読む（NDL OCR・上（巻1〜56））", "library-text-sangoku-1.txt"]]}, {"name": "伊勢参宮名所図会", "cls": "c3", "sub": "三重・伊勢", "desc": "伊勢参宮の名所図会。大日本地誌大系収録。（江戸後期）", "full": "大日本地誌大系収録／OCR本文をこの棚で読めます", "hosted": [["本文を読む（NDL OCR・巻之上）", "library-text-ise-sangu-1.txt"], ["本文を読む（NDL OCR・巻之下）", "library-text-ise-sangu-2.txt"]]}, {"name": "若狭郡県志", "cls": "c4", "sub": "福井・若狭", "desc": "若狭国の地誌。大日本地誌大系・諸国叢書北陸収録。（江戸後期）", "full": "大日本地誌大系収録／OCR本文をこの棚で読めます", "hosted": [["本文を読む（諸国叢書 北陸1・NDL OCR）", "library-text-hokuriku1-1.txt"]]}, {"name": "越前名勝志", "cls": "c5", "sub": "福井・越前", "desc": "越前国の地誌。大日本地誌大系・諸国叢書北陸収録。（江戸後期）", "full": "大日本地誌大系収録／OCR本文をこの棚で読めます", "hosted": [["本文を読む（諸国叢書 北陸1・NDL OCR）", "library-text-hokuriku1-1.txt"]]}, {"name": "能登名跡志", "cls": "c6", "sub": "石川・能登", "desc": "能登国の地誌。大日本地誌大系・諸国叢書北陸収録。（江戸後期）", "full": "大日本地誌大系収録／OCR本文をこの棚で読めます", "hosted": [["本文を読む（NDL OCR・全）", "library-text-noto-1.txt"]]}, {"name": "越中旧事記", "cls": "c1", "sub": "富山・越中", "desc": "越中国の地誌。大日本地誌大系・諸国叢書北陸収録。（江戸後期）", "full": "大日本地誌大系収録"}, {"name": "三州地理志稿", "cls": "c2", "sub": "新潟・越後ほか", "desc": "富田景周原著の地誌。大日本地誌大系収録。（江戸後期）", "full": "大日本地誌大系収録"}, {"name": "山州名跡志", "cls": "c3", "sub": "京都・山城", "desc": "山城国の名跡地誌。大日本地誌大系収録。（江戸後期）", "full": "大日本地誌大系収録／OCR本文をこの棚で読めます", "hosted": [["本文を読む（NDL OCR・第16巻）", "library-text-yamashiro-1.txt"], ["本文を読む（NDL OCR・第17巻）", "library-text-yamashiro-2.txt"]]}, {"name": "近江国輿地志略", "cls": "c4", "sub": "滋賀・近江", "desc": "近江国の地誌。大日本地誌大系収録。（江戸後期）", "full": "大日本地誌大系収録／OCR本文をこの棚で読めます", "hosted": [["本文を読む（NDL OCR・上）", "library-text-omi-1.txt"], ["本文を読む（NDL OCR・下）", "library-text-omi-2.txt"]]}, {"name": "摂陽群談", "cls": "c5", "sub": "大阪・摂津", "desc": "摂津国の地誌。大日本地誌大系収録。（江戸後期）", "full": "大日本地誌大系収録／OCR本文をこの棚で読めます", "hosted": [["本文を読む（NDL OCR・全）", "library-text-settsu-1.txt"]]}, {"name": "五畿内志・泉州志", "cls": "c6", "sub": "近畿", "desc": "五畿内と和泉国の地誌。大日本地誌大系収録。（江戸後期）", "full": "五畿内志（上中下）のOCR本文をこの棚で読めます。泉州志は未取り込み", "hosted": [["本文を読む（NDL OCR・上巻）", "library-text-gokinai-1.txt"], ["本文を読む（NDL OCR・中巻）", "library-text-gokinai-2.txt"], ["本文を読む（NDL OCR・下巻）", "library-text-gokinai-3.txt"]]}, {"name": "紀伊続風土記", "cls": "c1", "sub": "和歌山・紀伊", "desc": "仁井田好古ら編、紀伊国の地誌。神社考定を含む。（1839年頃）", "full": "第2〜5輯のOCR本文をこの棚で読めます（第1輯はNDL OCR未収録）", "read": [["本文画像を読む（NDL・外部）", "https://dl.ndl.go.jp/info:ndljp/pid/765518/291"]], "hosted": [["本文を読む（NDL OCR・第２輯　伊都，有田，日高，牟婁）", "library-text-kii-1.txt"], ["本文を読む（NDL OCR・第３輯　牟婁，物産，古文書，神社考定）", "library-text-kii-2.txt"], ["本文を読む（NDL OCR・第４輯　高野山部　上）", "library-text-kii-3.txt"], ["本文を読む（NDL OCR・第５輯　高野山部　下）", "library-text-kii-4.txt"]]}, {"name": "雲陽誌", "cls": "c2", "sub": "島根・出雲", "desc": "出雲国の地誌。大日本地誌大系収録。（江戸後期）", "full": "NDLデジタルコレクション（インターネット公開）／OCR本文をこの棚で読めます", "read": [["本文画像を読む（NDL・外部）", "https://dl.ndl.go.jp/pid/1194083"]], "hosted": [["本文を読む（NDL OCR・全）", "library-text-unyo-1.txt"]]}, {"name": "豊前志", "cls": "c3", "sub": "福岡・大分", "desc": "豊前国の地誌。大日本地誌大系収録。（江戸後期）", "full": "大日本地誌大系収録／OCR本文をこの棚で読めます", "hosted": [["本文を読む（NDL OCR・全）", "library-text-buzen-1.txt"]]}, {"name": "筑前国続風土記", "cls": "c4", "sub": "福岡・筑前", "desc": "貝原益軒による筑前15郡の地誌。（1703年）", "full": "インターネット公開なし（写本画像は書陵部申請要、活字本は書籍・NDL送信限定）"}, {"name": "壱岐国続風土記", "cls": "c5", "sub": "長崎・壱岐", "desc": "壱岐国の地誌。（江戸後期）", "full": "公開先未確認"}, {"name": "日本地誌提要", "cls": "c6", "sub": "全国", "desc": "明治の官撰全国地誌。全国分が完成した唯一の例。（1874〜79年・77巻）", "full": "国立公文書館デジタルアーカイブ・NDLデジタルコレクション／OCR本文をこの棚で読めます", "read": [["本文画像を読む（国立公文書館・外部）", "https://www.digital.archives.go.jp/file/1259498"]], "hosted": [["本文を読む（NDL OCR・巻之１−７）", "library-text-teiyo-1.txt"], ["本文を読む（NDL OCR・巻之８−２２）", "library-text-teiyo-2.txt"], ["本文を読む（NDL OCR・巻之２３−３５）", "library-text-teiyo-3.txt"], ["本文を読む（NDL OCR・巻之３６−４２）", "library-text-teiyo-4.txt"], ["本文を読む（NDL OCR・巻之59-61）", "library-text-teiyo-5.txt"], ["本文を読む（NDL OCR・巻之62-64）", "library-text-teiyo-6.txt"], ["本文を読む（NDL OCR・巻之76,77）", "library-text-teiyo-7.txt"], ["本文を読む（NDL OCR・巻之43-58）", "library-text-teiyo-8.txt"], ["本文を読む（NDL OCR・巻之65-75）", "library-text-teiyo-9.txt"]]}];
 const BOOKS3=[{"name": "北海道", "cls": "c1", "sub": "取調帳類", "desc": "神社明細並氏子取調帳・神社明細帳（明治8〜12年等）が文書館公開システムで目録公開。 所蔵・関係先：北海道立文書館。", "full": "目録公開（北海道立文書館）", "read": [["目録を見る（北海道立文書館・外部）", "https://www.bunsho.pref.hokkaido.lg.jp/monjokan/PvtSch/Details/XP00000880000148?returl=%2Fmonjokan%2FPvtSch%2FResultList%23XP00000880000148"]]}, {"name": "青森", "cls": "c2", "sub": "取調帳類", "desc": "この地域の大小神社取調帳・神社明細帳類について、ネットで画像・目録の公開先を確認できていません。各地の公文書館・図書館に残っている可能性があります。", "full": "公開先未確認"}, {"name": "岩手", "cls": "c3", "sub": "取調帳類", "desc": "この地域の大小神社取調帳・神社明細帳類について、ネットで画像・目録の公開先を確認できていません。各地の公文書館・図書館に残っている可能性があります。", "full": "公開先未確認"}, {"name": "宮城", "cls": "c4", "sub": "取調帳類", "desc": "この地域の大小神社取調帳・神社明細帳類について、ネットで画像・目録の公開先を確認できていません。各地の公文書館・図書館に残っている可能性があります。", "full": "公開先未確認"}, {"name": "秋田", "cls": "c5", "sub": "取調帳類", "desc": "秋田県庁文書（戦前）の寺社関係に神社明細帳を含むと事業年報に明記。 所蔵・関係先：秋田県公文書館。", "full": "所蔵確認・ネット画像未確認", "read": [["所蔵案内（秋田県事業年報PDF・外部）", "https://www.pref.akita.lg.jp/uploads/public/archive_0000049382_00/%E4%BB%A4%E5%92%8C7%E5%B9%B4%E5%BA%A8%E4%BA%8B%E6%A5%AD%E5%B9%B4%E5%A0%B1%EF%BC%88%E7%AC%AC32%E5%8F%B7%EF%BC%89.pdf"]]}, {"name": "山形", "cls": "c6", "sub": "取調帳類", "desc": "この地域の大小神社取調帳・神社明細帳類について、ネットで画像・目録の公開先を確認できていません。各地の公文書館・図書館に残っている可能性があります。", "full": "公開先未確認"}, {"name": "福島", "cls": "c1", "sub": "取調帳類", "desc": "この地域の大小神社取調帳・神社明細帳類について、ネットで画像・目録の公開先を確認できていません。各地の公文書館・図書館に残っている可能性があります。", "full": "公開先未確認"}, {"name": "茨城", "cls": "c2", "sub": "取調帳類", "desc": "この地域の大小神社取調帳・神社明細帳類について、ネットで画像・目録の公開先を確認できていません。各地の公文書館・図書館に残っている可能性があります。", "full": "公開先未確認"}, {"name": "栃木", "cls": "c3", "sub": "取調帳類", "desc": "この地域の大小神社取調帳・神社明細帳類について、ネットで画像・目録の公開先を確認できていません。各地の公文書館・図書館に残っている可能性があります。", "full": "公開先未確認"}, {"name": "群馬", "cls": "c4", "sub": "取調帳類", "desc": "この地域の大小神社取調帳・神社明細帳類について、ネットで画像・目録の公開先を確認できていません。各地の公文書館・図書館に残っている可能性があります。", "full": "公開先未確認"}, {"name": "埼玉", "cls": "c5", "sub": "取調帳類", "desc": "この地域の大小神社取調帳・神社明細帳類について、ネットで画像・目録の公開先を確認できていません。各地の公文書館・図書館に残っている可能性があります。", "full": "公開先未確認"}, {"name": "千葉", "cls": "c6", "sub": "取調帳類", "desc": "この地域の大小神社取調帳・神社明細帳類について、ネットで画像・目録の公開先を確認できていません。各地の公文書館・図書館に残っている可能性があります。", "full": "公開先未確認"}, {"name": "東京", "cls": "c1", "sub": "取調帳類", "desc": "神社取調書上帳調印に関する明治3年の書状がNDLサーチに掲載（デジタルコンテンツなし）。 所蔵・関係先：小川家文書ほか。", "full": "目録のみ・画像なし", "read": [["目録を見る（NDLサーチ・外部）", "https://ndlsearch.ndl.go.jp/books/R100000094-I22160"]]}, {"name": "神奈川", "cls": "c2", "sub": "取調帳類", "desc": "歴史資料所在目録に神社取調書上帳（明治3年）の所在が掲載。 所蔵・関係先：神奈川県立公文書館。", "full": "所在目録公開（PDF）", "read": [["所在目録を見る（神奈川県・外部）", "https://archives.pref.kanagawa.jp/2024/09/30/rekishishiryoushozaimokuroku3-6.pdf"]]}, {"name": "新潟", "cls": "c3", "sub": "取調帳類", "desc": "越後国魚沼郡牛ヶ嶋村神社取調書上帳（明治4年）がFamilySearchカタログにデジタル原本として掲載。 所蔵・関係先：新潟県立文書館（原本）。", "full": "カタログ公開（FamilySearch）", "read": [["カタログを見る（FamilySearch・外部）", "https://www.familysearch.org/search/catalog/2015636"]]}, {"name": "富山", "cls": "c4", "sub": "取調帳類", "desc": "この地域の大小神社取調帳・神社明細帳類について、ネットで画像・目録の公開先を確認できていません。各地の公文書館・図書館に残っている可能性があります。", "full": "公開先未確認"}, {"name": "石川", "cls": "c5", "sub": "取調帳類", "desc": "この地域の大小神社取調帳・神社明細帳類について、ネットで画像・目録の公開先を確認できていません。各地の公文書館・図書館に残っている可能性があります。", "full": "公開先未確認"}, {"name": "福井", "cls": "c6", "sub": "取調帳類", "desc": "この地域の大小神社取調帳・神社明細帳類について、ネットで画像・目録の公開先を確認できていません。各地の公文書館・図書館に残っている可能性があります。", "full": "公開先未確認"}, {"name": "山梨", "cls": "c1", "sub": "取調帳類", "desc": "この地域の大小神社取調帳・神社明細帳類について、ネットで画像・目録の公開先を確認できていません。各地の公文書館・図書館に残っている可能性があります。", "full": "公開先未確認"}, {"name": "長野", "cls": "c2", "sub": "取調帳類", "desc": "宮社取調書上帳並御觸御雛形等之書類（明治3年）が信州デジタルコモンズで公開。社名・祭神・社地等の報告様式を含む。 所蔵・関係先：県立長野図書館。", "full": "画像・目録公開（信州デジタルコモンズ）", "read": [["資料を見る（信州デジタルコモンズ・外部）", "https://shinshu-dcommons.pref.nagano.lg.jp/library/02OD5020310000"]]}, {"name": "岐阜", "cls": "c3", "sub": "取調帳類", "desc": "この地域の大小神社取調帳・神社明細帳類について、ネットで画像・目録の公開先を確認できていません。各地の公文書館・図書館に残っている可能性があります。", "full": "公開先未確認"}, {"name": "静岡", "cls": "c4", "sub": "取調帳類", "desc": "この地域の大小神社取調帳・神社明細帳類について、ネットで画像・目録の公開先を確認できていません。各地の公文書館・図書館に残っている可能性があります。", "full": "公開先未確認"}, {"name": "愛知", "cls": "c5", "sub": "取調帳類", "desc": "この地域の大小神社取調帳・神社明細帳類について、ネットで画像・目録の公開先を確認できていません。各地の公文書館・図書館に残っている可能性があります。", "full": "公開先未確認"}, {"name": "三重", "cls": "c6", "sub": "取調帳類", "desc": "この地域の大小神社取調帳・神社明細帳類について、ネットで画像・目録の公開先を確認できていません。各地の公文書館・図書館に残っている可能性があります。", "full": "公開先未確認"}, {"name": "滋賀", "cls": "c1", "sub": "取調帳類", "desc": "社寺明細帳全46冊（官幣社2・県社以下諸社15・寺院22等）がデジタルアーカイブで公開。祭神・由緒・境内坪数を記載。 所蔵・関係先：滋賀県立公文書館。", "full": "画像公開（滋賀県立公文書館）", "read": [["所蔵資料案内を見る（滋賀県立公文書館・外部）", "https://archives.pref.shiga.lg.jp/index.php/collections?view=category&id=23"]]}, {"name": "京都", "cls": "c2", "sub": "取調帳類", "desc": "この地域の大小神社取調帳・神社明細帳類について、ネットで画像・目録の公開先を確認できていません。各地の公文書館・図書館に残っている可能性があります。", "full": "公開先未確認"}, {"name": "大阪", "cls": "c3", "sub": "取調帳類", "desc": "明治元年の神社取調書上帳が富田林市史本文編に引用掲載。 所蔵・関係先：美具久留御魂神社文書ほか。", "full": "市史への引用公開（部分）", "read": [["引用箇所を見る（富田林市文化財デジタルアーカイブ・外部）", "https://adeac.jp/tondabayashi-city/texthtml/d000020/cp000002/ht000354"]]}, {"name": "兵庫", "cls": "c4", "sub": "取調帳類", "desc": "播磨国揖西郡栄村の神社取調書上帳（明治12年、祭神・由緒等）が貴重書デジタルアーカイブで公開。 所蔵・関係先：神戸大学附属図書館。", "full": "画像公開（神戸大学）", "read": [["資料を見る（神戸大学・外部）", "https://da.lib.kobe-u.ac.jp/da/sc/0100385846/"]]}, {"name": "奈良", "cls": "c5", "sub": "取調帳類", "desc": "この地域の大小神社取調帳・神社明細帳類について、ネットで画像・目録の公開先を確認できていません。各地の公文書館・図書館に残っている可能性があります。", "full": "公開先未確認"}, {"name": "和歌山", "cls": "c6", "sub": "取調帳類", "desc": "この地域の大小神社取調帳・神社明細帳類について、ネットで画像・目録の公開先を確認できていません。各地の公文書館・図書館に残っている可能性があります。", "full": "公開先未確認"}, {"name": "鳥取", "cls": "c1", "sub": "取調帳類", "desc": "この地域の大小神社取調帳・神社明細帳類について、ネットで画像・目録の公開先を確認できていません。各地の公文書館・図書館に残っている可能性があります。", "full": "公開先未確認"}, {"name": "島根", "cls": "c2", "sub": "取調帳類", "desc": "明治初年隠岐島神社調査と神社取調帳に関する研究論文が公開。 所蔵・関係先：隠岐島神社調査関係。", "full": "研究論文公開・帳簿画像未確認", "read": [["論文を見る（島根大学・外部）", "https://ir.lib.shimane-u.ac.jp/45230/files/8785"]]}, {"name": "岡山", "cls": "c3", "sub": "取調帳類", "desc": "この地域の大小神社取調帳・神社明細帳類について、ネットで画像・目録の公開先を確認できていません。各地の公文書館・図書館に残っている可能性があります。", "full": "公開先未確認"}, {"name": "広島", "cls": "c4", "sub": "取調帳類", "desc": "この地域の大小神社取調帳・神社明細帳類について、ネットで画像・目録の公開先を確認できていません。各地の公文書館・図書館に残っている可能性があります。", "full": "公開先未確認"}, {"name": "山口", "cls": "c5", "sub": "取調帳類", "desc": "旧藩別神社明細帳（明治3年提出、鎮座地・祭神・由緒の翻刻）が山口県立図書館の調べ方案内に掲載。 所蔵・関係先：山口県文書館・山口県神社庁。", "full": "翻刻書籍・ネット画像未確認", "read": [["調べ方案内を見る（山口県立図書館・外部）", "https://library.pref.yamaguchi.lg.jp/how_to_investigate/ymg_shrine_temple/"]]}, {"name": "徳島", "cls": "c6", "sub": "取調帳類", "desc": "明治12年神社明細帳の所在が阿波学会紀要の文書調査報告に掲載。 所蔵・関係先：三好市東祖谷総合支所ほか。", "full": "所在報告公開・画像未確認", "read": [["調査報告を見る（徳島県立図書館・外部）", "https://library.bunmori.tokushima.jp/digital/webkiyou/53/P143-154.pdf"]]}, {"name": "香川", "cls": "c1", "sub": "取調帳類", "desc": "この地域の大小神社取調帳・神社明細帳類について、ネットで画像・目録の公開先を確認できていません。各地の公文書館・図書館に残っている可能性があります。", "full": "公開先未確認"}, {"name": "愛媛", "cls": "c2", "sub": "取調帳類", "desc": "この地域の大小神社取調帳・神社明細帳類について、ネットで画像・目録の公開先を確認できていません。各地の公文書館・図書館に残っている可能性があります。", "full": "公開先未確認"}, {"name": "高知", "cls": "c3", "sub": "取調帳類", "desc": "この地域の大小神社取調帳・神社明細帳類について、ネットで画像・目録の公開先を確認できていません。各地の公文書館・図書館に残っている可能性があります。", "full": "公開先未確認"}, {"name": "福岡", "cls": "c4", "sub": "取調帳類", "desc": "三池藩への大小神社取調帳差出指示（明治4年）がJACARで公開。取調帳そのものではない。 所蔵・関係先：国立公文書館（太政類典）。", "full": "関連公文書公開（JACAR）", "read": [["資料を見る（JACAR・外部）", "https://www.jacar.archives.go.jp/das/meta/A15070955700"]]}, {"name": "佐賀", "cls": "c5", "sub": "取調帳類", "desc": "この地域の大小神社取調帳・神社明細帳類について、ネットで画像・目録の公開先を確認できていません。各地の公文書館・図書館に残っている可能性があります。", "full": "公開先未確認"}, {"name": "長崎", "cls": "c6", "sub": "取調帳類", "desc": "この地域の大小神社取調帳・神社明細帳類について、ネットで画像・目録の公開先を確認できていません。各地の公文書館・図書館に残っている可能性があります。", "full": "公開先未確認"}, {"name": "熊本", "cls": "c1", "sub": "取調帳類", "desc": "この地域の大小神社取調帳・神社明細帳類について、ネットで画像・目録の公開先を確認できていません。各地の公文書館・図書館に残っている可能性があります。", "full": "公開先未確認"}, {"name": "大分", "cls": "c2", "sub": "取調帳類", "desc": "この地域の大小神社取調帳・神社明細帳類について、ネットで画像・目録の公開先を確認できていません。各地の公文書館・図書館に残っている可能性があります。", "full": "公開先未確認"}, {"name": "宮崎", "cls": "c3", "sub": "取調帳類", "desc": "この地域の大小神社取調帳・神社明細帳類について、ネットで画像・目録の公開先を確認できていません。各地の公文書館・図書館に残っている可能性があります。", "full": "公開先未確認"}, {"name": "鹿児島", "cls": "c4", "sub": "取調帳類", "desc": "この地域の大小神社取調帳・神社明細帳類について、ネットで画像・目録の公開先を確認できていません。各地の公文書館・図書館に残っている可能性があります。", "full": "公開先未確認"}, {"name": "沖縄", "cls": "c5", "sub": "取調帳類", "desc": "この地域の大小神社取調帳・神社明細帳類について、ネットで画像・目録の公開先を確認できていません。各地の公文書館・図書館に残っている可能性があります。", "full": "公開先未確認"}];
+const BOOKS4=[{"name": "ミカサフミ", "cls": "c1", "sub": "三笠紀・ヲシテ三書の一つ", "desc": "ヲシテ文字で記されたと伝わる文献で、全64アヤのうち現存は8〜9アヤ分とされる（諸説あり）。1973年に滋賀県高島市で写本が見つかったと伝わり、成立年代は学術的に確定していない。", "full": "公的機関での写本画像・翻字の公開は確認できず。現存分の翻字は個人サイト・note等のみで、現代の校訂本（池田満編『ミカサフミ・フトマニ』等）が底本。NDL次世代デジタルライブラリーAPI検索でも該当本文なし。", "read": [["解説書の目録（NDLサーチ・外部）", "https://ndlsearch.ndl.go.jp/en/books/R100000002-I031416214"]]}, {"name": "カタカムナのウタヒ", "cls": "c2", "sub": "カタカムナ文献・全80首", "desc": "1949年頃に楢崎皐月が六甲山系で巻物を筆写したと伝えられる図象文字の歌80首。原本は未発見で、古代の文字とは学術的に認められていない（諸説あり）。", "full": "会誌『相似象』（1970〜2004年、全16号）に発表され、NDLデジタルコレクションでは限定公開（図書館・個人送信）。オープンな公的全文公開なし。", "read": [["会誌『相似象』の書誌（CiNii・外部）", "https://ci.nii.ac.jp/ncid/AA12870606"]]}, {"name": "富士文書（宮下文書）", "cls": "c3", "sub": "富士古文献・神皇紀", "desc": "富士吉田市の宮下家に伝来したとされ、1883年に発見が公表された文書群。徐福が筆録したとの伝承があるが、文体等から幕末頃の成立とする見方が有力（諸説あり）。", "full": "原本影印『神伝富士古文献大成』全7巻（1986年）は現代刊行物。一方、宮下文書をもとに三輪義熈が編述した『神皇紀』（1921年）はNDLデジタルコレクションでインターネット公開（pid/965674、全379コマ）。", "read": [["神皇紀を読む（NDLデジタルコレクション・外部）", "https://dl.ndl.go.jp/info:ndljp/pid/965674"]], "hosted": [["神皇紀の本文を読む（NDL OCR）", "library-text-fuji-shinkoki-1.txt"]]}, {"name": "物部文書", "cls": "c4", "sub": "秋田物部文書・唐松神社文書", "desc": "秋田県大仙市の唐松神社宮司家・物部氏に一子相伝で伝わるとされる文書。1983年に一部が公開されたが、大部分は未公開で成立年代は不明（諸説あり）。", "full": "まとまった全文の公的公開なし。進藤孝一『秋田「物部文書」伝承』（1984年）で一部が紹介されるのみ。NDL次世代デジタルライブラリーAPI検索で該当なし。", "read": [["紹介書の所蔵情報（宮城県図書館・外部）", "https://www.library.pref.miyagi.jp/winj/opac/switch-detail.do?lang=ja&bibid=1104081539"]]}, {"name": "東日流外三郡誌（和田家文書）", "cls": "c5", "sub": "つがるそとさんぐんし", "desc": "和田喜八郎が1948年に自宅天井裏から発見したと主張した文書群で、寛政期に編纂されたとされた。学界では和田自身の制作（偽書）説が確実視されている。", "full": "『市浦村史資料編：東日流外三郡誌』上・中・下巻（1975〜1977年）がNDLデジタルコレクションにあるが公開範囲は国立国会図書館内／図書館・個人送信限定。オープン公開なし。", "read": [["市浦村史資料編 上巻（NDLデジタルコレクション・送信限定・外部）", "https://dl.ndl.go.jp/pid/9569441/1/1"]]}, {"name": "但馬故事記", "cls": "c6", "sub": "但馬国司文書", "desc": "但馬国司が平安期に編纂したと序文に記される但馬地方の伝承集（全8巻ほか関連書群）。明治期の郷土史家・桜井勉は妄作と断じており、成立は確定していない（諸説あり）。", "full": "原本コピーは豊岡市図書館等に所蔵と伝わるが、公的なデジタル公開は確認できず。吾郷清彦『竹内文書・但馬故事記』（1984年）が主な翻刻・注釈書で、NDLは書誌のみ。", "read": [["翻刻書の目録（NDLサーチ・外部）", "https://ndlsearch.ndl.go.jp/books/R100000136-I1971149384745780377"]]}, {"name": "忍日伝天孫記", "cls": "c1", "sub": "おしひのつたえてんそんき", "desc": "古文書ではなく、1933年に荒深道斉が自動書記で著したとされる霊感の書。吾郷清彦の分類で「異録四書」の一つ。", "full": "道ひらき刊の単行本（1962年・1974年・1978年版）が存在するが、公的なデジタル全文公開は確認できず。NDL次世代デジタルライブラリーAPI検索で該当なし。", "read": [["発行元の紹介（道ひらき学術会・外部）", "https://www.michihiraki.jp/"]]}, {"name": "神道原典", "cls": "c2", "sub": "しんとうげんてん・異録四書", "desc": "石井皓詢が霊界往来で得た知識をもとに書いたとされる霊感の書で、古文書・古文献ではない。吾郷清彦の分類で「異録四書」の一つ。", "full": "単行本としての書誌・公的デジタル公開とも確認できず。内容は吾郷清彦『日本超古代秘史資料』（1976年）等の現代書で紹介される範囲にとどまる。", "read": [["古史古伝の分類解説（Wikipedia・外部）", "https://ja.wikipedia.org/wiki/%E5%8F%A4%E5%8F%B2%E5%8F%A4%E4%BC%9D"]]}, {"name": "フトマニ（神璽基兆伝）", "cls": "c3", "sub": "神敕基兆傅太占書紀・ヲシテ三書の一つ", "desc": "ヲシテ文字で記されたと伝わる128首の占歌集で、ホツマツタヱ・ミカサフミと同じ体系の文献。現存写本は幕末〜明治初期のものとされる（成立は諸説あり）。", "full": "Wikisourceに序・128首・漢訳の全文が公開されている（底本は野々村立蔵写本・小笠原長武写本、出典は現代校註本を明記）。", "read": [["本文を読む（Wikisource・外部）", "https://ja.wikisource.org/wiki/%E3%83%95%E3%83%88%E3%83%9E%E3%83%8B"]], "hosted": [["本文を読む（Wikisource・CC BY-SA）", "library-text-futomani-1.txt"]]}, {"name": "竹内文書", "cls": "c4", "sub": "古史古伝", "desc": "原本は焼失・散逸したと伝わり、翻刻は書籍・NDL送信サービスのみで一般公開の全文はありません（諸説あり）。", "full": "公開先未確認"}, {"name": "九鬼文書", "cls": "c5", "sub": "古史古伝", "desc": "原本は戦災で焼失したと伝わり、一般公開はありません。解説書の要約範囲のみ確認できます（諸説あり）。", "full": "公開先未確認"}];
 /* EPISODES_START */
 const EPS=[
  {
@@ -165,7 +173,20 @@ const EPS=[
    "hotsuma": "same",
    "fudoki": "none"
   },
-  "memo": "書紀は一書に異伝。上記は三十四柱の形。風土記には天地生成の叙述を確認できない。"
+  "memo": "書紀は一書に異伝。上記は三十四柱の形。風土記には天地生成の叙述を確認できない。",
+  "kw": {
+   "kojiki": "天之御中主",
+   "shoki": "天御中主",
+   "fudoki": ""
+  },
+  "jumpKuji": {
+   "file": "library-text-kuji-1.txt",
+   "kw": "天御中主"
+  },
+  "jumpUetsu": {
+   "file": "library-text-uetsu-1.txt",
+   "kw": "天之御中主"
+  }
  },
  {
   "title": "神世七代・天之浮橋と天沼矛",
@@ -177,7 +198,16 @@ const EPS=[
    "hotsuma": "diff",
    "fudoki": "none"
   },
-  "memo": "上記は斧鉞を授かり国々を巡幸する形で浮橋・沼矛なし。秀真伝は浮橋が契りの形。"
+  "memo": "上記は斧鉞を授かり国々を巡幸する形で浮橋・沼矛なし。秀真伝は浮橋が契りの形。",
+  "kw": {
+   "kojiki": "天浮橋",
+   "shoki": "天浮橋",
+   "fudoki": ""
+  },
+  "jumpKuji": {
+   "file": "library-text-kuji-1.txt",
+   "kw": "天浮橋"
+  }
  },
  {
   "title": "国生み・神生み",
@@ -189,7 +219,12 @@ const EPS=[
    "hotsuma": "same",
    "fudoki": "none"
   },
-  "memo": "上記は伊弉諾の巡幸として語る。風土記には国生み・島生みの叙述を確認できない。"
+  "memo": "上記は伊弉諾の巡幸として語る。風土記には国生み・島生みの叙述を確認できない。",
+  "kw": {
+   "kojiki": "淤能碁呂",
+   "shoki": "磤馭慮",
+   "fudoki": ""
+  }
  },
  {
   "title": "蛭子・淡島（最初の子）",
@@ -201,7 +236,20 @@ const EPS=[
    "hotsuma": "diff",
    "fudoki": "none"
   },
-  "memo": "書紀本文の蛭児は日神・月神の次。上記・秀真伝は蛭子の扱いが異なる。"
+  "memo": "書紀本文の蛭児は日神・月神の次。上記・秀真伝は蛭子の扱いが異なる。",
+  "kw": {
+   "kojiki": "蛭子",
+   "shoki": "蛭児",
+   "fudoki": ""
+  },
+  "jumpKuji": {
+   "file": "library-text-kuji-1.txt",
+   "kw": "蛭子"
+  },
+  "jumpUetsu": {
+   "file": "library-text-uetsu-1.txt",
+   "kw": "蛭子"
+  }
  },
  {
   "title": "火の神の誕生と母の死",
@@ -213,7 +261,12 @@ const EPS=[
    "hotsuma": "diff",
    "fudoki": "diff"
   },
-  "memo": "書紀は一書にあり。上記は母が死なず還御。秀真伝は身代わりに焼かれる形。風土記は火神誕生の断片のみ。"
+  "memo": "書紀は一書にあり。上記は母が死なず還御。秀真伝は身代わりに焼かれる形。風土記は火神誕生の断片のみ。",
+  "kw": {
+   "kojiki": "迦具土",
+   "shoki": "軻遇突智",
+   "fudoki": "火産霊"
+  }
  },
  {
   "title": "黄泉国訪問と千引岩",
@@ -225,7 +278,20 @@ const EPS=[
    "hotsuma": "diff",
    "fudoki": "none"
   },
-  "memo": "書紀は一書に千引岩。上記は迎えて還御し決別なし。秀真伝は千引岩の封印なし。"
+  "memo": "書紀は一書に千引岩。上記は迎えて還御し決別なし。秀真伝は千引岩の封印なし。",
+  "kw": {
+   "kojiki": "千引",
+   "shoki": "千人所引",
+   "fudoki": ""
+  },
+  "jumpKuji": {
+   "file": "library-text-kuji-2.txt",
+   "kw": "千引"
+  },
+  "jumpUetsu": {
+   "file": "library-text-uetsu-1.txt",
+   "kw": "千引"
+  }
  },
  {
   "title": "禊と三貴子誕生",
@@ -237,7 +303,16 @@ const EPS=[
    "hotsuma": "diff",
    "fudoki": "none"
   },
-  "memo": "書紀本文は出産の形で禊は一書。上記は天照・速進男の二神、秀真伝は夫婦の子として生まれる。"
+  "memo": "書紀本文は出産の形で禊は一書。上記は天照・速進男の二神、秀真伝は夫婦の子として生まれる。",
+  "kw": {
+   "kojiki": "天照大御神",
+   "shoki": "天照大神",
+   "fudoki": ""
+  },
+  "jumpKuji": {
+   "file": "library-text-kuji-1.txt",
+   "kw": "天照大神"
+  }
  },
  {
   "title": "食物神殺害",
@@ -249,7 +324,16 @@ const EPS=[
    "hotsuma": "none",
    "fudoki": "none"
   },
-  "memo": "古事記は須佐之男が大宜都比売を、書紀一書・先代旧事本紀は月読が保食神を殺す形。上記は殺害の有無未確認。"
+  "memo": "古事記は須佐之男が大宜都比売を、書紀一書・先代旧事本紀は月読が保食神を殺す形。上記は殺害の有無未確認。",
+  "kw": {
+   "kojiki": "大宜都比売",
+   "shoki": "保食神",
+   "fudoki": ""
+  },
+  "jumpKuji": {
+   "file": "library-text-kuji-1.txt",
+   "kw": "大宜都比売"
+  }
  },
  {
   "title": "天照と須佐之男の誓約",
@@ -261,7 +345,16 @@ const EPS=[
    "hotsuma": "diff",
    "fudoki": "none"
   },
-  "memo": "先代旧事本紀は玉から六男神と数が違う。秀真伝は剣・玉から生む形なし。上記は未確認。"
+  "memo": "先代旧事本紀は玉から六男神と数が違う。秀真伝は剣・玉から生む形なし。上記は未確認。",
+  "kw": {
+   "kojiki": "うけひ",
+   "shoki": "誓約",
+   "fudoki": ""
+  },
+  "jumpKuji": {
+   "file": "library-text-kuji-1.txt",
+   "kw": "誓約"
+  }
  },
  {
   "title": "須佐之男の暴虐と追放",
@@ -273,7 +366,12 @@ const EPS=[
    "hotsuma": "diff",
    "fudoki": "none"
   },
-  "memo": "上記は処罰・悔悟して元帥に任命される形。秀真伝は岩戸隠れなし。"
+  "memo": "上記は処罰・悔悟して元帥に任命される形。秀真伝は岩戸隠れなし。",
+  "kw": {
+   "kojiki": "斑駒",
+   "shoki": "天の斑駒",
+   "fudoki": ""
+  }
  },
  {
   "title": "天岩戸",
@@ -285,7 +383,20 @@ const EPS=[
    "hotsuma": "diff",
    "fudoki": "none"
   },
-  "memo": "上記は天照を天皇として描く歴史化された形。秀真伝はセオリツヒメの話と絡む。風土記には語を確認できない。"
+  "memo": "上記は天照を天皇として描く歴史化された形。秀真伝はセオリツヒメの話と絡む。風土記には語を確認できない。",
+  "kw": {
+   "kojiki": "天石屋",
+   "shoki": "天石窟",
+   "fudoki": ""
+  },
+  "jumpKuji": {
+   "file": "library-text-kuji-1.txt",
+   "kw": "天石窟"
+  },
+  "jumpUetsu": {
+   "file": "library-text-uetsu-1.txt",
+   "kw": "天石窟"
+  }
  },
  {
   "title": "八岐大蛇退治",
@@ -297,7 +408,16 @@ const EPS=[
    "hotsuma": "same",
    "fudoki": "none"
   },
-  "memo": "上記は大蛇が登場せず賊討伐に置き換わる。風土記には八岐・八俣の語を確認できない。"
+  "memo": "上記は大蛇が登場せず賊討伐に置き換わる。風土記には八岐・八俣の語を確認できない。",
+  "kw": {
+   "kojiki": "八俣遠呂智",
+   "shoki": "八岐大蛇",
+   "fudoki": ""
+  },
+  "jumpKuji": {
+   "file": "library-text-kuji-2.txt",
+   "kw": "八岐大蛇"
+  }
  },
  {
   "title": "櫛名田比売との結婚・須賀宮",
@@ -309,7 +429,12 @@ const EPS=[
    "hotsuma": "diff",
    "fudoki": "none"
   },
-  "memo": "書紀・先代旧事本紀は大己貴誕生が直結する形。上記は清の新宮、秀真伝は筋が異なる。"
+  "memo": "書紀・先代旧事本紀は大己貴誕生が直結する形。上記は清の新宮、秀真伝は筋が異なる。",
+  "kw": {
+   "kojiki": "須賀宮",
+   "shoki": "須賀の宮",
+   "fudoki": ""
+  }
  },
  {
   "title": "因幡の白兎",
@@ -321,7 +446,12 @@ const EPS=[
    "hotsuma": "none",
    "fudoki": "diff"
   },
-  "memo": "書紀にはなし。因幡国風土記逸文に白兎が鰐を欺く形で残る。上記は簡略化された形。"
+  "memo": "書紀にはなし。因幡国風土記逸文に白兎が鰐を欺く形で残る。上記は簡略化された形。",
+  "kw": {
+   "kojiki": "兎",
+   "shoki": "",
+   "fudoki": "兎"
+  }
  },
  {
   "title": "根の堅洲国での試練",
@@ -333,7 +463,12 @@ const EPS=[
    "hotsuma": "none",
    "fudoki": "none"
   },
-  "memo": "書紀にはなし。上記は試練の末に正式に婚礼し宝を授与される形。"
+  "memo": "書紀にはなし。上記は試練の末に正式に婚礼し宝を授与される形。",
+  "kw": {
+   "kojiki": "根の堅洲国",
+   "shoki": "",
+   "fudoki": ""
+  }
  },
  {
   "title": "大国主と少彦名の我慢比べ",
@@ -345,7 +480,12 @@ const EPS=[
    "hotsuma": "none",
    "fudoki": "same"
   },
-  "memo": "播磨国風土記・神前郡堲岡里。他の5冊にはこの話を確認できない。"
+  "memo": "播磨国風土記・神前郡堲岡里。他の5冊にはこの話を確認できない。",
+  "kw": {
+   "kojiki": "",
+   "shoki": "",
+   "fudoki": "大汝命"
+  }
  },
  {
   "title": "少彦名との国造り",
@@ -357,7 +497,16 @@ const EPS=[
    "hotsuma": "diff",
    "fudoki": "diff"
   },
-  "memo": "上記は外国へ渡航、秀真伝は淡島で神上がる形。風土記は巡行・温泉等の断片のみ。"
+  "memo": "上記は外国へ渡航、秀真伝は淡島で神上がる形。風土記は巡行・温泉等の断片のみ。",
+  "kw": {
+   "kojiki": "少名毘古那",
+   "shoki": "少彦名",
+   "fudoki": "少彦名"
+  },
+  "jumpKuji": {
+   "file": "library-text-kuji-1.txt",
+   "kw": "少彦名"
+  }
  },
  {
   "title": "大国主の国造り・国譲り",
@@ -369,7 +518,12 @@ const EPS=[
    "hotsuma": "same",
    "fudoki": "diff"
   },
-  "memo": "上記は大汝命の国土経営。風土記は各地の国占め・地名由来として語る。"
+  "memo": "上記は大汝命の国土経営。風土記は各地の国占め・地名由来として語る。",
+  "kw": {
+   "kojiki": "讓",
+   "shoki": "讓",
+   "fudoki": "大国主"
+  }
  },
  {
   "title": "天稚彦",
@@ -381,7 +535,12 @@ const EPS=[
    "hotsuma": "diff",
    "fudoki": "diff"
   },
-  "memo": "書紀は一書。秀真伝は美濃で仮殯という別形。風土記は天探女の地名由来のみ。上記は未確認。"
+  "memo": "書紀は一書。秀真伝は美濃で仮殯という別形。風土記は天探女の地名由来のみ。上記は未確認。",
+  "kw": {
+   "kojiki": "天若日子",
+   "shoki": "天稚彦",
+   "fudoki": "天若日子"
+  }
  },
  {
   "title": "葦原中国平定（使者の派遣）",
@@ -393,7 +552,20 @@ const EPS=[
    "hotsuma": "diff",
    "fudoki": "none"
   },
-  "memo": "古事記は建御雷と天鳥船神で経津主なし。上記・秀真伝は動機・中心が異なる。"
+  "memo": "古事記は建御雷と天鳥船神で経津主なし。上記・秀真伝は動機・中心が異なる。",
+  "kw": {
+   "kojiki": "葦原中国",
+   "shoki": "葦原中國",
+   "fudoki": ""
+  },
+  "jumpKuji": {
+   "file": "library-text-kuji-1.txt",
+   "kw": "葦原中国"
+  },
+  "jumpUetsu": {
+   "file": "library-text-uetsu-1.txt",
+   "kw": "葦原中國"
+  }
  },
  {
   "title": "建御名方との力比べ",
@@ -405,7 +577,16 @@ const EPS=[
    "hotsuma": "diff",
    "fudoki": "none"
   },
-  "memo": "書紀には建御名方が登場しない。秀真伝は手が氷・剣になる場面なし。上記は未確認。"
+  "memo": "書紀には建御名方が登場しない。秀真伝は手が氷・剣になる場面なし。上記は未確認。",
+  "kw": {
+   "kojiki": "建御名方",
+   "shoki": "",
+   "fudoki": ""
+  },
+  "jumpKuji": {
+   "file": "library-text-kuji-2.txt",
+   "kw": "建御名方"
+  }
  },
  {
   "title": "事代主の国譲り承諾",
@@ -417,7 +598,16 @@ const EPS=[
    "hotsuma": "diff",
    "fudoki": "none"
   },
-  "memo": "上記は投身の形。秀真伝は隠れず父と一緒に国を去ると答える。"
+  "memo": "上記は投身の形。秀真伝は隠れず父と一緒に国を去ると答える。",
+  "kw": {
+   "kojiki": "事代主",
+   "shoki": "事代主",
+   "fudoki": ""
+  },
+  "jumpKuji": {
+   "file": "library-text-kuji-2.txt",
+   "kw": "事代主"
+  }
  },
  {
   "title": "天孫降臨",
@@ -429,7 +619,16 @@ const EPS=[
    "hotsuma": "same",
    "fudoki": "diff"
   },
-  "memo": "上記は穂之饒々天皇の高千穂遷都。風土記逸文には降臨伝承が断片的に残る。"
+  "memo": "上記は穂之饒々天皇の高千穂遷都。風土記逸文には降臨伝承が断片的に残る。",
+  "kw": {
+   "kojiki": "邇邇芸",
+   "shoki": "瓊瓊杵",
+   "fudoki": "天降"
+  },
+  "jumpKuji": {
+   "file": "library-text-kuji-3.txt",
+   "kw": "瓊瓊杵"
+  }
  },
  {
   "title": "猿田彦と天鈿女",
@@ -441,7 +640,16 @@ const EPS=[
    "hotsuma": "diff",
    "fudoki": "diff"
   },
-  "memo": "書紀は一書。上記は炭焼き発明が中心、秀真伝は鵜川で待ち受ける形。風土記は伊賀の猿田彦伝承。"
+  "memo": "書紀は一書。上記は炭焼き発明が中心、秀真伝は鵜川で待ち受ける形。風土記は伊賀の猿田彦伝承。",
+  "kw": {
+   "kojiki": "猿田毘古",
+   "shoki": "猿田彦",
+   "fudoki": "猿田彦"
+  },
+  "jumpUetsu": {
+   "file": "library-text-uetsu-1.txt",
+   "kw": "猿田彦"
+  }
  },
  {
   "title": "木花開耶姫と磐長姫",
@@ -453,7 +661,16 @@ const EPS=[
    "hotsuma": "diff",
    "fudoki": "none"
   },
-  "memo": "上記は返却話なし。秀真伝は磐長姫を確認できない。風土記は神名のみ。"
+  "memo": "上記は返却話なし。秀真伝は磐長姫を確認できない。風土記は神名のみ。",
+  "kw": {
+   "kojiki": "木花之佐久夜",
+   "shoki": "木花開耶",
+   "fudoki": ""
+  },
+  "jumpKuji": {
+   "file": "library-text-kuji-3.txt",
+   "kw": "木花開耶"
+  }
  },
  {
   "title": "海幸山幸",
@@ -465,7 +682,12 @@ const EPS=[
    "hotsuma": "diff",
    "fudoki": "none"
   },
-  "memo": "上記は皇位の譲り合いが前提。秀真伝は兄弟の順序と釣針探しが異なる。"
+  "memo": "上記は皇位の譲り合いが前提。秀真伝は兄弟の順序と釣針探しが異なる。",
+  "kw": {
+   "kojiki": "火照",
+   "shoki": "火闌降",
+   "fudoki": ""
+  }
  },
  {
   "title": "綿津見の宮訪問（海神宮）",
@@ -477,7 +699,20 @@ const EPS=[
    "hotsuma": "diff",
    "fudoki": "none"
   },
-  "memo": "上記は豊玉姫の立后・出産が中心。秀真伝は鹿児島宮で海底の宮ではない。"
+  "memo": "上記は豊玉姫の立后・出産が中心。秀真伝は鹿児島宮で海底の宮ではない。",
+  "kw": {
+   "kojiki": "綿津見",
+   "shoki": "海神",
+   "fudoki": ""
+  },
+  "jumpKuji": {
+   "file": "library-text-kuji-1.txt",
+   "kw": "海神"
+  },
+  "jumpUetsu": {
+   "file": "library-text-uetsu-2.txt",
+   "kw": "綿津見"
+  }
  },
  {
   "title": "ウガヤフキアエズ朝73代",
@@ -489,7 +724,12 @@ const EPS=[
    "hotsuma": "none",
    "fudoki": "none"
   },
-  "memo": "上記だけの伝承。"
+  "memo": "上記だけの伝承。",
+  "kw": {
+   "kojiki": "",
+   "shoki": "",
+   "fudoki": ""
+  }
  },
  {
   "title": "神武東征",
@@ -501,7 +741,12 @@ const EPS=[
    "hotsuma": "diff",
    "fudoki": "diff"
   },
-  "memo": "上記は飢饉救恤の巡撫が発端、秀真伝は世嗣紀盗写事件が発端。風土記は随行・先導の断片。"
+  "memo": "上記は飢饉救恤の巡撫が発端、秀真伝は世嗣紀盗写事件が発端。風土記は随行・先導の断片。",
+  "kw": {
+   "kojiki": "神倭伊波礼毘古",
+   "shoki": "神日本磐余彦",
+   "fudoki": "神武"
+  }
  },
  {
   "title": "三輪山伝説",
@@ -513,7 +758,12 @@ const EPS=[
    "hotsuma": "unknown",
    "fudoki": "none"
   },
-  "memo": "古事記は活玉依毘売、書紀は百襲姫が大物主の妻となる形。先代旧事本紀・秀真伝は未確認。上記は神武までで範囲外。"
+  "memo": "古事記は活玉依毘売、書紀は百襲姫が大物主の妻となる形。先代旧事本紀・秀真伝は未確認。上記は神武までで範囲外。",
+  "kw": {
+   "kojiki": "活玉依毘売",
+   "shoki": "活玉依媛",
+   "fudoki": ""
+  }
  },
  {
   "title": "崇神天皇と疫病・大物主祭祀",
@@ -525,7 +775,12 @@ const EPS=[
    "hotsuma": "diff",
    "fudoki": "none"
   },
-  "memo": "秀真伝は独自の形で収録。先代旧事本紀は疫病記事の有無未確認。"
+  "memo": "秀真伝は独自の形で収録。先代旧事本紀は疫病記事の有無未確認。",
+  "kw": {
+   "kojiki": "意富多多泥古",
+   "shoki": "大田田根子",
+   "fudoki": ""
+  }
  },
  {
   "title": "日本武尊の東征と草薙剣",
@@ -537,7 +792,16 @@ const EPS=[
    "hotsuma": "diff",
    "fudoki": "diff"
   },
-  "memo": "秀真伝は独自叙述。風土記は地方伝承断片で草薙の語なし。上記は範囲外。"
+  "memo": "秀真伝は独自叙述。風土記は地方伝承断片で草薙の語なし。上記は範囲外。",
+  "kw": {
+   "kojiki": "倭建命",
+   "shoki": "日本武尊",
+   "fudoki": "倭建"
+  },
+  "jumpKuji": {
+   "file": "library-text-kuji-2.txt",
+   "kw": "日本武尊"
+  }
  },
  {
   "title": "神功皇后の三韓征伐",
@@ -549,7 +813,16 @@ const EPS=[
    "hotsuma": "none",
    "fudoki": "diff"
   },
-  "memo": "風土記は播磨・肥前の神功伝承断片。秀真伝は景行朝までで届かない。"
+  "memo": "風土記は播磨・肥前の神功伝承断片。秀真伝は景行朝までで届かない。",
+  "kw": {
+   "kojiki": "息長帯",
+   "shoki": "神功",
+   "fudoki": "神功"
+  },
+  "jumpKuji": {
+   "file": "library-text-kuji-1.txt",
+   "kw": "神功"
+  }
  },
  {
   "title": "応神天皇の誕生（胎中天皇）",
@@ -561,7 +834,16 @@ const EPS=[
    "hotsuma": "none",
    "fudoki": "none"
   },
-  "memo": "風土記は応神の名のみで誕生譚なし。"
+  "memo": "風土記は応神の名のみで誕生譚なし。",
+  "kw": {
+   "kojiki": "品陀和気",
+   "shoki": "誉田別",
+   "fudoki": ""
+  },
+  "jumpKuji": {
+   "file": "library-text-kuji-4.txt",
+   "kw": "誉田別"
+  }
  },
  {
   "title": "雄略天皇と一言主",
@@ -573,7 +855,12 @@ const EPS=[
    "hotsuma": "none",
    "fudoki": "none"
   },
-  "memo": "書紀は一事主神と対等に近い形で献上なし。先代旧事本紀は系譜のみ。"
+  "memo": "書紀は一事主神と対等に近い形で献上なし。先代旧事本紀は系譜のみ。",
+  "kw": {
+   "kojiki": "一言主",
+   "shoki": "一事主",
+   "fudoki": ""
+  }
  },
  {
   "title": "仏教伝来（欽明朝）",
@@ -585,7 +872,12 @@ const EPS=[
    "hotsuma": "none",
    "fudoki": "none"
   },
-  "memo": "古事記は推古まで収めるが仏教伝来の記事なし。先代旧事本紀は伝来記事の有無未確認。"
+  "memo": "古事記は推古まで収めるが仏教伝来の記事なし。先代旧事本紀は伝来記事の有無未確認。",
+  "kw": {
+   "kojiki": "",
+   "shoki": "仏像",
+   "fudoki": ""
+  }
  },
  {
   "title": "物部守屋の滅亡",
@@ -597,7 +889,12 @@ const EPS=[
    "hotsuma": "none",
    "fudoki": "none"
   },
-  "memo": "古事記は系譜のみ。先代旧事本紀に排仏運動の様子は記されていない。"
+  "memo": "古事記は系譜のみ。先代旧事本紀に排仏運動の様子は記されていない。",
+  "kw": {
+   "kojiki": "",
+   "shoki": "守屋",
+   "fudoki": ""
+  }
  },
  {
   "title": "推古朝・聖徳太子の摂政",
@@ -609,7 +906,16 @@ const EPS=[
    "hotsuma": "none",
    "fudoki": "none"
   },
-  "memo": "古事記は推古が末尾だが系譜のみで摂政記事なし。"
+  "memo": "古事記は推古が末尾だが系譜のみで摂政記事なし。",
+  "kw": {
+   "kojiki": "",
+   "shoki": "聖徳太子",
+   "fudoki": ""
+  },
+  "jumpKuji": {
+   "file": "library-text-kuji-1.txt",
+   "kw": "聖徳太子"
+  }
  },
  {
   "title": "壬申の乱",
@@ -621,36 +927,2060 @@ const EPS=[
    "hotsuma": "none",
    "fudoki": "none"
   },
-  "memo": "日本書紀だけが収録範囲に含む。"
+  "memo": "日本書紀だけが収録範囲に含む。",
+  "kw": {
+   "kojiki": "",
+   "shoki": "壬申",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "淤能碁呂島と天之御柱の巡り・唱和",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "diff",
+   "kuji": "unknown",
+   "uetsu": "unknown",
+   "hotsuma": "unknown",
+   "fudoki": "none"
+  },
+  "memo": "書紀は一書に磯馭盧嶋と天柱巡り・唱和。本文の島名・柱の形が異なる。風土記取得済み全文に叙述なし。先代旧事本紀・上記鈔訳・秀真伝は本文未取得のためunknown。",
+  "kw": {
+   "kojiki": "淤能碁呂島",
+   "shoki": "磯馭盧嶋",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "大八島国の生成順序",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "same",
+   "kuji": "unknown",
+   "uetsu": "unknown",
+   "hotsuma": "unknown",
+   "fudoki": "none"
+  },
+  "memo": "書紀も島々を生んで大八洲國の号が起こる。風土記は天皇称号中の大八洲のみで国生み叙述なし。先代旧事本紀・上記鈔訳・秀真伝は本文未取得のためunknown。",
+  "kw": {
+   "kojiki": "大八嶋",
+   "shoki": "大八洲",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "神生み・山海野の神々",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "diff",
+   "kuji": "unknown",
+   "uetsu": "unknown",
+   "hotsuma": "unknown",
+   "fudoki": "none"
+  },
+  "memo": "書紀も神生みを記すが神名・順序・一書の異伝が古事記と異なる。風土記取得済み全文に叙述なし。先代旧事本紀・上記鈔訳・秀真伝は本文未取得のためunknown。",
+  "kw": {
+   "kojiki": "大山津見神",
+   "shoki": "大山祇",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "伊邪那美の嘔吐・屎尿から生まれた神々",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "diff",
+   "kuji": "unknown",
+   "uetsu": "unknown",
+   "hotsuma": "unknown",
+   "fudoki": "diff"
+  },
+  "memo": "書紀一書に金山彦・罔象女・埴山姫。美濃国風土記逸文にも吐物から金山彥神の断片が残る。先代旧事本紀・上記鈔訳・秀真伝は本文未取得のためunknown。",
+  "kw": {
+   "kojiki": "金山毘古",
+   "shoki": "金山彦",
+   "fudoki": "金山彥神"
+  }
+ },
+ {
+  "title": "迦具土斬殺と血から生まれた神々",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "diff",
+   "kuji": "unknown",
+   "uetsu": "unknown",
+   "hotsuma": "unknown",
+   "fudoki": "none"
+  },
+  "memo": "書紀は軻遇突智斬殺を一書中心に記し生まれる神の構成が異なる。風土記取得済み全文に叙述なし。先代旧事本紀・上記鈔訳・秀真伝は本文未取得のためunknown。",
+  "kw": {
+   "kojiki": "迦具土",
+   "shoki": "軻遇突智",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "黄泉比良坂の桃子と意富加牟豆美神",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "none",
+   "kuji": "unknown",
+   "uetsu": "unknown",
+   "hotsuma": "unknown",
+   "fudoki": "none"
+  },
+  "memo": "書紀一書の黄泉逃走に桃子投げの場面を確認できない（本文grep）。風土記取得済み全文にもなし。先代旧事本紀・上記鈔訳・秀真伝は本文未取得のためunknown。",
+  "kw": {
+   "kojiki": "意富加牟豆美",
+   "shoki": "",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "禊の途中で生まれた神々・住吉三神",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "diff",
+   "kuji": "unknown",
+   "uetsu": "unknown",
+   "hotsuma": "unknown",
+   "fudoki": "none"
+  },
+  "memo": "書紀は一書の禊で底筒男ら住吉三神が生まれる形。播磨風土記の住吉大神は別伝承で誕生譚なし。先代旧事本紀・上記鈔訳・秀真伝は本文未取得のためunknown。",
+  "kw": {
+   "kojiki": "底筒之男",
+   "shoki": "底筒男",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "須佐之男の哭きと根之堅洲国への追放",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "same",
+   "kuji": "unknown",
+   "uetsu": "unknown",
+   "hotsuma": "unknown",
+   "fudoki": "none"
+  },
+  "memo": "書紀も哭き続ける素戔嗚を根國へ適らせよと命じる。風土記取得済み全文に叙述なし。先代旧事本紀・上記鈔訳・秀真伝は本文未取得のためunknown。",
+  "kw": {
+   "kojiki": "哭きいさち",
+   "shoki": "根國に適る",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "須佐之男の天上りと天照の武装対峙",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "same",
+   "kuji": "unknown",
+   "uetsu": "unknown",
+   "hotsuma": "unknown",
+   "fudoki": "none"
+  },
+  "memo": "書紀も天照が武装して迎え撃つ形で誓約へ進む。風土記取得済み全文に叙述なし。先代旧事本紀・上記鈔訳・秀真伝は本文未取得のためunknown。",
+  "kw": {
+   "kojiki": "天照大御神は",
+   "shoki": "武装",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "誓約で生まれた宗像三女神の鎮座",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "same",
+   "kuji": "unknown",
+   "uetsu": "unknown",
+   "hotsuma": "unknown",
+   "fudoki": "diff"
+  },
+  "memo": "書紀も田心姫ら三女神が宗像に鎮座。西海道風土記逸文に宗像大神降臨と三宮の表の断片。先代旧事本紀・上記鈔訳・秀真伝は本文未取得のためunknown。",
+  "kw": {
+   "kojiki": "多紀理毘売",
+   "shoki": "田心姫",
+   "fudoki": "宗像大神"
+  }
+ },
+ {
+  "title": "天岩戸前の神議り・鏡と玉の製作",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "same",
+   "kuji": "unknown",
+   "uetsu": "unknown",
+   "hotsuma": "unknown",
+   "fudoki": "none"
+  },
+  "memo": "書紀も八咫鏡・八坂瓊を作らせ岩戸前に備える。風土記の八咫鏡は奉幣・宗像の表で製作譚なし。先代旧事本紀・上記鈔訳・秀真伝は本文未取得のためunknown。",
+  "kw": {
+   "kojiki": "伊斯許理度賣",
+   "shoki": "八咫鏡",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "天宇受売の舞と岩戸開き",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "same",
+   "kuji": "unknown",
+   "uetsu": "unknown",
+   "hotsuma": "unknown",
+   "fudoki": "none"
+  },
+  "memo": "書紀も天鈿女が槽を伏せて舞い天照が岩戸を開く。風土記取得済み全文に叙述なし。先代旧事本紀・上記鈔訳・秀真伝は本文未取得のためunknown。",
+  "kw": {
+   "kojiki": "天宇受賣命",
+   "shoki": "天鈿女",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "須佐之男の贖罪・鬚爪を切り神逐い",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "same",
+   "kuji": "unknown",
+   "uetsu": "unknown",
+   "hotsuma": "unknown",
+   "fudoki": "none"
+  },
+  "memo": "書紀も千座置戸を負わせ鬚爪を切って追放する。風土記取得済み全文に叙述なし。先代旧事本紀・上記鈔訳・秀真伝は本文未取得のためunknown。",
+  "kw": {
+   "kojiki": "鬚を切り",
+   "shoki": "千座置戸",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "肥河上流・足名椎手名椎との対話",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "same",
+   "kuji": "unknown",
+   "uetsu": "unknown",
+   "hotsuma": "unknown",
+   "fudoki": "none"
+  },
+  "memo": "書紀は脚摩乳・手摩乳と名乗り八人の娘を失った経緯を語る。風土記取得済み全文に叙述なし。先代旧事本紀・上記鈔訳・秀真伝は本文未取得のためunknown。",
+  "kw": {
+   "kojiki": "足名椎",
+   "shoki": "脚摩乳",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "八醸の酒による大蛇酔殺",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "same",
+   "kuji": "unknown",
+   "uetsu": "unknown",
+   "hotsuma": "unknown",
+   "fudoki": "none"
+  },
+  "memo": "書紀本文は八醞の酒、一書は毒酒の形。風土記取得済み全文に八岐大蛇の叙述なし。先代旧事本紀・上記鈔訳・秀真伝は本文未取得のためunknown。",
+  "kw": {
+   "kojiki": "幾度も醸した強い酒",
+   "shoki": "八醞の酒",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "草薙大刀の出現と天照への献上",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "same",
+   "kuji": "unknown",
+   "uetsu": "unknown",
+   "hotsuma": "unknown",
+   "fudoki": "none"
+  },
+  "memo": "書紀も尾から草薙剣を得て天照へ献上する。風土記取得済み全文に草薙の語なし。先代旧事本紀・上記鈔訳・秀真伝は本文未取得のためunknown。",
+  "kw": {
+   "kojiki": "草那藝之大刀",
+   "shoki": "草薙剣",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "須佐之男の子孫・大年神系譜",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "none",
+   "kuji": "unknown",
+   "uetsu": "unknown",
+   "hotsuma": "unknown",
+   "fudoki": "none"
+  },
+  "memo": "書紀に大年神系譜の叙述を確認できない（本文grep）。風土記取得済み全文にもなし。先代旧事本紀・上記鈔訳・秀真伝は本文未取得のためunknown。",
+  "kw": {
+   "kojiki": "大年神",
+   "shoki": "",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "八十神と八上比売求婚・大穴牟遅の袋持ち",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "none",
+   "kuji": "unknown",
+   "uetsu": "unknown",
+   "hotsuma": "unknown",
+   "fudoki": "none"
+  },
+  "memo": "書紀に八上比売求婚譚なし（本文grep）。風土記取得済み全文にもなし。先代旧事本紀・上記鈔訳・秀真伝は本文未取得のためunknown。",
+  "kw": {
+   "kojiki": "八上比売",
+   "shoki": "",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "赤猪に擬した焼石による大穴牟遅殺害",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "none",
+   "kuji": "unknown",
+   "uetsu": "unknown",
+   "hotsuma": "unknown",
+   "fudoki": "none"
+  },
+  "memo": "書紀の赤猪は人名のみで殺害譚なし。風土記取得済み全文にもなし。先代旧事本紀・上記鈔訳・秀真伝は本文未取得のためunknown。",
+  "kw": {
+   "kojiki": "赤猪",
+   "shoki": "",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "蚶貝比売・蛤貝比売による蘇生",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "none",
+   "kuji": "unknown",
+   "uetsu": "unknown",
+   "hotsuma": "unknown",
+   "fudoki": "none"
+  },
+  "memo": "書紀に貝比売の蘇生譚なし。風土記の蛤貝は海産物の列挙のみ。先代旧事本紀・上記鈔訳・秀真伝は本文未取得のためunknown。",
+  "kw": {
+   "kojiki": "蛤貝比賣",
+   "shoki": "",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "木の股に挟まれての再殺と蘇生",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "none",
+   "kuji": "unknown",
+   "uetsu": "unknown",
+   "hotsuma": "unknown",
+   "fudoki": "none"
+  },
+  "memo": "書紀に木俣挟殺の譚なし（本文grep）。風土記取得済み全文にもなし。先代旧事本紀・上記鈔訳・秀真伝は本文未取得のためunknown。",
+  "kw": {
+   "kojiki": "木俣",
+   "shoki": "",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "須勢理毘売を連れた宝物奪取と根国脱出",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "none",
+   "kuji": "unknown",
+   "uetsu": "unknown",
+   "hotsuma": "unknown",
+   "fudoki": "none"
+  },
+  "memo": "書紀に生大刀・生弓矢・天詔琴を持ち出す脱出譚なし。風土記取得済み全文にもなし。先代旧事本紀・上記鈔訳・秀真伝は本文未取得のためunknown。",
+  "kw": {
+   "kojiki": "天詔琴",
+   "shoki": "",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "八十神討伐と大国主の国平定",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "none",
+   "kuji": "unknown",
+   "uetsu": "unknown",
+   "hotsuma": "unknown",
+   "fudoki": "diff"
+  },
+  "memo": "書紀の八十神は百八十神の別文脈で討伐譚なし。出雲国風土記来次郷に大神が八十神を追い廃した地名由来の断片。先代旧事本紀・上記鈔訳・秀真伝は本文未取得のためunknown。",
+  "kw": {
+   "kojiki": "八十神を追",
+   "shoki": "",
+   "fudoki": "八十神"
+  }
+ },
+ {
+  "title": "八千矛神の沼河比売妻問歌",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "none",
+   "kuji": "unknown",
+   "uetsu": "unknown",
+   "hotsuma": "unknown",
+   "fudoki": "none"
+  },
+  "memo": "書紀に沼河比売妻問の歌物語なし（本文grep）。風土記取得済み全文にもなし。先代旧事本紀・上記鈔訳・秀真伝は本文未取得のためunknown。",
+  "kw": {
+   "kojiki": "沼河比売",
+   "shoki": "",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "須勢理毘売の嫉妬と大国主の歌・和解",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "none",
+   "kuji": "unknown",
+   "uetsu": "unknown",
+   "hotsuma": "unknown",
+   "fudoki": "none"
+  },
+  "memo": "書紀に須勢理毘売の嫉妬譚なし（本文grep）。風土記取得済み全文にもなし。先代旧事本紀・上記鈔訳・秀真伝は本文未取得のためunknown。",
+  "kw": {
+   "kojiki": "嫡后須勢理毘賣命",
+   "shoki": "",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "大国主の子孫系譜・鳥鳴海神ら",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "diff",
+   "kuji": "unknown",
+   "uetsu": "unknown",
+   "hotsuma": "unknown",
+   "fudoki": "none"
+  },
+  "memo": "書紀は事代主ら子の一部のみで古事記の長い子孫系譜と異なる。風土記取得済み全文に系譜叙述なし。先代旧事本紀・上記鈔訳・秀真伝は本文未取得のためunknown。",
+  "kw": {
+   "kojiki": "鳥鳴海神",
+   "shoki": "事代主",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "少彦名の常世国渡り",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "diff",
+   "kuji": "unknown",
+   "uetsu": "unknown",
+   "hotsuma": "unknown",
+   "fudoki": "none"
+  },
+  "memo": "書紀は熊野御碕から常世へ渡る形と淡嶋から弾かれる一書がある。風土記逸文は巡行・薬湯治の断片のみで渡りなし。先代旧事本紀・上記鈔訳・秀真伝は本文未取得のためunknown。",
+  "kw": {
+   "kojiki": "常世国に渡",
+   "shoki": "常世の国へ渡って",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "大物主神の出現と御諸山祭祀",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "diff",
+   "kuji": "unknown",
+   "uetsu": "unknown",
+   "hotsuma": "unknown",
+   "fudoki": "none"
+  },
+  "memo": "書紀の大物主・三輪山祭祀は崇神朝中心で神代の出現場面と形が異なる。播磨風土記は神名のみ。先代旧事本紀・上記鈔訳・秀真伝は本文未取得のためunknown。",
+  "kw": {
+   "kojiki": "御諸山",
+   "shoki": "大物主",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "天菩比神の派遣と媚び・復命なし",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "same",
+   "kuji": "unknown",
+   "uetsu": "unknown",
+   "hotsuma": "unknown",
+   "fudoki": "none"
+  },
+  "memo": "書紀も天穂日命が大己貴神にへつらい三年復命しない。風土記取得済み全文に天穂日・天菩比の語なし。先代旧事本紀・上記鈔訳・秀真伝は本文未取得のためunknown。",
+  "kw": {
+   "kojiki": "天菩比神",
+   "shoki": "天穂日命を遣わして",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "雉名鳴女の派遣と天若日子の返し矢",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "same",
+   "kuji": "unknown",
+   "uetsu": "unknown",
+   "hotsuma": "unknown",
+   "fudoki": "none"
+  },
+  "memo": "書紀も雉を遣わし天若日子の矢が返って射殺される。風土記の雉は鳥の列挙等でこの譚なし。先代旧事本紀・上記鈔訳・秀真伝は本文未取得のためunknown。",
+  "kw": {
+   "kojiki": "名鳴女",
+   "shoki": "返し矢",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "天若日子葬儀と阿遅志貴高日子根神の怒り",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "same",
+   "kuji": "unknown",
+   "uetsu": "unknown",
+   "hotsuma": "unknown",
+   "fudoki": "none"
+  },
+  "memo": "書紀も味耜高彦根神が死者と間違えられて怒り喪屋を蹴倒す。風土記取得済み全文に叙述なし。先代旧事本紀・上記鈔訳・秀真伝は本文未取得のためunknown。",
+  "kw": {
+   "kojiki": "阿遅志貴高日子根",
+   "shoki": "味耜高彦根",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "大国主の国譲り条件・天之御巣の宮造営",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "diff",
+   "kuji": "unknown",
+   "uetsu": "unknown",
+   "hotsuma": "unknown",
+   "fudoki": "none"
+  },
+  "memo": "古事記は大国主が天之御巣の如き宮を条件に提示。書紀は天照側が天日隅宮造営を申し渡す形。風土記取得済み全文に叙述なし。先代旧事本紀・上記鈔訳・秀真伝は本文未取得のためunknown。",
+  "kw": {
+   "kojiki": "天之御巢",
+   "shoki": "天日隅宮",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "天忍穂耳命の降臨辞退と邇邇芸命誕生",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "same",
+   "kuji": "unknown",
+   "uetsu": "unknown",
+   "hotsuma": "unknown",
+   "fudoki": "none"
+  },
+  "memo": "書紀も天忍穂耳の子瓊瓊杵が代わりに降臨する形。風土記逸文は瓊瓊杵祭祀のみで辞退譚なし。先代旧事本紀・上記鈔訳・秀真伝は本文未取得のためunknown。",
+  "kw": {
+   "kojiki": "天忍穂耳命",
+   "shoki": "天忍穂耳",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "三種の神器と五伴緒の随伴降臨",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "diff",
+   "kuji": "unknown",
+   "uetsu": "unknown",
+   "hotsuma": "unknown",
+   "fudoki": "none"
+  },
+  "memo": "書紀は五部神など随伴神の構成が古事記の五伴緒と異なる。風土記の八坂瓊は宗像・五十迹手の別文脈。先代旧事本紀・上記鈔訳・秀真伝は本文未取得のためunknown。",
+  "kw": {
+   "kojiki": "五伴緒",
+   "shoki": "五部神",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "木花開耶姫の妊娠疑いと火中出産の誓い",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "diff",
+   "kuji": "unknown",
+   "uetsu": "unknown",
+   "hotsuma": "unknown",
+   "fudoki": "none"
+  },
+  "memo": "書紀は一書の無戸室・火中出産の形で本文の扱いが異なる。風土記取得済み全文に叙述なし。先代旧事本紀・上記鈔訳・秀真伝は本文未取得のためunknown。",
+  "kw": {
+   "kojiki": "火中",
+   "shoki": "火中",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "釣針紛失と海幸彦の責め・山幸彦の探索",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "same",
+   "kuji": "unknown",
+   "uetsu": "unknown",
+   "hotsuma": "unknown",
+   "fudoki": "none"
+  },
+  "memo": "書紀も釣鈎を失い兄が元の鈎を責める。風土記取得済み全文に叙述なし。先代旧事本紀・上記鈔訳・秀真伝は本文未取得のためunknown。",
+  "kw": {
+   "kojiki": "海に失ひ",
+   "shoki": "釣鈎",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "潮盈珠・潮乾珠による海幸彦服従",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "same",
+   "kuji": "unknown",
+   "uetsu": "unknown",
+   "hotsuma": "unknown",
+   "fudoki": "none"
+  },
+  "memo": "書紀も潮滿瓊・潮涸瓊で兄を溺れさせ救って服従させる。風土記取得済み全文に叙述なし。先代旧事本紀・上記鈔訳・秀真伝は本文未取得のためunknown。",
+  "kw": {
+   "kojiki": "鹽盈珠",
+   "shoki": "潮滿瓊",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "豊玉毘売の出産と覗き見・別離",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "same",
+   "kuji": "unknown",
+   "uetsu": "unknown",
+   "hotsuma": "unknown",
+   "fudoki": "none"
+  },
+  "memo": "書紀も豊玉姫が鰐の姿で出産し覗かれて海へ帰る。風土記逸文は神名のみで出産譚なし。先代旧事本紀・上記鈔訳・秀真伝は本文未取得のためunknown。",
+  "kw": {
+   "kojiki": "豊玉毘売命",
+   "shoki": "豊玉姫",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "玉依毘売と鵜葺草葺不合命の婚姻",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "diff",
+   "kuji": "unknown",
+   "uetsu": "unknown",
+   "hotsuma": "unknown",
+   "fudoki": "none"
+  },
+  "memo": "書紀は玉依姫の養育が中心で婚姻の叙述が古事記と異なる。播磨風土記は玉依比売命の神名のみ。先代旧事本紀・上記鈔訳・秀真伝は本文未取得のためunknown。",
+  "kw": {
+   "kojiki": "玉依毘売",
+   "shoki": "玉依姫",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "五瀬命の負傷と白肩津での進路変更",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "same",
+   "kuji": "unknown",
+   "uetsu": "unknown",
+   "hotsuma": "unknown",
+   "fudoki": "none"
+  },
+  "memo": "記紀とも長髄彦軍に五瀬命が負傷し『日に向かいて戦うべからず』と回航する。風土記に該当話なし。",
+  "kw": {
+   "kojiki": "五瀬",
+   "shoki": "五瀬",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "吉備高島宮での滞在",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "diff",
+   "kuji": "unknown",
+   "uetsu": "unknown",
+   "hotsuma": "unknown",
+   "fudoki": "none"
+  },
+  "memo": "古事記は吉備高嶋宮に八年、書紀は高島宮に三年と滞在年数が違う。",
+  "kw": {
+   "kojiki": "高嶋宮",
+   "shoki": "高島宮",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "熊野の毒気と高倉下の霊剣",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "same",
+   "kuji": "unknown",
+   "uetsu": "unknown",
+   "hotsuma": "unknown",
+   "fudoki": "none"
+  },
+  "memo": "記紀とも熊野で神の毒気に倒れ、高倉下が授かった横刀で目覚める。剣名の表記は異なる。",
+  "kw": {
+   "kojiki": "高倉下",
+   "shoki": "高倉下",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "八咫烏の先導",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "same",
+   "kuji": "unknown",
+   "uetsu": "unknown",
+   "hotsuma": "unknown",
+   "fudoki": "diff"
+  },
+  "memo": "記紀とも八咫烏が熊野から大和へ導く。伊賀国風土記逸文は金烏の導きで菟田に至る断片。",
+  "kw": {
+   "kojiki": "八咫烏",
+   "shoki": "八咫烏",
+   "fudoki": "金烏"
+  }
+ },
+ {
+  "title": "吉野の井光・石押分之子・国栖の帰順",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "diff",
+   "kuji": "unknown",
+   "uetsu": "unknown",
+   "hotsuma": "unknown",
+   "fudoki": "none"
+  },
+  "memo": "古事記は井光・石押分之子・贄持之子、書紀は国栖の帰順を中心に記す。風土記の国栖は常陸の別話。",
+  "kw": {
+   "kojiki": "石押分",
+   "shoki": "国栖",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "宇陀の兄宇迦斯の罠と弟宇迦斯の饗応",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "diff",
+   "kuji": "unknown",
+   "uetsu": "unknown",
+   "hotsuma": "unknown",
+   "fudoki": "none"
+  },
+  "memo": "古事記は兄宇迦斯の押機の罠を逆用する。書紀は兄猾・弟猾の形で罠の詳細が異なる。",
+  "kw": {
+   "kojiki": "宇迦斯",
+   "shoki": "兄猾",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "忍坂大室の土蜘蛛討伐と久米歌",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "same",
+   "kuji": "unknown",
+   "uetsu": "unknown",
+   "hotsuma": "unknown",
+   "fudoki": "none"
+  },
+  "memo": "記紀とも忍坂の土蜘蛛を饗応の席で討つ。風土記の土蜘蛛は各地の別話で忍坂の話なし。",
+  "kw": {
+   "kojiki": "忍坂",
+   "shoki": "忍坂",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "長髄彦との戦いと邇芸速日命の帰順",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "diff",
+   "kuji": "unknown",
+   "uetsu": "unknown",
+   "hotsuma": "unknown",
+   "fudoki": "diff"
+  },
+  "memo": "金色の霊鵄は書紀のみ。伊賀国風土記逸文に胆駒の長髄討伐の命の断片がある。",
+  "kw": {
+   "kojiki": "那賀須泥",
+   "shoki": "長髄彦",
+   "fudoki": "長髓"
+  }
+ },
+ {
+  "title": "伊須気余理比売との結婚",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "same",
+   "kuji": "unknown",
+   "uetsu": "unknown",
+   "hotsuma": "unknown",
+   "fudoki": "none"
+  },
+  "memo": "記紀とも事代主神の女（媛蹈鞴五十鈴媛）を正妃とする。",
+  "kw": {
+   "kojiki": "伊須気余理",
+   "shoki": "五十鈴媛",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "畝火の橿原宮での即位",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "same",
+   "kuji": "unknown",
+   "uetsu": "unknown",
+   "hotsuma": "unknown",
+   "fudoki": "none"
+  },
+  "memo": "記紀とも畝傍山麓の橿原宮で即位する。風土記は宮名の言及のみで即位の叙述なし。",
+  "kw": {
+   "kojiki": "白橋原宮",
+   "shoki": "橿原",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "手研耳命の反乱と神八井耳命",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "same",
+   "kuji": "unknown",
+   "uetsu": "none",
+   "hotsuma": "unknown",
+   "fudoki": "none"
+  },
+  "memo": "記紀とも庶兄が弟たちを殺そうとし神八井耳命が討つ。上記は神武までで範囲外。",
+  "kw": {
+   "kojiki": "神八井耳",
+   "shoki": "手研耳",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "崇神朝の四道将軍派遣",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "diff",
+   "kuji": "unknown",
+   "uetsu": "none",
+   "hotsuma": "unknown",
+   "fudoki": "none"
+  },
+  "memo": "古事記は大毘古命・建沼河別命らの派遣、書紀は四道将軍として割当を明示し形が異なる。",
+  "kw": {
+   "kojiki": "大毘古",
+   "shoki": "四道",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "武埴安彦の反乱",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "diff",
+   "kuji": "unknown",
+   "uetsu": "none",
+   "hotsuma": "unknown",
+   "fudoki": "none"
+  },
+  "memo": "古事記は建波邇安王、書紀は武埴安彦と吾田媛の反乱として記し経緯が異なる。",
+  "kw": {
+   "kojiki": "建波邇安",
+   "shoki": "武埴安彦",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "沙本毘古王の反乱と沙本毘売の死",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "diff",
+   "kuji": "unknown",
+   "uetsu": "none",
+   "hotsuma": "unknown",
+   "fudoki": "none"
+  },
+  "memo": "記紀とも狭穂彦の反乱と后の死を記すが、子の受け渡し等の詳細が異なる。",
+  "kw": {
+   "kojiki": "沙本毘古",
+   "shoki": "狭穂彦",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "本牟智和気王の出雲大神参拝",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "diff",
+   "kuji": "unknown",
+   "uetsu": "none",
+   "hotsuma": "unknown",
+   "fudoki": "none"
+  },
+  "memo": "古事記は物言わぬ皇子が出雲大神を拝して発語する。書紀は誉津別命の形で経緯が異なる。",
+  "kw": {
+   "kojiki": "本牟智和気",
+   "shoki": "誉津別",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "円野比売の送還と自死",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "none",
+   "kuji": "unknown",
+   "uetsu": "none",
+   "hotsuma": "unknown",
+   "fudoki": "none"
+  },
+  "memo": "古事記のみ。醜いとして返され相楽・弟国で死に、地名起源となる。書紀に円野の名なし。",
+  "kw": {
+   "kojiki": "円野比売",
+   "shoki": "",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "多遲麻毛理の常世国行きと橘",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "same",
+   "kuji": "unknown",
+   "uetsu": "none",
+   "hotsuma": "unknown",
+   "fudoki": "none"
+  },
+  "memo": "記紀とも田道間守が常世国から時じくの香の木の実（橘）を持ち帰り、崩御後に泣いて死ぬ。",
+  "kw": {
+   "kojiki": "多遲麻毛理",
+   "shoki": "田道間守",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "当麻蹶速と野見宿禰の相撲",
+  "cells": {
+   "kojiki": "none",
+   "shoki": "same",
+   "kuji": "unknown",
+   "uetsu": "none",
+   "hotsuma": "unknown",
+   "fudoki": "none"
+  },
+  "memo": "書紀のみ。古事記に当麻蹶速・野見宿禰の相撲記事なし。",
+  "kw": {
+   "kojiki": "",
+   "shoki": "当麻蹶速",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "殉死禁止と埴輪の起源",
+  "cells": {
+   "kojiki": "none",
+   "shoki": "same",
+   "kuji": "unknown",
+   "uetsu": "none",
+   "hotsuma": "unknown",
+   "fudoki": "none"
+  },
+  "memo": "書紀のみ。古事記は土師部・石棺の記事のみで殉死禁止・埴輪起源なし。",
+  "kw": {
+   "kojiki": "",
+   "shoki": "埴輪",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "小碓命の熊曾征伐（女装）",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "diff",
+   "kuji": "unknown",
+   "uetsu": "none",
+   "hotsuma": "unknown",
+   "fudoki": "none"
+  },
+  "memo": "古事記は熊曾建兄弟、書紀は川上梟帥を女装して討つ形で相手と経緯が異なる。",
+  "kw": {
+   "kojiki": "熊曾",
+   "shoki": "川上梟",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "倭建命の出雲建討伐",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "none",
+   "kuji": "unknown",
+   "uetsu": "none",
+   "hotsuma": "unknown",
+   "fudoki": "none"
+  },
+  "memo": "古事記のみ。偽りの太刀と交換して出雲建を討つ。風土記の出雲建子命は別人。",
+  "kw": {
+   "kojiki": "出雲建",
+   "shoki": "",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "草那藝剣と焼津の火攻め",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "same",
+   "kuji": "unknown",
+   "uetsu": "none",
+   "hotsuma": "unknown",
+   "fudoki": "none"
+  },
+  "memo": "記紀とも草薙剣で草を薙ぎ払い火を免れる。風土記は日本武尊巡幸の断片のみでこの場面なし。",
+  "kw": {
+   "kojiki": "草那藝",
+   "shoki": "焼津",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "弟橘比売の入水（走水）",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "same",
+   "kuji": "unknown",
+   "uetsu": "none",
+   "hotsuma": "unknown",
+   "fudoki": "none"
+  },
+  "memo": "記紀とも走水で弟橘比売が海に入り波が鎮まる。",
+  "kw": {
+   "kojiki": "弟橘比売",
+   "shoki": "弟橘",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "伊吹山の神と倭建命の死・白鳥",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "diff",
+   "kuji": "unknown",
+   "uetsu": "none",
+   "hotsuma": "unknown",
+   "fudoki": "none"
+  },
+  "memo": "記紀とも伊吹山で病み能煩野で没し白鳥となるが、神の正体等の詳細が異なる。風土記の白鳥は別話。",
+  "kw": {
+   "kojiki": "伊服岐能山",
+   "shoki": "伊吹",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "仲哀天皇が神託を疑い崩御",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "diff",
+   "kuji": "unknown",
+   "uetsu": "none",
+   "hotsuma": "none",
+   "fudoki": "none"
+  },
+  "memo": "記紀とも神託を疑って熊曾を攻め崩御するが、神託の内容と死因の記し方が異なる。秀真伝は景行朝頃までで届かない。",
+  "kw": {
+   "kojiki": "帯中日子",
+   "shoki": "仲哀",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "神功皇后の玉島里での鮎釣り",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "diff",
+   "kuji": "unknown",
+   "uetsu": "none",
+   "hotsuma": "none",
+   "fudoki": "same"
+  },
+  "memo": "記紀・肥前国風土記とも玉島で裳の糸と飯粒で鮎を釣る。占いの要素は書紀・風土記に強い。",
+  "kw": {
+   "kojiki": "玉島",
+   "shoki": "松浦",
+   "fudoki": "玉島"
+  }
+ },
+ {
+  "title": "忍熊王の反乱と喪を秘す",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "diff",
+   "kuji": "unknown",
+   "uetsu": "none",
+   "hotsuma": "none",
+   "fudoki": "none"
+  },
+  "memo": "記紀とも仲哀崩御を秘して忍熊王らを討つが、麛坂王の扱い等が異なる。",
+  "kw": {
+   "kojiki": "忍熊王",
+   "shoki": "忍熊",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "品陀和気命と気比大神の名易え",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "none",
+   "kuji": "unknown",
+   "uetsu": "none",
+   "hotsuma": "none",
+   "fudoki": "none"
+  },
+  "memo": "古事記のみ。気比大神と互いに名を易える。書紀に気比の名なし。",
+  "kw": {
+   "kojiki": "気比大神",
+   "shoki": "",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "阿知吉師・和邇吉師の渡来",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "diff",
+   "kuji": "unknown",
+   "uetsu": "none",
+   "hotsuma": "none",
+   "fudoki": "none"
+  },
+  "memo": "古事記は阿知吉師・和邇吉師、書紀は阿直岐・王仁として論語・千字文の献上を記す。",
+  "kw": {
+   "kojiki": "和邇吉師",
+   "shoki": "王仁",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "秦造・漢直・卓素西素らの渡来",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "diff",
+   "kuji": "unknown",
+   "uetsu": "none",
+   "hotsuma": "none",
+   "fudoki": "none"
+  },
+  "memo": "古事記は秦造・漢直の祖と卓素・西素の渡来、書紀は弓月君・阿知使主らの渡来として記す。",
+  "kw": {
+   "kojiki": "秦造",
+   "shoki": "弓月君",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "須須許理の酒と応神天皇の酒歌",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "none",
+   "kuji": "unknown",
+   "uetsu": "none",
+   "hotsuma": "none",
+   "fudoki": "none"
+  },
+  "memo": "古事記のみ。須須許理が醸んだ御酒に酔って歌う。書紀に須須許理の名なし。",
+  "kw": {
+   "kojiki": "須須許理",
+   "shoki": "",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "髪長比売を大雀命へ譲る",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "same",
+   "kuji": "unknown",
+   "uetsu": "none",
+   "hotsuma": "none",
+   "fudoki": "none"
+  },
+  "memo": "記紀とも日向の髪長比売を召し、大雀命（大鷦鷯尊）の恋慕により譲る。風土記の髪長姫は別話。",
+  "kw": {
+   "kojiki": "髪長比売",
+   "shoki": "髪長媛",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "葛城襲津彦の新羅派遣",
+  "cells": {
+   "kojiki": "none",
+   "shoki": "same",
+   "kuji": "unknown",
+   "uetsu": "none",
+   "hotsuma": "none",
+   "fudoki": "none"
+  },
+  "memo": "書紀のみ。古事記は葛城曾都毘古の名が系譜に見えるのみで新羅派遣の叙述なし。",
+  "kw": {
+   "kojiki": "",
+   "shoki": "襲津彦",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "仁徳天皇と民の煙・三年課役免除",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "same",
+   "kuji": "unknown",
+   "uetsu": "none",
+   "hotsuma": "none",
+   "fudoki": "none"
+  },
+  "memo": "両書とも高所から煙なきを見て三年課役を免じ、宮の雨漏りを直さない。",
+  "kw": {
+   "kojiki": "烟發",
+   "shoki": "烟氣域中",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "仁徳朝の土木（茨田堤・難波堀江）",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "same",
+   "kuji": "unknown",
+   "uetsu": "none",
+   "hotsuma": "none",
+   "fudoki": "none"
+  },
+  "memo": "古事記は茨田堤・池・堀江を一括、書紀は年次ごとに記す。風土記の茨田は郡名のみ。",
+  "kw": {
+   "kojiki": "茨田堤",
+   "shoki": "茨田堤",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "磐之媛の嫉妬と黒日賣の逃帰・吉備行幸",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "none",
+   "kuji": "unknown",
+   "uetsu": "none",
+   "hotsuma": "none",
+   "fudoki": "none"
+  },
+  "memo": "古事記のみ吉備海部直の女黒日賣と菘菜の歌。書紀の黒媛は履中妃で別人、嫉妬話は桑田玖賀媛。",
+  "kw": {
+   "kojiki": "黑日賣",
+   "shoki": "",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "八田若郎女と御綱柏投棄・磐之媛の筒木滞在",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "same",
+   "kuji": "unknown",
+   "uetsu": "none",
+   "hotsuma": "none",
+   "fudoki": "none"
+  },
+  "memo": "両書とも紀国行幸の留守に八田を娶り、皇后が御綱柏／葉を海に投げ山代へ上る。",
+  "kw": {
+   "kojiki": "御綱柏",
+   "shoki": "御綱葉",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "女鳥王と速總別王の討伐",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "diff",
+   "kuji": "unknown",
+   "uetsu": "none",
+   "hotsuma": "none",
+   "fudoki": "none"
+  },
+  "memo": "書紀は雌鳥皇女・隼別皇子とし、伊勢へ逃れて殺される形。",
+  "kw": {
+   "kojiki": "女鳥王",
+   "shoki": "雌鳥皇女",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "女鳥王の玉釧と大楯連の処刑",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "diff",
+   "kuji": "unknown",
+   "uetsu": "none",
+   "hotsuma": "none",
+   "fudoki": "none"
+  },
+  "memo": "古事記は山部大楯連を死刑、書紀は佐伯直阿俄能胡が私地を献じて赦され玉代の名となる。",
+  "kw": {
+   "kojiki": "玉釧",
+   "shoki": "阿俄能胡",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "雁の卵と武内宿禰の歌",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "diff",
+   "kuji": "unknown",
+   "uetsu": "none",
+   "hotsuma": "none",
+   "fudoki": "none"
+  },
+  "memo": "古事記は日女嶋、書紀は茨田堤で雁が産んだと奏上される。",
+  "kw": {
+   "kojiki": "雁卵",
+   "shoki": "茨田堤に於て雁",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "枯野の船と琴",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "diff",
+   "kuji": "unknown",
+   "uetsu": "none",
+   "hotsuma": "none",
+   "fudoki": "none"
+  },
+  "memo": "古事記は仁徳朝の高樹の船、書紀は応神朝に伊豆が貢いだ官船で、塩焼きの残木で琴を作る点は共通。",
+  "kw": {
+   "kojiki": "枯野",
+   "shoki": "枯野",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "履中天皇への墨江中王の放火と逃亡",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "diff",
+   "kuji": "unknown",
+   "uetsu": "none",
+   "hotsuma": "none",
+   "fudoki": "none"
+  },
+  "memo": "書紀は黒媛の手鈴が発端で、仲皇子が宮を囲み焼く。古事記は大嘗の酔寝中の放火。",
+  "kw": {
+   "kojiki": "墨江中王",
+   "shoki": "住吉仲皇子",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "反正天皇と隼人曾婆加理の処刑",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "diff",
+   "kuji": "unknown",
+   "uetsu": "none",
+   "hotsuma": "none",
+   "fudoki": "none"
+  },
+  "memo": "書紀の隼人は刺領巾で木菟宿禰が同行。主君殺しの功を賞しつつ殺す筋は共通。",
+  "kw": {
+   "kojiki": "曾婆加理",
+   "shoki": "刺領巾",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "允恭天皇の病と新羅の医者",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "same",
+   "kuji": "unknown",
+   "uetsu": "none",
+   "hotsuma": "none",
+   "fudoki": "none"
+  },
+  "memo": "古事記は金波鎮漢紀武と名を記し八十一艘の貢物、書紀は使者を遣わして医者を求める。",
+  "kw": {
+   "kojiki": "金波鎮漢紀武",
+   "shoki": "使者を新羅に遣わして、腕のよい医者",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "允恭朝の氏姓を定める誓約",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "diff",
+   "kuji": "unknown",
+   "uetsu": "none",
+   "hotsuma": "none",
+   "fudoki": "none"
+  },
+  "memo": "書紀は盟神探湯の手順を詳述。古事記は味白檮の言八十禍津日の前での誓約と記す。",
+  "kw": {
+   "kojiki": "味白檮",
+   "shoki": "盟神探湯",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "木梨軽太子と軽大郎女",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "diff",
+   "kuji": "unknown",
+   "uetsu": "none",
+   "hotsuma": "none",
+   "fudoki": "none"
+  },
+  "memo": "書紀は軽大娘皇女を伊予に流し太子は残る。古事記は太子が伊予湯に流され衣通王が追って心中する。",
+  "kw": {
+   "kojiki": "木梨之輕",
+   "shoki": "軽大娘皇女",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "根臣の讒言と大日下王の殺害",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "diff",
+   "kuji": "unknown",
+   "uetsu": "none",
+   "hotsuma": "none",
+   "fudoki": "none"
+  },
+  "memo": "書紀は大草香皇子・幡梭皇女・押木珠縵で、後年根使主の盗みが発覚して殺される。",
+  "kw": {
+   "kojiki": "根臣",
+   "shoki": "根使主",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "眉輪王の安康天皇暗殺",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "same",
+   "kuji": "unknown",
+   "uetsu": "none",
+   "hotsuma": "none",
+   "fudoki": "none"
+  },
+  "memo": "両書とも皇后の膝／寝床で父王殺害への恐れを聞き、眠る天皇を刺す。",
+  "kw": {
+   "kojiki": "眉輪王",
+   "shoki": "眉輪王",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "雄略天皇による黒日子・白日子王の殺害",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "diff",
+   "kuji": "unknown",
+   "uetsu": "none",
+   "hotsuma": "none",
+   "fudoki": "none"
+  },
+  "memo": "古事記は無反応を責めて黒日子を斬り白日子を生き埋め。書紀は白彦を斬り黒彦は円大臣家へ逃げる。",
+  "kw": {
+   "kojiki": "黒日子",
+   "shoki": "八釣白彦皇子",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "都夫良意富美の戦死と眉輪王の死",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "diff",
+   "kuji": "unknown",
+   "uetsu": "none",
+   "hotsuma": "none",
+   "fudoki": "none"
+  },
+  "memo": "書紀は円大臣家を焼き黒彦・眉輪とともに焼死。古事記は矢尽きて眉輪を刺し自ら首を切る。",
+  "kw": {
+   "kojiki": "都夫良意富美",
+   "shoki": "円大臣",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "雄略天皇の市辺押歯王射殺と二王子の逃亡",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "diff",
+   "kuji": "unknown",
+   "uetsu": "none",
+   "hotsuma": "none",
+   "fudoki": "diff"
+  },
+  "memo": "書紀は狩りに誘って射殺し売輪が遺体を抱く。播磨国風土記は父殺害と二皇子の石室隠れ・意美の自殺を記す。",
+  "kw": {
+   "kojiki": "市邊之忍齒",
+   "shoki": "市辺押磐",
+   "fudoki": "市辺"
+  }
+ },
+ {
+  "title": "志幾大県主の堅魚木の家と白犬献上",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "none",
+   "kuji": "unknown",
+   "uetsu": "none",
+   "hotsuma": "none",
+   "fudoki": "none"
+  },
+  "memo": "古事記のみ。書紀の白い犬は文石小麻呂の化身で別話。",
+  "kw": {
+   "kojiki": "堅魚木",
+   "shoki": "",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "引田部赤猪子八十歳の参上",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "none",
+   "kuji": "unknown",
+   "uetsu": "none",
+   "hotsuma": "none",
+   "fudoki": "none"
+  },
+  "memo": "古事記のみ美和川で待てと言われ八十歳で参上する話。書紀に赤猪子なし。",
+  "kw": {
+   "kojiki": "赤猪子",
+   "shoki": "",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "雄略天皇の吉野の娘の舞と琴",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "none",
+   "kuji": "unknown",
+   "uetsu": "none",
+   "hotsuma": "none",
+   "fudoki": "none"
+  },
+  "memo": "古事記のみ吉野川の娘を娶り琴に合わせて舞わせる。書紀の吉野行幸は蜻蛉の話。",
+  "kw": {
+   "kojiki": "吉野川",
+   "shoki": "",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "阿岐豆野の蜻蛉と虻",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "diff",
+   "kuji": "unknown",
+   "uetsu": "none",
+   "hotsuma": "none",
+   "fudoki": "none"
+  },
+  "memo": "書紀は河上小野で蜻蛉を讃める歌、古事記は阿岐豆野の地名由来と蜻蛉島の歌。",
+  "kw": {
+   "kojiki": "阿岐豆野",
+   "shoki": "蜻蛉忽然",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "葛城山の大猪と榛の木",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "diff",
+   "kuji": "unknown",
+   "uetsu": "none",
+   "hotsuma": "none",
+   "fudoki": "none"
+  },
+  "memo": "古事記は天皇が榛の木に逃げ登る。書紀は舎人が逃げ登り皇后の諫言で斬刑を免れる。",
+  "kw": {
+   "kojiki": "大猪",
+   "shoki": "榛の木",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "三重の采女と槻の葉の杯・天語歌",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "none",
+   "kuji": "unknown",
+   "uetsu": "none",
+   "hotsuma": "none",
+   "fudoki": "none"
+  },
+  "memo": "古事記のみ。書紀に三重采女・天語歌の語なし。",
+  "kw": {
+   "kojiki": "三重の采女",
+   "shoki": "",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "春日の袁杼比売と金鉏岡",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "none",
+   "kuji": "unknown",
+   "uetsu": "none",
+   "hotsuma": "none",
+   "fudoki": "none"
+  },
+  "memo": "古事記のみ袁杼比売を求める春日行幸と金鉏岡の歌。書紀に袁杼の名なし。",
+  "kw": {
+   "kojiki": "袁杼比賣",
+   "shoki": "",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "星川皇子の大蔵占拠と焼死",
+  "cells": {
+   "kojiki": "none",
+   "shoki": "same",
+   "kuji": "unknown",
+   "uetsu": "none",
+   "hotsuma": "none",
+   "fudoki": "none"
+  },
+  "memo": "書紀のみ。古事記の清寧記は系譜と白髪部のみで星川の反乱なし。",
+  "kw": {
+   "kojiki": "",
+   "shoki": "星川皇子",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "顕宗・仁賢二王子の播磨での発見",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "diff",
+   "kuji": "unknown",
+   "uetsu": "none",
+   "hotsuma": "none",
+   "fudoki": "diff"
+  },
+  "memo": "古事記は志自牟の家で牛飼い、書紀は細目の新室、播磨国風土記は伊等尾の宴と母手白髪命の話で異なる。",
+  "kw": {
+   "kojiki": "志自牟",
+   "shoki": "小楯",
+   "fudoki": "山部連小楯"
+  }
+ },
+ {
+  "title": "歌垣での志毘臣との争いと討伐",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "diff",
+   "kuji": "unknown",
+   "uetsu": "none",
+   "hotsuma": "none",
+   "fudoki": "none"
+  },
+  "memo": "古事記は志毘臣と大魚、書紀は鮪臣と影媛の歌垣争いで、討伐の形も異なる。",
+  "kw": {
+   "kojiki": "志毘臣",
+   "shoki": "鮪臣",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "顕宗・仁賢の皇位譲り合い",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "diff",
+   "kuji": "unknown",
+   "uetsu": "none",
+   "hotsuma": "none",
+   "fudoki": "none"
+  },
+  "memo": "書紀は譲り合いの間に飯豊青皇女が臨朝する。古事記は志自牟での名乗りを功として弟が先に即位。",
+  "kw": {
+   "kojiki": "譲り合",
+   "shoki": "位を譲り合い",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "顕宗天皇と父市辺王の遺骨・置目老媼",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "diff",
+   "kuji": "unknown",
+   "uetsu": "none",
+   "hotsuma": "none",
+   "fudoki": "none"
+  },
+  "memo": "書紀は仲子の骨との見分けと置目の帰郷を記し、鈴の歌はない。古事記は三つ枝の歯と鈴で呼ぶ話。",
+  "kw": {
+   "kojiki": "置目老媼",
+   "shoki": "置目",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "顕宗天皇の猪甘老人処刑",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "none",
+   "kuji": "unknown",
+   "uetsu": "none",
+   "hotsuma": "none",
+   "fudoki": "none"
+  },
+  "memo": "古事記のみ逃亡時に食を奪った猪甘老人と一族の膝筋を断つ話。書紀の猪甘は猪甘津のみ。",
+  "kw": {
+   "kojiki": "猪甘",
+   "shoki": "",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "顕宗天皇の雄略陵破壊計画",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "diff",
+   "kuji": "unknown",
+   "uetsu": "none",
+   "hotsuma": "none",
+   "fudoki": "none"
+  },
+  "memo": "古事記は兄が陵のそばを少し掘って辱める。書紀は兄の諫言で工事自体を止める。",
+  "kw": {
+   "kojiki": "陵を壊",
+   "shoki": "陵を壊",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "武烈天皇の暴虐",
+  "cells": {
+   "kojiki": "none",
+   "shoki": "same",
+   "kuji": "unknown",
+   "uetsu": "none",
+   "hotsuma": "none",
+   "fudoki": "none"
+  },
+  "memo": "書紀のみ暴虐記事。古事記は系譜と小長谷部を定めたことのみ。",
+  "kw": {
+   "kojiki": "",
+   "shoki": "小泊瀬稚鷦鷯",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "継体天皇の迎立と手白髪命との結婚",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "diff",
+   "kuji": "unknown",
+   "uetsu": "none",
+   "hotsuma": "none",
+   "fudoki": "none"
+  },
+  "memo": "古事記は近江から迎え手白髪と結婚させたと記す。書紀は振媛・越前での生い立ちと即位経緯を詳述。",
+  "kw": {
+   "kojiki": "袁本杼",
+   "shoki": "男大迹",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "筑紫君磐井の反乱討伐",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "diff",
+   "kuji": "unknown",
+   "uetsu": "none",
+   "hotsuma": "none",
+   "fudoki": "diff"
+  },
+  "memo": "古事記は物部荒甲・大伴金村を遣わし石井を殺す。書紀は近江毛野の軍を阻む反乱、筑後国風土記逸文は磐井墓と逃亡死を記す。",
+  "kw": {
+   "kojiki": "筑紫君石井",
+   "shoki": "磐井",
+   "fudoki": "筑紫君磐井"
+  }
+ },
+ {
+  "title": "任那四県の百済への割譲",
+  "cells": {
+   "kojiki": "none",
+   "shoki": "same",
+   "kuji": "unknown",
+   "uetsu": "none",
+   "hotsuma": "none",
+   "fudoki": "none"
+  },
+  "memo": "書紀のみ継体六年に上哆唎など四県を百済に与え大伴金村が責められる。古事記は系譜のみ。",
+  "kw": {
+   "kojiki": "",
+   "shoki": "上哆唎",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "安閑朝の武蔵国造の争いと屯倉設置",
+  "cells": {
+   "kojiki": "none",
+   "shoki": "same",
+   "kuji": "unknown",
+   "uetsu": "none",
+   "hotsuma": "none",
+   "fudoki": "none"
+  },
+  "memo": "書紀のみ笠原直使主と小杵の争い。古事記は安閑の系譜のみ。",
+  "kw": {
+   "kojiki": "",
+   "shoki": "笠原直使主",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "欽明朝の百済聖明王の戦死",
+  "cells": {
+   "kojiki": "none",
+   "shoki": "same",
+   "kuji": "unknown",
+   "uetsu": "none",
+   "hotsuma": "none",
+   "fudoki": "none"
+  },
+  "memo": "書紀のみ聖明王が新羅に殺された奏上。古事記は欽明の系譜のみ。",
+  "kw": {
+   "kojiki": "",
+   "shoki": "聖明王、賊の爲めに殺さる",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "敏達朝の日祀部・私部の設置",
+  "cells": {
+   "kojiki": "none",
+   "shoki": "same",
+   "kuji": "unknown",
+   "uetsu": "none",
+   "hotsuma": "none",
+   "fudoki": "none"
+  },
+  "memo": "書紀のみ。風土記の私部は播磨の私部弓取で別。古事記は系譜のみ。",
+  "kw": {
+   "kojiki": "",
+   "shoki": "日祀部",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "穴穂部皇子・宅部皇子の誅殺",
+  "cells": {
+   "kojiki": "none",
+   "shoki": "same",
+   "kuji": "unknown",
+   "uetsu": "none",
+   "hotsuma": "none",
+   "fudoki": "none"
+  },
+  "memo": "書紀のみ用明崩後の皇位争い。古事記は系譜のみ。",
+  "kw": {
+   "kojiki": "",
+   "shoki": "穴穂部皇子",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "崇峻天皇暗殺",
+  "cells": {
+   "kojiki": "none",
+   "shoki": "same",
+   "kuji": "unknown",
+   "uetsu": "none",
+   "hotsuma": "none",
+   "fudoki": "none"
+  },
+  "memo": "書紀のみ蘇我馬子が東漢直駒に殺させる。古事記は系譜のみ。",
+  "kw": {
+   "kojiki": "",
+   "shoki": "東漢直駒",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "推古朝の冠位十二階",
+  "cells": {
+   "kojiki": "none",
+   "shoki": "same",
+   "kuji": "unknown",
+   "uetsu": "none",
+   "hotsuma": "none",
+   "fudoki": "none"
+  },
+  "memo": "書紀のみ大徳から小智までの十二階。古事記は推古の系譜のみ。",
+  "kw": {
+   "kojiki": "",
+   "shoki": "十二階",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "十七条憲法",
+  "cells": {
+   "kojiki": "none",
+   "shoki": "same",
+   "kuji": "unknown",
+   "uetsu": "none",
+   "hotsuma": "none",
+   "fudoki": "none"
+  },
+  "memo": "書紀のみ皇太子が憲法十七條を作る。古事記は系譜のみ。",
+  "kw": {
+   "kojiki": "",
+   "shoki": "憲法十七條",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "遣隋使小野妹子",
+  "cells": {
+   "kojiki": "none",
+   "shoki": "same",
+   "kuji": "unknown",
+   "uetsu": "none",
+   "hotsuma": "none",
+   "fudoki": "none"
+  },
+  "memo": "書紀のみ小野妹子を隋に遣わす。古事記は系譜のみ。",
+  "kw": {
+   "kojiki": "",
+   "shoki": "小野妹子",
+   "fudoki": ""
+  }
+ },
+ {
+  "title": "推古朝の来目皇子新羅征伐",
+  "cells": {
+   "kojiki": "none",
+   "shoki": "same",
+   "kuji": "unknown",
+   "uetsu": "none",
+   "hotsuma": "none",
+   "fudoki": "diff"
+  },
+  "memo": "書紀は来目皇子を将軍に新羅征伐へ遣わす。肥前国風土記は物部郷・漢部郷の由来として記す。古事記は系譜のみ。",
+  "kw": {
+   "kojiki": "",
+   "shoki": "來目皇子",
+   "fudoki": "來目皇子"
+  }
  }
 ];
 /* EPISODES_END */
 const LABEL={same:"あり・一致",diff:"あり・異なる",none:"なし",unknown:"未確認"};
+const textCache={};
+async function loadText(file){if(!textCache[file])textCache[file]=await (await fetch(file)).text();return textCache[file];}
+function renderReader(box,text,kw){
+ box.innerHTML="";
+ const paras=text.split(/\n\n+/);
+ let target=null;
+ paras.forEach(p=>{
+  const pre=document.createElement("pre");
+  if(kw&&p.includes(kw)&&!target){
+   const i=p.indexOf(kw);
+   pre.appendChild(document.createTextNode(p.slice(0,i)));
+   const mark=document.createElement("mark");mark.textContent=kw;pre.appendChild(mark);
+   pre.appendChild(document.createTextNode(p.slice(i+kw.length)));
+   target=mark;
+  }else pre.textContent=p;
+  box.appendChild(pre);
+ });
+ return target;
+}
+const shelfShows={};
 function shelf(spinesId,detailId,books){
  const spines=document.getElementById(spinesId),detail=document.getElementById(detailId);
+ async function openHosted(b,file,kw){
+  show(b,false);
+  const box=detail.querySelector(".reader");box.hidden=false;
+  box.innerHTML='<p class="note">読み込み中…</p>';
+  try{const t=await loadText(file);const target=renderReader(box,t,kw);
+   (target||detail).scrollIntoView({behavior:"smooth",block:"center"});
+  }catch(e){box.innerHTML='<p class="note">本文を読み込めませんでした。</p>';}
+ }
  function show(b,scroll){
   let links="";
-  if(b.hosted==="itsubun")links+='<button type="button" data-hosted="itsubun">古風土記逸文の本文をここで読む（CC0）</button>';
+  if(Array.isArray(b.hosted))links+=b.hosted.map(h=>'<button type="button" data-file="'+h[1]+'">'+h[0]+"</button>").join("");
   if(b.read)links+=b.read.map(r=>'<a href="'+r[1]+'" target="_blank" rel="noopener">'+r[0]+"</a>").join("");
   detail.innerHTML="<h3>"+b.name+' <span class="tag">'+b.sub+'</span><span class="tag">'+b.full+"</span></h3><p>"+b.desc+"</p>"+(links?'<div class="readlinks">'+links+"</div>":"")+'<div class="reader" hidden></div>';
   if(scroll)detail.scrollIntoView({behavior:"smooth",block:"start"});
-  const btn=detail.querySelector("[data-hosted]");
-  if(btn)btn.onclick=async()=>{
-   const box=detail.querySelector(".reader");
-   if(!box.hidden){box.hidden=true;btn.textContent="古風土記逸文の本文をここで読む（CC0）";return;}
-   box.hidden=false;btn.textContent="本文を閉じる";
-   if(!box.dataset.loaded){box.innerHTML="<p class=\"note\">読み込み中…</p>";
-    try{const t=await (await fetch("library-text-itsubun.txt")).text();
-     const pre=document.createElement("pre");pre.textContent=t;box.innerHTML="";box.appendChild(pre);box.dataset.loaded="1";
-    }catch(e){box.innerHTML="<p class=\"note\">本文を読み込めませんでした。</p>";}}
-  };
+  detail.querySelectorAll("[data-file]").forEach(btn=>{
+   btn.onclick=async()=>{
+    const box=detail.querySelector(".reader");
+    if(!box.hidden&&box.dataset.file===btn.dataset.file){box.hidden=true;return;}
+    box.dataset.file=btn.dataset.file;
+    await openHosted(b,btn.dataset.file,"");
+   };
+  });
  }
  books.forEach(b=>{const el=document.createElement("button");const unconfirmed=b.full==="公開先未確認";el.className="book "+b.cls+(books.length>12?" small":"")+(unconfirmed?" unconfirmed":"");el.innerHTML=b.name+"<small>"+b.sub+"</small>";if(unconfirmed){el.disabled=true;el.setAttribute("aria-disabled","true");el.title=b.name+"（公開先未確認）";el.setAttribute("aria-label",b.name+"（公開先未確認）");}else{el.onclick=()=>show(b,true);}spines.appendChild(el);});
- show(books[0]);return show;
+ show(books[0]);
+ const api={show,openHosted};
+ books.forEach(b=>{if(b.id)shelfShows[b.id]={api,book:b};});
+ return show;
 }
 const showBook=shelf("spines","bookdetail",BOOKS);
 shelf("spines2","bookdetail2",BOOKS2);
 shelf("spines3","bookdetail3",BOOKS3);
+shelf("spines4","bookdetail4",BOOKS4);
 /* 神社神名録の風土記チップからの着地：?book=fudoki&from=常陸国風土記 */
 (function(){
  const q=new URLSearchParams(location.search);
@@ -662,6 +2992,32 @@ shelf("spines3","bookdetail3",BOOKS3);
  }
 })();
 const DENOM=BOOKS.length+BOOKS2.length;function pct(ep){const s=BOOKS.filter(b=>ep.cells[b.id]==="same").length;return Math.round(s/DENOM*100);}
+function chipHtml(ep,b){
+ const v=ep.cells[b.id]||"unknown";
+ const label=b.name+"："+LABEL[v];
+ if(v!=="same"&&v!=="diff")return '<span class="cell '+v+'">'+label+"</span>";
+ let file="",kw="";
+ if(b.id==="kojiki"&&ep.kw&&ep.kw.kojiki){file="library-text-kojiki.txt";kw=ep.kw.kojiki;}
+ else if(b.id==="shoki"&&ep.kw&&ep.kw.shoki){file="library-text-shoki.txt";kw=ep.kw.shoki;}
+ else if(b.id==="fudoki"&&ep.kw&&ep.kw.fudoki){file="FUDOKI";kw=ep.kw.fudoki;}
+ else if(b.id==="kuji"&&ep.jumpKuji){file=ep.jumpKuji.file;kw=ep.jumpKuji.kw;}
+ else if(b.id==="uetsu"&&ep.jumpUetsu){file=ep.jumpUetsu.file;kw=ep.jumpUetsu.kw;}
+ if(!file)return '<span class="cell '+v+'">'+label+"</span>";
+ return '<button type="button" class="cell jump '+v+'" data-book="'+b.id+'" data-file="'+file+'" data-kw="'+kw.replace(/"/g,"")+'" title="本文の該当箇所へ飛ぶ">'+label+" ▸</button>";
+}
+async function jumpTo(bookId,file,kw){
+ const entry=shelfShows[bookId];if(!entry)return;
+ if(file==="FUDOKI"){
+  const files=["library-text-fudoki-izumo.txt","library-text-fudoki-hitachi.txt","library-text-fudoki-harima.txt","library-text-fudoki-bungo.txt","library-text-fudoki-hizen.txt","library-text-itsubun.txt"];
+  for(const f of files){try{const t=await loadText(f);if(t.includes(kw)){file=f;break;}}catch(e){}}
+  if(file==="FUDOKI")file=files[0];
+ }
+ await entry.api.openHosted(entry.book,file,kw);
+}
+document.getElementById("episodes").addEventListener("click",e=>{
+ const btn=e.target.closest("button.cell.jump");if(!btn)return;
+ jumpTo(btn.dataset.book,btn.dataset.file,btn.dataset.kw);
+});
 let minPct=0,onlyDiff=false;
 function render(){
  const list=EPS.map(ep=>({...ep,p:pct(ep)})).sort((a,b)=>b.p-a.p)
@@ -670,7 +3026,7 @@ function render(){
  document.getElementById("episodes").innerHTML=list.map(ep=>
   '<article class="ep"><div class="ep-head"><h3>'+ep.title+'</h3><span class="pct">'+ep.p+'%</span></div>'+
   '<div class="bar"><i style="width:'+ep.p+'%"></i></div>'+
-  '<div class="cells">'+BOOKS.map(b=>'<span class="cell '+ep.cells[b.id]+'">'+b.name+"："+LABEL[ep.cells[b.id]]+"</span>").join("")+'<span class="cell unknown">後世地誌31点：未確認31</span></div>'+
+  '<div class="cells">'+BOOKS.map(b=>chipHtml(ep,b)).join("")+'<span class="cell unknown">後世地誌30点：未確認30</span></div>'+
   '<p class="note">'+ep.memo+"</p></article>").join("")||'<p class="note">条件に合うエピソードはありません。</p>';
 }
 document.querySelectorAll("#filters button").forEach(btn=>{
