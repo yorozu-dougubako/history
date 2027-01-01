@@ -21,7 +21,7 @@
 <style>
 /* 本文フォント: 字雲(Jigmo, CC0)を本文使用字だけにサブセット化。不足字はしっぽり明朝B1(OFL)サブセット→システム明朝。
    @font-faceは本文を開いた時だけ読み込まれる(.reader preが生成されて初めて使用される)。 */
-@font-face{font-family:"Jigmo Library";src:url("library-font-jigmo.woff2") format("woff2");font-display:swap;unicode-range:U+0000-FFFF}
+@font-face{font-family:"Jigmo Library";src:url("library-font-jigmo.woff2") format("woff2");font-display:swap;unicode-range:U+0000-3000,U+3003-30FA,U+30FD-FFFF}
 @font-face{font-family:"Jigmo Library";src:url("library-font-jigmo2.woff2") format("woff2");font-display:swap;unicode-range:U+10000-10FFFF}
 @font-face{font-family:"Shippori Fallback";src:url("library-font-shippori-fallback.woff2") format("woff2");font-display:swap}
 :root{--paper:#faf9f6;--ink:#1c1b18;--ink-soft:#55534c;--ink-faint:#98958a;--line:#e3e0d8;--accent:#a03c31;--serif:"Hiragino Mincho ProN","Hiragino Mincho Pro","YuMincho","Yu Mincho","MS PMincho",serif;--sans:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",sans-serif}
@@ -77,10 +77,17 @@ h2.sec-head::after{content:"";display:block;width:1px;height:26px;background:var
 .reader-tools button:hover{color:var(--accent);border-color:var(--accent)}
 .reader-tools button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
 .reader-hint{font-size:11.5px;color:var(--ink-faint);letter-spacing:.08em}
-.reader.vertical{width:100%;max-width:100%;height:min(70vh,640px);max-height:none;overflow-x:auto;overflow-y:hidden;writing-mode:vertical-rl;text-orientation:upright;padding:10px 14px 18px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-.reader.vertical pre{font-size:17px;line-height:1.85;letter-spacing:0;margin:0 0 0 1.85em;padding-right:0;text-align:start}
+.reader-meta{writing-mode:horizontal-tb;text-orientation:mixed;margin-top:14px;border:1px solid var(--line);padding:12px 16px;font-size:12.5px;line-height:1.85;color:var(--ink-soft);overflow-wrap:anywhere;word-break:break-word;position:relative;z-index:1}
+.reader-meta p{margin:0 0 4px}.reader-meta p:last-child{margin-bottom:0}
+.reader-meta .meta-title{font-family:var(--serif);font-size:14px;color:var(--ink);letter-spacing:.08em}
+.reader-meta a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.reader pre rt{font-size:.52em;letter-spacing:0}
+.reader-end{display:none}
+.reader.vertical{width:100%;max-width:100%;height:min(70vh,640px);max-height:none;overflow-x:auto;overflow-y:hidden;writing-mode:vertical-rl;text-orientation:upright;padding:12px 18px 20px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.reader.vertical .reader-end{display:block;width:34px;height:1px}
+.reader.vertical pre{font-size:17px;line-height:1.85;letter-spacing:0;margin:0 0 0 1.85em;padding-right:0;text-align:start;font-feature-settings:"vert" 1,"vrt2" 1}
 .reader.vertical mark{padding:2px 0}
-.reader.vertical pre:last-child{margin-left:0}
+
 @media(max-width:640px){.reader.vertical{height:min(68vh,620px)}}
 .tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 12px;font-size:11.5px;letter-spacing:.1em;color:var(--ink-soft);margin:0 4px 6px}
 .filters{display:flex;gap:8px 10px;flex-wrap:wrap;justify-content:center;align-items:center;margin:12px 0 22px}
@@ -2843,7 +2850,7 @@ function readerText(s){return s.replace(/[!-~]/g,c=>String.fromCharCode(c.charCo
    段落内の単独改行はつないで、枠の高さ(幅)に合わせて均一に流し込む。短い行(見出し・注記等)の
    切れ目には全角空白を1つ入れて区切りだけ残す。段落の切れ目(空行)はそのまま。 */
 function readerPara(p){
- const lines=p.split("\n").map(l=>l.replace(/[ \t]+$/,"")).filter(l=>l.trim()!=="");
+ const lines=p.split("\n").map(l=>l.replace(/[ \t]+$/,"")).filter(l=>l.trim()!==""&&!/^[-─]{3,}$/.test(l.trim()));
  let out="";
  lines.forEach((l,i)=>{
   if(i===0){out=l.replace(/^[ \t]+/,"");return;}
@@ -2853,9 +2860,56 @@ function readerPara(p){
  });
  return out;
 }
-function renderReader(box,text,kw){
+/* 底本注記・URL等のメタ情報は本文の縦書き流し込みから外し、本文の前に横書きで出す。
+   URLが1文字ずつ縦に並んで列を圧迫するのを防ぐ。冒頭ブロック(空行まで)が注記。
+   青空文庫の記号説明と末尾の由来情報、WikisourceのCategory行も注記側へ回す。 */
+function splitReaderText(text){
+ const t=text.replace(/\r\n?/g,"\n");
+ const i=t.indexOf("\n\n");
+ let meta=i>=0?t.slice(0,i):"",body=i>=0?t.slice(i+2):t;
+ const tail=body.search(/\n底本：「古事記」/);
+ if(tail>=0){meta+="\n\n由来情報（本文末尾）"+body.slice(tail);body=body.slice(0,tail);}
+ body=body.replace(/\n-{3,}\n【テキスト中に現れる記号について】[\s\S]*?\n-{3,}\n/,"\n");
+ body=body.replace(/^Category:.*$/gm,"");
+ /* 青空文庫の入力者注は表示から外す(ルビ記法は下でルビ表示に変換する) */
+ body=body.replace(/［＃[^］]*］/g,"");
+ return {meta:meta.trim(),body:body};
+}
+function renderMeta(metaBox,meta){
+ if(!metaBox)return;
+ metaBox.innerHTML="";
+ if(!meta){metaBox.hidden=true;return;}
+ meta.split("\n").map(l=>l.trim()).filter(Boolean).forEach((line,idx)=>{
+  const p=document.createElement("p");
+  if(idx===0)p.className="meta-title";
+  line.split(/(https?:\/\/[^\s）)]+)/g).forEach(part=>{
+   if(/^https?:\/\//.test(part)){
+    const a=document.createElement("a");a.href=part;a.target="_blank";a.rel="noopener";a.textContent=part;p.appendChild(a);
+   }else if(part)p.appendChild(document.createTextNode(part));
+  });
+  metaBox.appendChild(p);
+ });
+ metaBox.hidden=false;
+}
+/* 青空文庫のルビ記法(｜親文字《よみ》/漢字《よみ》)をルビ表示にする */
+function appendReaderText(pre,s){
+ const re=/｜([^《\n]+)《([^》\n]+)》|([一-龯々〆ヶ※]+)《([^》\n]+)》/g;
+ let last=0,m;
+ while((m=re.exec(s))){
+  if(m.index>last)pre.appendChild(document.createTextNode(readerText(s.slice(last,m.index))));
+  const ruby=document.createElement("ruby");
+  ruby.appendChild(document.createTextNode(readerText(m[1]||m[3])));
+  const rt=document.createElement("rt");rt.textContent=readerText(m[2]||m[4]);ruby.appendChild(rt);
+  pre.appendChild(ruby);
+  last=m.index+m[0].length;
+ }
+ if(last<s.length)pre.appendChild(document.createTextNode(readerText(s.slice(last))));
+}
+function renderReader(box,text,kw,metaBox){
  box.innerHTML="";
- const paras=text.split(/\n\n+/);
+ const parts=splitReaderText(text);
+ renderMeta(metaBox,parts.meta);
+ const paras=parts.body.split(/\n\n+/);
  let target=null;
  paras.forEach(raw=>{
   const p=readerPara(raw);
@@ -2863,13 +2917,15 @@ function renderReader(box,text,kw){
   const pre=document.createElement("pre");
   if(kw&&p.includes(kw)&&!target){
    const i=p.indexOf(kw);
-   pre.appendChild(document.createTextNode(readerText(p.slice(0,i))));
+   appendReaderText(pre,p.slice(0,i));
    const mark=document.createElement("mark");mark.textContent=readerText(kw);pre.appendChild(mark);
-   pre.appendChild(document.createTextNode(readerText(p.slice(i+kw.length))));
+   appendReaderText(pre,p.slice(i+kw.length));
    target=mark;
-  }else pre.textContent=readerText(p);
+  }else appendReaderText(pre,p);
   box.appendChild(pre);
  });
+ /* 縦書きの左端(読み終わり側)がスクロール端で切れないよう余白列を足す */
+ const end=document.createElement("div");end.className="reader-end";end.setAttribute("aria-hidden","true");box.appendChild(end);
  return target;
 }
 let readerMode="vertical";
@@ -2924,8 +2980,9 @@ function shelf(spinesId,detailId,books){
  const spines=document.getElementById(spinesId),detail=document.getElementById(detailId);
  async function openHosted(b,file,kw,fraction){
   show(b,false);
-  const wrap=detail.querySelector(".readerwrap"),box=detail.querySelector(".reader");
+  const wrap=detail.querySelector(".readerwrap"),box=detail.querySelector(".reader"),metaBox=detail.querySelector(".reader-meta");
   wrap.hidden=false;box.dataset.file=file;applyReaderMode();
+  if(metaBox){metaBox.innerHTML="";metaBox.hidden=true;}
   box.innerHTML='<p class="note">読み込み中…</p>';
   const st=viewState.shelves[detailId]||(viewState.shelves[detailId]={});
   st.book=b.name;st.file=file;if(typeof fraction!=="number")st.fraction=0;
@@ -2940,7 +2997,7 @@ function shelf(spinesId,detailId,books){
      new Promise(r=>setTimeout(r,4000))]);
    }
    if(box.dataset.file!==file||wrap.hidden)return;
-   const target=renderReader(box,t,kw);applyReaderMode();
+   const target=renderReader(box,t,kw,metaBox);applyReaderMode();
    if(target){scrollReaderTo(box,target);if(typeof fraction!=="number")wrap.scrollIntoView({behavior:"smooth",block:"center"});}
    else if(typeof fraction==="number")setReaderFraction(box,fraction);
    else{box.scrollLeft=0;box.scrollTop=0;}
@@ -2954,7 +3011,7 @@ function shelf(spinesId,detailId,books){
   let links="";
   if(Array.isArray(b.hosted))links+=b.hosted.map(h=>'<button type="button" data-file="'+h[1]+'">'+h[0]+"</button>").join("");
   if(b.read)links+=b.read.map(r=>'<a href="'+r[1]+'" target="_blank" rel="noopener">'+r[0]+"</a>").join("");
-  detail.innerHTML="<h3>"+b.name+' <span class="tag">'+b.sub+'</span>'+(b.year?'<span class="tag">成立：'+b.year+'</span>':'')+'<span class="tag">'+b.full+"</span></h3><p>"+b.desc+"</p>"+(links?'<div class="readlinks">'+links+"</div>":"")+(Array.isArray(b.hosted)&&b.hosted.length?'<p class="note" style="margin-top:12px">本文中の□は、判読できなかった文字（底本の欠字を含む）です。正確な本文は底本画像で確認してください。</p>':"")+'<div class="readerwrap" hidden><div class="reader-tools" role="group" aria-label="本文の読み方"><button type="button" data-mode="vertical" aria-pressed="true">縦書き（横スクロール）</button><button type="button" data-mode="horizontal" aria-pressed="false">横書き（縦スクロール）</button><span class="reader-hint"></span></div><div class="reader"></div></div>';
+  detail.innerHTML="<h3>"+b.name+' <span class="tag">'+b.sub+'</span>'+(b.year?'<span class="tag">成立：'+b.year+'</span>':'')+'<span class="tag">'+b.full+"</span></h3><p>"+b.desc+"</p>"+(links?'<div class="readlinks">'+links+"</div>":"")+(Array.isArray(b.hosted)&&b.hosted.length?'<p class="note" style="margin-top:12px">本文中の□は、判読できなかった文字（底本の欠字を含む）です。正確な本文は底本画像で確認してください。</p>':"")+'<div class="readerwrap" hidden><div class="reader-tools" role="group" aria-label="本文の読み方"><button type="button" data-mode="vertical" aria-pressed="true">縦書き（横スクロール）</button><button type="button" data-mode="horizontal" aria-pressed="false">横書き（縦スクロール）</button><span class="reader-hint"></span></div><div class="reader-meta" hidden></div><div class="reader"></div></div>';
   if(scroll)detail.scrollIntoView({behavior:"smooth",block:"start"});
   applyReaderMode();
   detail.querySelectorAll(".reader-tools button[data-mode]").forEach(btn=>{
