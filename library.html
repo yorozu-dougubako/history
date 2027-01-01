@@ -2989,7 +2989,7 @@ function spineHTML(b,small){
  const base=small?13.5:16,budget=small?148:158;
  const fs=Math.min(base,budget/(b.name.length*1.3));
  const year=b.year?(YEAR_SHORT[b.year]||b.year):"";
- const sub=(b.sub&&b.sub!==b.year&&b.sub.length<=9&&b.sub!=="富士古文献・神皇紀"&&!/^[ァ-ヶー]+$/.test(b.sub)&&!/^[ぁ-ん]+$/.test(b.sub))?b.sub:"";
+ const sub=(b.sub&&b.sub!==b.year&&b.sub!==year&&b.sub.length<=9&&b.sub!=="富士古文献・神皇紀"&&!/^[ァ-ヶー]+$/.test(b.sub)&&!/^[ぁ-ん]+$/.test(b.sub))?b.sub:"";
  return '<span class="spine-inner"><span class="spine-title" style="font-size:'+fs.toFixed(1)+'px">'+title+'</span>'
   +(year?'<span class="spine-year">'+year+'</span>':"")
   +(sub?'<span class="spine-sub">'+sub+'</span>':"")+'</span>';
