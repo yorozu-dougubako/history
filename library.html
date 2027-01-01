@@ -19,6 +19,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://yorozu-dougubako.com/history/ogp-top.png">
 <style>
+/* 本文フォント: 字雲(Jigmo, CC0)を本文使用字だけにサブセット化。不足字はしっぽり明朝B1(OFL)サブセット→システム明朝。
+   @font-faceは本文を開いた時だけ読み込まれる(.reader preが生成されて初めて使用される)。 */
+@font-face{font-family:"Jigmo Library";src:url("library-font-jigmo.woff2") format("woff2");font-display:swap;unicode-range:U+0000-FFFF}
+@font-face{font-family:"Jigmo Library";src:url("library-font-jigmo2.woff2") format("woff2");font-display:swap;unicode-range:U+10000-10FFFF}
+@font-face{font-family:"Shippori Fallback";src:url("library-font-shippori-fallback.woff2") format("woff2");font-display:swap}
 :root{--paper:#faf9f6;--ink:#1c1b18;--ink-soft:#55534c;--ink-faint:#98958a;--line:#e3e0d8;--accent:#a03c31;--serif:"Hiragino Mincho ProN","Hiragino Mincho Pro","YuMincho","Yu Mincho","MS PMincho",serif;--sans:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",sans-serif}
 html[data-theme="dark"]{--paper:#0b0a09;--ink:#e8e6e1;--ink-soft:#b2b0a9;--ink-faint:#757267;--line:#26241f;--accent:#cd6a5e}
 *,*::before,*::after{transition:background-color .4s ease,border-color .4s ease,color .4s ease}
@@ -67,7 +72,7 @@ h2.sec-head::after{content:"";display:block;width:1px;height:26px;background:var
 .readlinks a,.readlinks button{font:inherit;font-size:12.5px;letter-spacing:.1em;background:none;border:1px solid var(--accent);border-radius:999px;padding:8px 18px;min-height:44px;color:var(--accent);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
 .readlinks a:hover,.readlinks button:hover{background:var(--accent);color:var(--paper)}
 .reader{margin-top:18px;border-top:1px solid var(--line);padding-top:16px;position:relative;z-index:1;max-height:70vh;overflow:auto;scroll-behavior:auto}
-.reader pre{white-space:pre-wrap;word-break:break-word;font-family:var(--serif);font-size:14px;line-height:2.05;color:var(--ink-soft);text-align:left;padding-right:6px}
+.reader pre{white-space:pre-wrap;word-break:break-word;font-family:"Jigmo Library","Shippori Fallback",var(--serif);font-size:14px;line-height:2.05;color:var(--ink-soft);text-align:left;padding-right:6px}
 .reader-tools{display:flex;gap:8px 10px;flex-wrap:wrap;align-items:center;margin-top:18px;position:relative;z-index:1}
 .reader-tools button{font:inherit;font-size:12px;letter-spacing:.14em;background:none;border:1px solid var(--line);border-radius:999px;padding:8px 16px;min-height:44px;color:var(--ink-soft);cursor:pointer}
 .reader-tools button:hover{color:var(--accent);border-color:var(--accent)}
@@ -3000,7 +3005,8 @@ function shelf(spinesId,detailId,books){
   wrap.hidden=false;box.dataset.file=file;applyReaderMode();
   box.innerHTML='<p class="note">読み込み中…</p>';
   try{const t=await loadText(file);const target=renderReader(box,t,kw);applyReaderMode();
-   if(target){scrollReaderTo(box,target);wrap.scrollIntoView({behavior:"smooth",block:"center"});}
+   if(target){scrollReaderTo(box,target);wrap.scrollIntoView({behavior:"smooth",block:"center"});
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(box.dataset.file===file&&target.isConnected)scrollReaderTo(box,target);});}
    else{box.scrollLeft=0;box.scrollTop=0;}
   }catch(e){box.innerHTML='<p class="note">本文を読み込めませんでした。</p>';}
  }
