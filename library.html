@@ -66,8 +66,17 @@ h2.sec-head::after{content:"";display:block;width:1px;height:26px;background:var
 .readlinks{display:flex;gap:8px 10px;flex-wrap:wrap;justify-content:center;margin-top:16px;position:relative;z-index:1}
 .readlinks a,.readlinks button{font:inherit;font-size:12.5px;letter-spacing:.1em;background:none;border:1px solid var(--accent);border-radius:999px;padding:8px 18px;min-height:44px;color:var(--accent);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
 .readlinks a:hover,.readlinks button:hover{background:var(--accent);color:var(--paper)}
-.reader{margin-top:18px;border-top:1px solid var(--line);padding-top:16px;position:relative;z-index:1;max-height:70vh;overflow:auto}
+.reader{margin-top:18px;border-top:1px solid var(--line);padding-top:16px;position:relative;z-index:1;max-height:70vh;overflow:auto;scroll-behavior:auto}
 .reader pre{white-space:pre-wrap;word-break:break-word;font-family:var(--serif);font-size:14px;line-height:2.05;color:var(--ink-soft);text-align:left;padding-right:6px}
+.reader-tools{display:flex;gap:8px 10px;flex-wrap:wrap;align-items:center;margin-top:18px;position:relative;z-index:1}
+.reader-tools button{font:inherit;font-size:12px;letter-spacing:.14em;background:none;border:1px solid var(--line);border-radius:999px;padding:8px 16px;min-height:44px;color:var(--ink-soft);cursor:pointer}
+.reader-tools button:hover{color:var(--accent);border-color:var(--accent)}
+.reader-tools button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+.reader-hint{font-size:11.5px;color:var(--ink-faint);letter-spacing:.08em}
+.reader.vertical{width:100%;max-width:100%;height:min(68vh,620px);max-height:none;overflow-x:auto;overflow-y:hidden;writing-mode:vertical-rl;text-orientation:mixed;padding:8px 12px 16px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.reader.vertical pre{line-height:1.95;margin-left:1.5em;padding-right:0;text-align:start}
+.reader.vertical mark{padding:2px 0}
+@media(max-width:640px){.reader.vertical{height:min(62vh,560px)}}
 .tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 12px;font-size:11.5px;letter-spacing:.1em;color:var(--ink-soft);margin:0 4px 6px}
 .filters{display:flex;gap:8px 10px;flex-wrap:wrap;justify-content:center;align-items:center;margin:12px 0 22px}
 .filters button{font:inherit;font-size:12px;letter-spacing:.16em;background:none;border:1px solid var(--line);border-radius:999px;padding:8px 18px;min-height:44px;color:var(--ink-soft);cursor:pointer}
@@ -2948,6 +2957,27 @@ function renderReader(box,text,kw){
  });
  return target;
 }
+let readerMode="vertical";
+try{if(localStorage.getItem("library-reader-mode")==="horizontal")readerMode="horizontal";}catch(e){}
+function applyReaderMode(){
+ document.querySelectorAll(".reader").forEach(box=>box.classList.toggle("vertical",readerMode==="vertical"));
+ document.querySelectorAll(".reader-tools button[data-mode]").forEach(btn=>btn.setAttribute("aria-pressed",btn.dataset.mode===readerMode?"true":"false"));
+ document.querySelectorAll(".reader-hint").forEach(h=>h.textContent=readerMode==="vertical"?"右から左へ、横にスクロールして読みます":"上から下へ、縦にスクロールして読みます");
+}
+function readerFraction(box){
+ if(box.classList.contains("vertical")){const max=box.scrollWidth-box.clientWidth;return max>0?Math.min(1,Math.abs(box.scrollLeft)/max):0;}
+ const max=box.scrollHeight-box.clientHeight;return max>0?Math.min(1,box.scrollTop/max):0;
+}
+function setReaderFraction(box,f){
+ if(box.classList.contains("vertical")){const max=box.scrollWidth-box.clientWidth;box.scrollLeft=-f*Math.max(0,max);}
+ else{const max=box.scrollHeight-box.clientHeight;box.scrollTop=f*Math.max(0,max);}
+}
+function scrollReaderTo(box,el){
+ if(!box||!el)return;
+ const br=box.getBoundingClientRect(),r=el.getBoundingClientRect();
+ if(box.classList.contains("vertical"))box.scrollLeft+=(r.left-br.left)-(box.clientWidth-r.width)/2;
+ else box.scrollTop+=(r.top-br.top)-(box.clientHeight-r.height)/2;
+}
 const shelfShows={};
 const READINGS={"古事記":"こじき","日本書紀":"にほんしょき","先代旧事本紀":"せんだいくじほんき","上記鈔訳":"うえつふみしょうやく","秀真伝":"ほつまつたえ","風土記":"ふどき","延喜式神名帳":"えんぎしきじんみょうちょう","会津風土記":"あいづふどき","新編会津風土記":"しんぺんあいづふどき","新撰陸奥風土記":"しんせんみちのくふどき","前橋風土記":"まえばしふどき","佐倉風土記":"さくらふどき","新編武蔵風土記稿":"しんぺんむさしふどきこう","御府内備考":"ごふないびこう","新編相模国風土記稿":"しんぺんさがみのくにふどきこう","新編鎌倉志・鎌倉攬勝考":"しんぺんかまくらし・かまくららんしょうこう","甲斐国志":"かいのくにし","斐太後風土記":"ひだごふどき","木曽路名所図会":"きそじめいしょずえ","遠江国風土記伝":"とおとうみのくにふどきでん","三国地誌":"さんごくちし","伊勢参宮名所図会":"いせさんぐうめいしょずえ","若狭郡県志":"わかさぐんけんし","越前名勝志":"えちぜんめいしょうし","能登名跡志":"のとめいせきし","越中旧事記":"えっちゅうきゅうじき","三州地理志稿":"さんしゅうちりしこう","山州名跡志":"さんしゅうめいせきし","近江国輿地志略":"おうみのくによちしりゃく","摂陽群談":"せつようぐんだん","五畿内志・泉州志":"ごきないし・せんしゅうし","紀伊続風土記":"きいぞくふどき","雲陽誌":"うんようし","豊前志":"ぶぜんし","筑前国続風土記":"ちくぜんのくにぞくふどき","壱岐国続風土記":"いきのくにぞくふどき","日本地誌提要":"にほんちしていよう","富士文書（宮下文書）":"ふじもんじょ","物部文書":"もののべもんじょ","東日流外三郡誌（和田家文書）":"つがるそとさんぐんし","但馬故事記":"たじまこじき","忍日伝天孫記":"おしひのつたえてんそんき","神道原典":"しんとうげんてん","フトマニ（神璽基兆伝）":"ふとまに","竹内文書":"たけうちもんじょ","九鬼文書":"くかみもんじょ","北海道":"ほっかいどう","青森":"あおもり","岩手":"いわて","宮城":"みやぎ","秋田":"あきた","山形":"やまがた","福島":"ふくしま","茨城":"いばらき","栃木":"とちぎ","群馬":"ぐんま","埼玉":"さいたま","千葉":"ちば","東京":"とうきょう","神奈川":"かながわ","新潟":"にいがた","富山":"とやま","石川":"いしかわ","福井":"ふくい","山梨":"やまなし","長野":"ながの","岐阜":"ぎふ","静岡":"しずおか","愛知":"あいち","三重":"みえ","滋賀":"しが","京都":"きょうと","大阪":"おおさか","兵庫":"ひょうご","奈良":"なら","和歌山":"わかやま","鳥取":"とっとり","島根":"しまね","岡山":"おかやま","広島":"ひろしま","山口":"やまぐち","徳島":"とくしま","香川":"かがわ","愛媛":"えひめ","高知":"こうち","福岡":"ふくおか","佐賀":"さが","長崎":"ながさき","熊本":"くまもと","大分":"おおいた","宮崎":"みやざき","鹿児島":"かごしま","沖縄":"おきなわ"};
 const YEAR_SHORT={"伝承上1222年頃編纂／鈔訳1877年":"鈔訳1877年","伝承上は古代／写本確認1775年・成立年推定":"写本1775年","平安初期頃・推定":"平安初期頃","伝承上は古代／写本発見1973年・成立年推定":"写本発見1973年","伝承上は古代／筆写1949年頃":"筆写1949年頃","伝承上は古代／発見公表1883年・成立は幕末頃推定":"幕末頃・推定","伝承上は寛政期／発見主張1948年":"発見主張1948年","伝承上は平安期／成立年推定":"平安期・推定","伝承上は古代／写本は幕末〜明治初期":"写本は幕末〜明治初期","伝承上は古代／成立年推定":"成立年推定"};
@@ -2966,10 +2996,12 @@ function shelf(spinesId,detailId,books){
  const spines=document.getElementById(spinesId),detail=document.getElementById(detailId);
  async function openHosted(b,file,kw){
   show(b,false);
-  const box=detail.querySelector(".reader");box.hidden=false;
+  const wrap=detail.querySelector(".readerwrap"),box=detail.querySelector(".reader");
+  wrap.hidden=false;box.dataset.file=file;applyReaderMode();
   box.innerHTML='<p class="note">読み込み中…</p>';
-  try{const t=await loadText(file);const target=renderReader(box,t,kw);
-   (target||detail).scrollIntoView({behavior:"smooth",block:"center"});
+  try{const t=await loadText(file);const target=renderReader(box,t,kw);applyReaderMode();
+   if(target){scrollReaderTo(box,target);wrap.scrollIntoView({behavior:"smooth",block:"center"});}
+   else{box.scrollLeft=0;box.scrollTop=0;}
   }catch(e){box.innerHTML='<p class="note">本文を読み込めませんでした。</p>';}
  }
  function show(b,scroll){
@@ -2977,13 +3009,24 @@ function shelf(spinesId,detailId,books){
   let links="";
   if(Array.isArray(b.hosted))links+=b.hosted.map(h=>'<button type="button" data-file="'+h[1]+'">'+h[0]+"</button>").join("");
   if(b.read)links+=b.read.map(r=>'<a href="'+r[1]+'" target="_blank" rel="noopener">'+r[0]+"</a>").join("");
-  detail.innerHTML="<h3>"+b.name+' <span class="tag">'+b.sub+'</span>'+(b.year?'<span class="tag">成立：'+b.year+'</span>':'')+'<span class="tag">'+b.full+"</span></h3><p>"+b.desc+"</p>"+(links?'<div class="readlinks">'+links+"</div>":"")+(Array.isArray(b.hosted)&&b.hosted.length?'<p class="note" style="margin-top:12px">本文中の□は、OCRで判読できなかった文字（底本の欠字を含む）です。ルビ・注記・柱・頁番号が本文に混ざる箇所があります。正確な本文は底本画像で確認してください。</p>':"")+'<div class="reader" hidden></div>';
+  detail.innerHTML="<h3>"+b.name+' <span class="tag">'+b.sub+'</span>'+(b.year?'<span class="tag">成立：'+b.year+'</span>':'')+'<span class="tag">'+b.full+"</span></h3><p>"+b.desc+"</p>"+(links?'<div class="readlinks">'+links+"</div>":"")+(Array.isArray(b.hosted)&&b.hosted.length?'<p class="note" style="margin-top:12px">本文中の□は、OCRで判読できなかった文字（底本の欠字を含む）です。ルビ・注記・柱・頁番号が本文に混ざる箇所があります。正確な本文は底本画像で確認してください。</p>':"")+'<div class="readerwrap" hidden><div class="reader-tools" role="group" aria-label="本文の読み方"><button type="button" data-mode="vertical" aria-pressed="true">縦書き（横スクロール）</button><button type="button" data-mode="horizontal" aria-pressed="false">横書き（縦スクロール）</button><span class="reader-hint"></span></div><div class="reader"></div></div>';
   if(scroll)detail.scrollIntoView({behavior:"smooth",block:"start"});
+  applyReaderMode();
+  detail.querySelectorAll(".reader-tools button[data-mode]").forEach(btn=>{
+   btn.onclick=()=>{
+    if(readerMode===btn.dataset.mode)return;
+    const box=detail.querySelector(".reader");
+    const f=readerFraction(box),mark=box.querySelector("mark");
+    readerMode=btn.dataset.mode;
+    try{localStorage.setItem("library-reader-mode",readerMode);}catch(e){}
+    applyReaderMode();
+    if(mark)scrollReaderTo(box,mark);else setReaderFraction(box,f);
+   };
+  });
   detail.querySelectorAll("[data-file]").forEach(btn=>{
    btn.onclick=async()=>{
-    const box=detail.querySelector(".reader");
-    if(!box.hidden&&box.dataset.file===btn.dataset.file){box.hidden=true;return;}
-    box.dataset.file=btn.dataset.file;
+    const wrap=detail.querySelector(".readerwrap"),box=detail.querySelector(".reader");
+    if(!wrap.hidden&&box.dataset.file===btn.dataset.file){wrap.hidden=true;return;}
     await openHosted(b,btn.dataset.file,"");
    };
   });
