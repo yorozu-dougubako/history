@@ -56,6 +56,11 @@ h2.sec-head::after{content:"";display:block;width:1px;height:26px;background:var
 .bookdetail::after{content:"";position:absolute;inset:9px;border:1px solid var(--line);opacity:.65;pointer-events:none}
 .bookdetail h3{font-family:var(--serif);font-weight:400;font-size:20px;letter-spacing:.14em;text-align:center;margin-bottom:10px}
 .bookdetail p{font-size:14px;color:var(--ink-soft);line-height:2.05}
+.readlinks{display:flex;gap:8px 10px;flex-wrap:wrap;justify-content:center;margin-top:16px;position:relative;z-index:1}
+.readlinks a,.readlinks button{font:inherit;font-size:12.5px;letter-spacing:.1em;background:none;border:1px solid var(--accent);border-radius:999px;padding:8px 18px;min-height:44px;color:var(--accent);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.readlinks a:hover,.readlinks button:hover{background:var(--accent);color:var(--paper)}
+.reader{margin-top:18px;border-top:1px solid var(--line);padding-top:16px;position:relative;z-index:1}
+.reader pre{white-space:pre-wrap;word-break:break-word;font-family:var(--serif);font-size:14px;line-height:2.05;color:var(--ink-soft);max-height:70vh;overflow:auto;text-align:left;padding-right:6px}
 .tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 12px;font-size:11.5px;letter-spacing:.1em;color:var(--ink-soft);margin:0 4px 6px}
 .filters{display:flex;gap:8px 10px;flex-wrap:wrap;justify-content:center;align-items:center;margin:12px 0 22px}
 .filters button{font:inherit;font-size:12px;letter-spacing:.16em;background:none;border:1px solid var(--line);border-radius:999px;padding:8px 18px;min-height:44px;color:var(--ink-soft);cursor:pointer}
@@ -130,21 +135,21 @@ footer p{font-size:10.5px;color:var(--ink-faint);letter-spacing:.08em;line-heigh
 <script>
 document.getElementById("themeToggle").onclick=function(){var d=document.documentElement.getAttribute("data-theme")==="dark";if(d)document.documentElement.removeAttribute("data-theme");else document.documentElement.setAttribute("data-theme","dark");try{localStorage.setItem("shrine-theme",d?"light":"dark");}catch(e){}};
 const BOOKS=[
- {id:"kojiki",name:"古事記",cls:"b1",sub:"712年",desc:"太安万侶が編纂し元明天皇に献上された、日本最古の歴史書。神代から推古天皇まで。",full:"全文取得可（青空文庫・國學院大學ビューアー・Wikisource）"},
- {id:"shoki",name:"日本書紀",cls:"b2",sub:"720年",desc:"舎人親王らが編纂した正史。神代から持統天皇まで30巻。一書（異伝）を併記する。",full:"全文取得可（Wikisource原文・NDL国史大系）"},
- {id:"kuji",name:"先代旧事本紀",cls:"b3",sub:"平安初期頃",desc:"物部氏・尾張氏の伝承を含む全10巻。成立は記紀より後とされる。",full:"全文取得可（Wikisource）"},
- {id:"uetsu",name:"上記鈔訳",cls:"b4",sub:"ウエツフミ",desc:"豊後国に伝わる上記（ウエツフミ）の鈔訳（1877年、吉良義風）。原本は大分県立図書館で画像公開（CC BY）。",full:"鈔訳の全文取得可（NDL近代デジタルライブラリー）"},
- {id:"hotsuma",name:"秀真伝",cls:"b5",sub:"ホツマツタエ",desc:"ヲシテ文字で記されたと伝わる文献。訳文が公開されている。",full:"訳文取得可（hotsuma.gr.jp）。原文翻字は書籍中心"},
- {id:"fudoki",name:"風土記",cls:"b6",sub:"五風土記＋逸文",desc:"和銅6年（713）の官命で諸国が提出した地誌。現存は出雲・常陸・播磨・豊後・肥前の五か国と、他書引用の逸文（41か国189条）。一致率では1冊と数えます。",full:"五風土記＋逸文の原文取得可（栗田寛『標注古風土記』1899・『古風土記逸文』底本の公開テキスト／NDLデジタルコレクション）"},
+ {id:"kojiki",name:"古事記",cls:"b1",sub:"712年",desc:"太安万侶が編纂し元明天皇に献上された、日本最古の歴史書。神代から推古天皇まで。",full:"全文取得可（青空文庫・國學院大學ビューアー・Wikisource）",read:[["本文を読む（國學院大學 古事記ビューアー・外部）","https://kojiki.kokugakuin.ac.jp"],["現代語訳を読む（青空文庫・外部）","https://www.aozora.gr.jp/cards/001518/card51732.html"]]},
+ {id:"shoki",name:"日本書紀",cls:"b2",sub:"720年",desc:"舎人親王らが編纂した正史。神代から持統天皇まで30巻。一書（異伝）を併記する。",full:"全文取得可（Wikisource原文・NDL国史大系）",read:[["本文を読む（Wikisource 新譯日本書紀 巻第一・外部）","https://ja.wikisource.org/wiki/%E6%96%B0%E8%AD%AF%E6%97%A5%E6%9C%AC%E6%9B%B8%E7%B4%80_(%E9%A3%AF%E7%94%B0%E5%BC%9F%E6%B2%BB%E8%A8%B3)/%E5%8D%B7%E7%AC%AC%E4%B8%80"]]},
+ {id:"kuji",name:"先代旧事本紀",cls:"b3",sub:"平安初期頃",desc:"物部氏・尾張氏の伝承を含む全10巻。成立は記紀より後とされる。",full:"全文取得可（Wikisource）",read:[["本文を読む（Wikisource・外部）","https://ja.wikisource.org/wiki/%E5%85%88%E4%BB%A3%E6%97%A7%E4%BA%8B%E6%9C%AC%E7%B4%80"]]},
+ {id:"uetsu",name:"上記鈔訳",cls:"b4",sub:"ウエツフミ",desc:"豊後国に伝わる上記（ウエツフミ）の鈔訳（1877年、吉良義風）。原本は大分県立図書館で画像公開（CC BY）。",full:"鈔訳の全文取得可（NDL近代デジタルライブラリー）",read:[["本文を読む（上記鈔訳 全文・外部）","https://inuuu.inumakedon.com/library/uetsufumi/"],["底本画像（NDLデジタルコレクション・外部）","https://dl.ndl.go.jp/pid/1103458"]]},
+ {id:"hotsuma",name:"秀真伝",cls:"b5",sub:"ホツマツタエ",desc:"ヲシテ文字で記されたと伝わる文献。訳文が公開されている。",full:"訳文取得可（hotsuma.gr.jp）。原文翻字は書籍中心",read:[["本文・訳文を読む（ほつまつたゑ解読ガイド・外部）","https://hotumatutaye.com/gejirin/"]]},
+ {id:"fudoki",name:"風土記",cls:"b6",sub:"五風土記＋逸文",desc:"和銅6年（713）の官命で諸国が提出した地誌。現存は出雲・常陸・播磨・豊後・肥前の五か国と、他書引用の逸文（41か国189条）。一致率では1冊と数えます。",full:"五風土記＋逸文の原文取得可（栗田寛『標注古風土記』1899・『古風土記逸文』底本の公開テキスト／NDLデジタルコレクション）",hosted:"itsubun",read:[["常陸国風土記（外部）","https://inuuu.inumakedon.com/library/hitachi-fudoki/"],["播磨国風土記（外部）","https://inuuu.inumakedon.com/library/harima-fudoki/"],["出雲国風土記（外部）","https://inuuu.inumakedon.com/library/izumo-fudoki/"],["豊後国風土記（外部）","https://inuuu.inumakedon.com/library/bungo-fudoki/"],["肥前国風土記（外部）","https://inuuu.inumakedon.com/library/hizen-fudoki/"],["底本画像『標注古風土記』（NDL・外部）","https://dl.ndl.go.jp/pid/993215"]]},
 ];
 const BOOKS2=[
- {name:"会津風土記",cls:"c1",sub:"1666年",desc:"保科正之が編纂させた会津4郡の地誌。後世に風土記を名乗った地誌の早い例。",full:"書陵部画像公開あり（利用申請要）"},
- {name:"筑前国続風土記",cls:"c2",sub:"1703年",desc:"貝原益軒による筑前15郡の地誌。",full:"写本画像（書陵部、申請要）。活字本は書籍・NDL送信"},
- {name:"新編会津風土記",cls:"c3",sub:"1809年・120巻",desc:"会津藩の官撰地誌。村ごとに社寺・旧跡を記す。",full:"NDLデジタルコレクション・会津若松市デジタルアーカイブ"},
- {name:"新編武蔵風土記稿",cls:"c4",sub:"1830年・265巻",desc:"幕府地誌調所が編んだ武蔵22郡（御府内除く）の地誌。全国編纂の意図で完成したのは武蔵・相模まで。",full:"NDLデジタルコレクション全文検索可・国立公文書館デジタルアーカイブ画像公開"},
- {name:"新編相模国風土記稿",cls:"c5",sub:"1841年・125巻",desc:"幕府による相模国の地誌。",full:"NDLデジタルコレクション"},
- {name:"日本地誌提要",cls:"c6",sub:"1874〜79年・77巻",desc:"明治の官撰全国地誌。全国分が完成した唯一の例。",full:"国立公文書館デジタルアーカイブ・NDLデジタルコレクション"},
- {name:"延喜式神名帳",cls:"c1",sub:"927年",desc:"風土記ではないが近い棚。式内社2861処の一覧で、神社の古い記録として引かれる。",full:"國學院大學延喜式内社データベース・国立歴史民俗博物館「デジタル延喜式」"},
+ {name:"会津風土記",cls:"c1",sub:"1666年",desc:"保科正之が編纂させた会津4郡の地誌。後世に風土記を名乗った地誌の早い例。",full:"インターネット公開なし（書陵部画像は利用申請要）"},
+ {name:"筑前国続風土記",cls:"c2",sub:"1703年",desc:"貝原益軒による筑前15郡の地誌。",full:"インターネット公開なし（写本画像は書陵部申請要、活字本は書籍・NDL送信限定）"},
+ {name:"新編会津風土記",cls:"c3",sub:"1809年・120巻",desc:"会津藩の官撰地誌。村ごとに社寺・旧跡を記す。",full:"NDLデジタルコレクション・会津若松市デジタルアーカイブ",read:[["本文画像を読む（会津若松市デジタルアーカイブ・外部）","https://adeac.jp/city-aizuwakamatsu/texthtml/d200020/mp800040-100080/ht000090"]]},
+ {name:"新編武蔵風土記稿",cls:"c4",sub:"1830年・265巻",desc:"幕府地誌調所が編んだ武蔵22郡（御府内除く）の地誌。全国編纂の意図で完成したのは武蔵・相模まで。",full:"NDLデジタルコレクション全文検索可・国立公文書館デジタルアーカイブ画像公開",read:[["本文画像を読む（NDLデジタルコレクション・インターネット公開・外部）","https://dl.ndl.go.jp/pid/763984"]]},
+ {name:"新編相模国風土記稿",cls:"c5",sub:"1841年・125巻",desc:"幕府による相模国の地誌。",full:"NDLデジタルコレクション",read:[["本文画像を読む（NDLデジタルコレクション・インターネット公開・外部）","https://dl.ndl.go.jp/pid/763967"]]},
+ {name:"日本地誌提要",cls:"c6",sub:"1874〜79年・77巻",desc:"明治の官撰全国地誌。全国分が完成した唯一の例。",full:"国立公文書館デジタルアーカイブ・NDLデジタルコレクション",read:[["本文画像を読む（国立公文書館デジタルアーカイブ・外部）","https://www.digital.archives.go.jp/file/1259498"]]},
+ {name:"延喜式神名帳",cls:"c1",sub:"927年",desc:"風土記ではないが近い棚。式内社2861処の一覧で、神社の古い記録として引かれる。",full:"國學院大學延喜式内社データベース・国立歴史民俗博物館「デジタル延喜式」",read:[["式内社を引く（國學院大學 延喜式内社データベース・外部）","https://d-museum.kokugakuin.ac.jp/sikisyanai/explanatorynote/"]]},
 ];
 /* EPISODES_START */
 const EPS=[
@@ -162,7 +167,22 @@ const EPS=[
 const LABEL={same:"あり・一致",diff:"あり・異なる",none:"なし",unknown:"未確認"};
 function shelf(spinesId,detailId,books){
  const spines=document.getElementById(spinesId),detail=document.getElementById(detailId);
- function show(b){detail.innerHTML="<h3>"+b.name+' <span class="tag">'+b.sub+'</span><span class="tag">'+b.full+"</span></h3><p>"+b.desc+"</p>";}
+ function show(b){
+  let links="";
+  if(b.hosted==="itsubun")links+='<button type="button" data-hosted="itsubun">古風土記逸文の本文をここで読む（CC0）</button>';
+  if(b.read)links+=b.read.map(r=>'<a href="'+r[1]+'" target="_blank" rel="noopener">'+r[0]+"</a>").join("");
+  detail.innerHTML="<h3>"+b.name+' <span class="tag">'+b.sub+'</span><span class="tag">'+b.full+"</span></h3><p>"+b.desc+"</p>"+(links?'<div class="readlinks">'+links+"</div>":"")+'<div class="reader" hidden></div>';
+  const btn=detail.querySelector("[data-hosted]");
+  if(btn)btn.onclick=async()=>{
+   const box=detail.querySelector(".reader");
+   if(!box.hidden){box.hidden=true;btn.textContent="古風土記逸文の本文をここで読む（CC0）";return;}
+   box.hidden=false;btn.textContent="本文を閉じる";
+   if(!box.dataset.loaded){box.innerHTML="<p class=\"note\">読み込み中…</p>";
+    try{const t=await (await fetch("library-text-itsubun.txt")).text();
+     const pre=document.createElement("pre");pre.textContent=t;box.innerHTML="";box.appendChild(pre);box.dataset.loaded="1";
+    }catch(e){box.innerHTML="<p class=\"note\">本文を読み込めませんでした。</p>";}}
+  };
+ }
  books.forEach(b=>{const el=document.createElement("button");el.className="book "+b.cls;el.innerHTML=b.name+"<small>"+b.sub+"</small>";el.onclick=()=>show(b);spines.appendChild(el);});
  show(books[0]);return show;
 }
