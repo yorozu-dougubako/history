@@ -44,8 +44,8 @@ h2.sec-head{text-align:center;font-size:11px;font-weight:400;letter-spacing:.4em
 h2.sec-head::after{content:"";display:block;width:1px;height:26px;background:var(--ink);opacity:.4;margin:14px auto 0}
 .note{font-size:12.5px;color:var(--ink-soft);line-height:2}
 .shelf-label{text-align:center;font-size:12px;letter-spacing:.3em;color:var(--accent);margin:30px 0 14px}
-.shelf{border:1px solid var(--line);padding:26px 20px 18px}
-.spines{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap;justify-content:center}
+.shelf{border:1px solid var(--line);padding:26px 14px 18px}
+.spines{display:flex;gap:8px 4px;align-items:flex-start;flex-wrap:wrap;justify-content:center}
 .book{writing-mode:vertical-rl;text-orientation:upright;color:#f5f1e8;border:1px solid rgba(0,0,0,.25);padding:24px 0 20px;font-family:var(--serif);font-weight:400;letter-spacing:.22em;line-height:1.15;cursor:pointer;font-size:16px;width:60px;height:320px;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:14px;box-shadow:inset 0 0 0 4px rgba(245,241,232,.14)}
 .book.small{width:50px;height:330px;font-size:13.5px;letter-spacing:.18em;padding:22px 0 18px;gap:12px}
 .book small{font-size:11px;letter-spacing:.1em;opacity:.85}
@@ -86,7 +86,7 @@ h2.sec-head::after{content:"";display:block;width:1px;height:26px;background:var
 .ep .note{margin-top:14px;text-align:left}
 footer{border-top:1px solid var(--line);padding:44px 24px 54px;text-align:center;margin-top:70px}
 footer p{font-size:10.5px;color:var(--ink-faint);letter-spacing:.08em;line-height:2.1}
-@media(max-width:640px){.sb-in{padding:9px 20px}header{padding:52px 20px 0}.theme-toggle{top:14px;right:20px}.wrap{padding:0 20px}.bookdetail,.ep{padding:26px 22px 20px}footer{padding:38px 20px 48px}}
+@media(max-width:640px){.sb-in{padding:9px 20px}header{padding:52px 20px 0}.theme-toggle{top:14px;right:20px}.wrap{padding:0 8px}.shelf{padding:16px 5px 12px}.spines{display:grid;grid-template-columns:repeat(8,1fr);column-gap:2px;row-gap:8px}#spines{display:flex;justify-content:center;gap:2px}#spines .book{flex:0 0 calc((100% - 14px)/8)}.book,.book.small{width:auto;min-width:0}.bookdetail,.ep{padding:26px 22px 20px}footer{padding:38px 20px 48px}}
 </style>
 <script>try{if(localStorage.getItem("shrine-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
 </head>
