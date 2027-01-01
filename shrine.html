@@ -165,6 +165,10 @@ html[data-theme="dark"] .tt-switch{border-color:var(--ink)}
 .modes button{font:inherit;font-size:12px;letter-spacing:.16em;background:none;border:1px solid var(--line);border-radius:999px;padding:6px 16px;color:var(--ink-soft);cursor:pointer}
 .modes button:hover{color:var(--accent);border-color:var(--accent)}
 .modes button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+.fudoki-chips{display:flex;gap:8px 10px;flex-wrap:wrap;justify-content:center;margin:18px 0 4px}
+.fudoki-chip{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border:1px solid var(--line);border-radius:999px;font-size:12.5px;letter-spacing:.1em;color:var(--ink-soft);text-decoration:none}
+.fudoki-chip:hover{color:var(--accent);border-color:var(--accent)}
+.fudoki-chip:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 #profile ul{max-width:560px;margin:0 auto !important;padding-left:22px !important;font-size:14px !important;line-height:2.05;letter-spacing:.04em;color:var(--ink-soft)}
 
 /* ---------- このデータベースについて ---------- */
@@ -293,6 +297,7 @@ document.documentElement.setAttribute("data-theme","dark");
 <nav aria-label="関連ツール" style="max-width:960px;margin:28px auto;padding:16px 20px;border:1px solid rgba(128,128,128,.45);border-radius:12px;line-height:1.6;">
   <h2 style="font-size:1.05rem;margin:0 0 8px;">関連ツール</h2>
   <ul style="margin:0;padding-left:1.2em;">
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.com/history/library.html" style="color:inherit;">出典の図書館</a> <span style="opacity:.65;font-size:.88em;">（歴史）</span></li>
     <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.com/history/guide-kami.html" style="color:inherit;">神々の系図の歩き方</a> <span style="opacity:.65;font-size:.88em;">（歴史）</span></li>
     <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.com/history/genealogy.html" style="color:inherit;">家系図</a> <span style="opacity:.65;font-size:.88em;">（歴史）</span></li>
     <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.com/history/rulers.html" style="color:inherit;">世界の歴代の統治者</a> <span style="opacity:.65;font-size:.88em;">（歴史）</span></li>
@@ -328,7 +333,7 @@ document.documentElement.setAttribute("data-theme","dark");
    データセーバー時はアイドル読み込みをせず、操作した時だけ読む。 */
 (function(){
 "use strict";
-var SRCS=["leaflet.js", "shrine-data-1.js", "shrine-data-2.js", "shrine-data-3.js", "shrine-kami.js", "shrine-data-4.js", "shrine-data-5.js", "shrine-data-6.js", "shrine-data-7.js", "shrine-data-8.js", "shrine-data-9.js", "shrine-kami-data-1.js", "shrine-kami-data-2.js", "shrine-kami-data-3.js", "shrine-kami-data-4.js", "shrine-kami-data-5.js", "shrine-kami-data-6.js", "shrine-kami-relations.js", "shrine-kami-relations-2.js", "shrine-readings.js", "shrine-yuisho.js", "shrine-hatsumode.js", "shrine-public-data.js", "shrine-wiki-facts.js", "shrine-address.js", "shrine-postal.js", "shrine-visited-aliases.js", "shrine-map-coords.js", "shrine-kami-supplement.js", "shrine-kami-modes-supplement.js"];
+var SRCS=["leaflet.js", "shrine-data-1.js", "shrine-data-2.js", "shrine-data-3.js", "shrine-kami.js", "shrine-data-4.js", "shrine-data-5.js", "shrine-data-6.js", "shrine-data-7.js", "shrine-data-8.js", "shrine-data-9.js", "shrine-kami-data-1.js", "shrine-kami-data-2.js", "shrine-kami-data-3.js", "shrine-kami-data-4.js", "shrine-kami-data-5.js", "shrine-kami-data-6.js", "shrine-kami-relations.js", "shrine-kami-relations-2.js", "shrine-readings.js", "shrine-yuisho.js", "shrine-hatsumode.js", "shrine-public-data.js", "shrine-wiki-facts.js", "shrine-address.js", "shrine-postal.js", "shrine-visited-aliases.js", "shrine-map-coords.js", "shrine-kami-supplement.js", "shrine-kami-modes-supplement.js", "shrine-kami-fudoki.js"];
 var started=false;
 var info=document.getElementById("info");
 if(info)info.textContent="収録データを読み込んでいます…";
@@ -1626,6 +1631,11 @@ function coEnshrinedHTML(kami,p,shs){
  return '<dt>合祀神（神社ごと）</dt><dd>'+shown.map(g=>'<span class="co-group"><span class="co-shrine">'+esc(g.shrine)+'</span>：'+coEntryLinks(g.entries)+'</span>').join("")+(groups.length>shown.length?'<span class="co-group co-more">ほか '+(groups.length-shown.length).toLocaleString()+' 社でも合祀</span>':"")+'</dd>';
 }
 function relLinks(names){if(!names||!names.length)return "—"; const seen=new Set(),out=[]; for(const n of names){const k=kamiNameKey(n);if(!k||seen.has(k))continue;seen.add(k);out.push(n);} return out.length?out.map(n=>'<span class="rel" data-kami="'+esc(canonKami(n))+'">'+esc(cleanKamiDisplay(n))+'</span>').join("、"):"—";}
+function fudokiChipsHTML(kami,p){
+ const list=(window.SHRINE_KAMI_FUDOKI||{})[kami];if(!list||!list.length)return "";
+ if(p&&MODES.some(m=>((p.modes||{})[m]||[]).length))return "";
+ return '<h3>風土記に登場</h3><div class="fudoki-chips">'+list.map(n=>'<a class="fudoki-chip" href="library.html?book=fudoki&from='+encodeURIComponent(n)+'">'+esc(n)+'に登場</a>').join("")+'</div><p class="src">メインの書物には出典記述を確認できていません。チップを押すと出典の図書館の風土記の棚へ飛びます。</p>';
+}
 function renderProfile(kami){
 const canon=canonKami(kami);if(canon!==kami&&PROFILES[canon])kami=canon;
 const _prevKami=currentKami;currentKami=kami;const p=PROFILES[kami];
@@ -1635,7 +1645,7 @@ const shs=shrinesOf(kami);
 if(!p){box.innerHTML='<div class="card"><h2>'+esc(cleanKamiDisplay(kami))+kanaSpan((window.SHRINE_KAMI_KANA||{})[kami])+"</h2>"+'<div class="loc">祭神として収録（詳細プロフィールは未収録）</div>'
 +'<dl class="kv">'+coEnshrinedHTML(kami,null,shs)+'<dt>何から生まれたか</dt><dd>未確認</dd></dl>'
 +'<h3>祀られている神社（収録分 '+shs.length+' 社）</h3>'+(shs.length?shs.slice(0,80).map(sh=>'<span class="shrine-link" data-shrine="'+esc(sh.shrine)+'">'+esc(sh.shrine)+' <span class="loc">'+esc(locationText(sh))+'</span></span>').join(""):'<div class="empty">収録神社の中にはありません。</div>')
-+'</div>';bindProfileLinks(box);return;}
++fudokiChipsHTML(kami,null)+'</div>';bindProfileLinks(box);return;}
 const modeItems=(p.modes&&p.modes[currentMode])||[];
 const born=(p.bornFromMode&&p.bornFromMode[currentMode])||p.bornFrom||"";
 box.innerHTML='<div class="card"><h2>'+esc(cleanKamiDisplay(p.name))+kanaSpan(p.kana)+"</h2>"+
@@ -1665,6 +1675,7 @@ noteHTML(p.note)+
 (currentMode==="ホツマツタエ"||currentMode==="クジホンキ"||currentMode==="竹内文書"||currentMode==="ウエツフミ"||currentMode==="九鬼文書"?'<p class="src">後世に成立・伝来した文献の記述です。記紀とは異なる場合があります。</p>':"")+
 (modeItems.length?'<ul style="margin:6px 0;padding-left:20px;font-size:14px">'+modeItems.map(t=>'<li>'+esc(cleanDisplayText(t))+'</li>').join("")+'</ul>'
 :'<div class="empty">「'+esc(modeLabel(currentMode))+'」には、この神様の記述を確認できていません。</div>')+
+fudokiChipsHTML(kami,p)+
 ((p.shrines&&p.shrines.length&&!shs.length)?'<div class="src">祀られている神社（出典表記）：'+esc(cleanDisplayText(p.shrines.join("、")))+'</div>':"")+
 '</div>';
 bindProfileLinks(box);

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html data-yd-hud="shared" lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>出典の図書館｜歴史系ツール集</title>
+<link rel="icon" type="image/svg+xml" href="favicon-guide-kami.svg">
+<link rel="apple-touch-icon" href="favicon.png">
+<meta name="description" content="神社神名録の神様紹介で出典になっている本を集めた図書館です。古事記・日本書紀・先代旧事本紀・上記鈔訳・秀真伝・風土記の紹介と、同じ出来事が何冊に一致して載っているかのエピソード一致率、後世の風土記・地誌の棚を収録。">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="歴史系ツール集">
+<meta property="og:title" content="出典の図書館">
+<meta property="og:description" content="神様紹介の出典になっている本の棚と、エピソード一致率。古事記から風土記、後世地誌まで。">
+<meta property="og:url" content="https://yorozu-dougubako.com/history/library.html">
+<link rel="canonical" href="https://yorozu-dougubako.com/history/library.html">
+<meta property="og:image" content="https://yorozu-dougubako.com/history/ogp-top.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://yorozu-dougubako.com/history/ogp-top.png">
+<style>
+:root{--paper:#faf9f6;--ink:#1c1b18;--ink-soft:#55534c;--ink-faint:#98958a;--line:#e3e0d8;--accent:#a03c31;--serif:"Hiragino Mincho ProN","Hiragino Mincho Pro","YuMincho","Yu Mincho","MS PMincho",serif;--sans:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",sans-serif}
+html[data-theme="dark"]{--paper:#0b0a09;--ink:#e8e6e1;--ink-soft:#b2b0a9;--ink-faint:#757267;--line:#26241f;--accent:#cd6a5e}
+*,*::before,*::after{transition:background-color .4s ease,border-color .4s ease,color .4s ease}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-weight:300;font-size:15px;line-height:1.9;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.sitebar{border-bottom:1px solid var(--line)}
+.sb-in{max-width:1180px;margin:0 auto;padding:9px 32px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sitebar a{color:var(--ink-soft);text-decoration:none;font-size:11.5px;letter-spacing:.26em}
+.sitebar a:hover{color:var(--accent)}
+header{position:relative;max-width:1180px;margin:0 auto;padding:64px 32px 0;text-align:center}
+header .kicker{font-size:11px;letter-spacing:.5em;text-indent:.5em;color:var(--ink-faint);text-transform:uppercase}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(27px,4.6vw,42px);letter-spacing:.18em;text-indent:.18em;margin:18px 0 12px;line-height:1.5}
+header p{max-width:680px;margin:0 auto;font-size:12.5px;color:var(--ink-soft);letter-spacing:.1em;line-height:2.1}
+header .rule{width:1px;height:44px;background:var(--ink);margin:34px auto 0;opacity:.55}
+.theme-toggle{position:absolute;top:22px;right:32px;display:flex;align-items:center;gap:10px;background:none;border:none;cursor:pointer;font:inherit;color:var(--ink-soft);padding:4px 0}
+.theme-toggle:hover{color:var(--accent)}.tt-label{font-size:11px;letter-spacing:.26em}
+.tt-switch{width:34px;height:18px;flex:0 0 auto;border:1px solid var(--ink-soft);border-radius:999px;position:relative}
+.tt-knob{position:absolute;top:50%;left:2px;transform:translateY(-50%);width:12px;height:12px;border-radius:50%;background:var(--ink-soft);transition:left .35s ease}
+html[data-theme="dark"] .tt-knob{left:18px;background:var(--ink)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+h2.sec-head{text-align:center;font-size:11px;font-weight:400;letter-spacing:.4em;text-indent:.4em;color:var(--ink-faint);margin:44px 0 30px}
+h2.sec-head::after{content:"";display:block;width:1px;height:26px;background:var(--ink);opacity:.4;margin:14px auto 0}
+.note{font-size:12.5px;color:var(--ink-soft);line-height:2}
+.shelf-label{text-align:center;font-size:12px;letter-spacing:.3em;color:var(--accent);margin:30px 0 14px}
+.shelf{border:1px solid var(--line);padding:26px 20px 18px}
+.spines{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;justify-content:center;border-bottom:1px solid var(--ink-faint);padding-bottom:0}
+.book{writing-mode:vertical-rl;text-orientation:upright;color:#f5f1e8;border:1px solid rgba(0,0,0,.25);border-bottom:none;padding:16px 9px 12px;font-family:var(--serif);font-weight:400;letter-spacing:.2em;cursor:pointer;font-size:15px;min-height:180px}
+.book small{font-size:10.5px;letter-spacing:.08em;opacity:.85}
+.book:hover{transform:translateY(-4px)}
+.book:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.b1{background:#7a2e2e}.b2{background:#2e4055}.b3{background:#3d5548}.b4{background:#7a6230}.b5{background:#4f3d63}.b6{background:#7a4a2a}
+.c1{background:#4a5535}.c2{background:#633d47}.c3{background:#33555e}.c4{background:#6e5636}.c5{background:#474261}.c6{background:#65503a}
+.bookdetail{position:relative;border:1px solid var(--line);padding:30px 32px 24px;margin:26px auto 0;max-width:760px;background:transparent}
+.bookdetail::after{content:"";position:absolute;inset:9px;border:1px solid var(--line);opacity:.65;pointer-events:none}
+.bookdetail h3{font-family:var(--serif);font-weight:400;font-size:20px;letter-spacing:.14em;text-align:center;margin-bottom:10px}
+.bookdetail p{font-size:14px;color:var(--ink-soft);line-height:2.05}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 12px;font-size:11.5px;letter-spacing:.1em;color:var(--ink-soft);margin:0 4px 6px}
+.filters{display:flex;gap:8px 10px;flex-wrap:wrap;justify-content:center;align-items:center;margin:12px 0 22px}
+.filters button{font:inherit;font-size:12px;letter-spacing:.16em;background:none;border:1px solid var(--line);border-radius:999px;padding:8px 18px;min-height:44px;color:var(--ink-soft);cursor:pointer}
+.filters button:hover{color:var(--accent);border-color:var(--accent)}
+.filters button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+.filters label{font-size:12.5px;letter-spacing:.1em;color:var(--ink-soft);display:flex;gap:6px;align-items:center;min-height:44px;cursor:pointer}
+.filters input{accent-color:var(--accent)}
+.ep{position:relative;border:1px solid var(--line);padding:30px 32px 24px;margin:0 auto 30px;max-width:760px;background:transparent}
+.ep::after{content:"";position:absolute;inset:9px;border:1px solid var(--line);opacity:.65;pointer-events:none}
+.ep-head{text-align:center}
+.ep h3{font-family:var(--serif);font-weight:400;font-size:19px;letter-spacing:.14em}
+.pct{display:block;font-family:var(--serif);font-size:26px;color:var(--accent);margin-top:6px}
+.bar{height:2px;background:var(--line);margin:14px 0}
+.bar i{display:block;height:100%;background:var(--accent)}
+.cells{display:flex;gap:8px 10px;flex-wrap:wrap;justify-content:center;font-size:12px}
+.cell{border:1px solid var(--line);border-radius:999px;padding:4px 13px;color:var(--ink-soft);letter-spacing:.06em}
+.cell.same{border-color:var(--accent);color:var(--accent)}
+.cell.diff{border-style:dashed}
+.cell.none{color:var(--ink-faint)}
+.cell.unknown{border-style:dotted;color:var(--ink-faint)}
+.ep .note{margin-top:14px;text-align:left}
+footer{border-top:1px solid var(--line);padding:44px 24px 54px;text-align:center;margin-top:70px}
+footer p{font-size:10.5px;color:var(--ink-faint);letter-spacing:.08em;line-height:2.1}
+@media(max-width:640px){.sb-in{padding:9px 20px}header{padding:52px 20px 0}.theme-toggle{top:14px;right:20px}.wrap{padding:0 20px}.bookdetail,.ep{padding:26px 22px 20px}footer{padding:38px 20px 48px}}
+</style>
+<script>try{if(localStorage.getItem("shrine-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+</head>
+<body>
+<div class="sitebar"><div class="sb-in"><a href="index.html">歴史系ツール集</a><a href="https://yorozu-dougubako.com/">よろず道具箱</a></div></div>
+<header>
+<button type="button" class="theme-toggle" id="themeToggle" aria-label="明度を反転する"><span class="tt-label">反転</span><span class="tt-switch"><span class="tt-knob"></span></span></button>
+<p class="kicker">Sources &amp; Library</p>
+<h1>出典の図書館</h1>
+<p>神社神名録の神様紹介で出典になっている本を集めた棚です。本ごとに成立・伝来と、全文が読める場所を案内します。神様ごとの記述は<a href="shrine.html">神社神名録</a>で引けます。</p>
+<div class="rule" aria-hidden="true"></div>
+</header>
+<div class="wrap">
+
+<h2 class="sec-head">書架</h2>
+<p class="shelf-label">古代の出典（エピソード一致率の対象はこの6冊）</p>
+<div class="shelf" id="book-fudoki"><div class="spines" id="spines"></div></div>
+<div class="bookdetail" id="bookdetail"></div>
+<p class="note">竹内文書・九鬼文書は、原文の全文が一般公開されていないため、この棚の比較対象には入れていません（神様紹介の出典としては、公開資料で確認できた範囲だけを載せています）。秀真伝・上記は後世に成立・伝来した文献で、記紀とは記述が異なる場合があります。どちらが正しいかを断定する棚ではなく、記述の有無と違いを並べる棚です。</p>
+
+<p class="shelf-label">後世の風土記・地誌（紹介のみ。一致率の分母には入れていません）</p>
+<div class="shelf"><div class="spines" id="spines2"></div></div>
+<div class="bookdetail" id="bookdetail2"></div>
+<p class="note">古代の風土記は713年の官命で諸国が提出したものですが、まとまって残るのは五か国と他書引用の逸文だけです。江戸時代以降、「風土記」を名乗る地誌が各地で編まれ、村ごとの社寺・伝承を記しました。古代の出典とは層が違うため、棚を分けています。</p>
+
+<h2 class="sec-head">エピソード一致率</h2>
+<p>同じ出来事が、対象の6冊のうち何冊に「内容ほぼ一致」で載っているかをパーセンテージで示し、高い順に並べています。内容が異なる形で載っている本は「異なる」と区別して数えません。「未確認」は、公開されている原文・訳文で裏が取れなかったものです。</p>
+<div class="filters" id="filters" role="group" aria-label="一致率フィルター">
+<button data-min="100" aria-pressed="false">100%だけ</button>
+<button data-min="80" aria-pressed="false">80%以上</button>
+<button data-min="60" aria-pressed="false">60%以上</button>
+<button data-min="40" aria-pressed="false">40%以上</button>
+<button data-min="0" aria-pressed="true">全部</button>
+<label><input type="checkbox" id="onlyDiff"> 「異なる」を含むものだけ</label>
+<span class="note" id="count"></span>
+</div>
+<div id="episodes"></div>
+
+<p class="note">神様ごとの出典記述は<a href="shrine.html">神社神名録</a>の神様プロフィールで引けます。風土記にだけ登場する神は、プロフィールのチップからこの棚へ飛べます。</p>
+
+<footer>
+<p class="note">本サイトは非公式の個人ツールです。成立・伝来などの情報は公開資料に基づく概略で、諸説があります。学術的な正確さを保証するものではありません。</p>
+<p class="credit"><span style="display:inline-block">著作権は andy に帰属します。</span><span style="display:inline-block">無断転載を禁止します</span><span style="display:inline-block">（リンクは自由です）。</span><span style="display:inline-block">iframe等による埋め込み表示は、</span><span style="display:inline-block">埋め込み先できちんと</span><span style="display:inline-block">動作するか確認したうえで</span><span style="display:inline-block">自由です（動作は保証しません）。</span><span style="display:inline-block">プログラムの複製・転用も</span><span style="display:inline-block">禁止します。</span><span style="display:inline-block">｜© 2026-2027 andy</span></p>
+<p class="credit">制作：andy × 熊八 🐾</p>
+<p><a href="https://yorozu-dougubako.com/privacy.html">プライバシーポリシー</a>　<a href="https://yorozu-dougubako.com/about.html">運営者情報</a>　<a href="https://forms.gle/qwDBSCjG1rgiiRdT6" target="_blank" rel="noopener">お問い合わせ・ご意見</a></p>
+</footer>
+</div>
+<script>
+document.getElementById("themeToggle").onclick=function(){var d=document.documentElement.getAttribute("data-theme")==="dark";if(d)document.documentElement.removeAttribute("data-theme");else document.documentElement.setAttribute("data-theme","dark");try{localStorage.setItem("shrine-theme",d?"light":"dark");}catch(e){}};
+const BOOKS=[
+ {id:"kojiki",name:"古事記",cls:"b1",sub:"712年",desc:"太安万侶が編纂し元明天皇に献上された、日本最古の歴史書。神代から推古天皇まで。",full:"全文取得可（青空文庫・國學院大學ビューアー・Wikisource）"},
+ {id:"shoki",name:"日本書紀",cls:"b2",sub:"720年",desc:"舎人親王らが編纂した正史。神代から持統天皇まで30巻。一書（異伝）を併記する。",full:"全文取得可（Wikisource原文・NDL国史大系）"},
+ {id:"kuji",name:"先代旧事本紀",cls:"b3",sub:"平安初期頃",desc:"物部氏・尾張氏の伝承を含む全10巻。成立は記紀より後とされる。",full:"全文取得可（Wikisource）"},
+ {id:"uetsu",name:"上記鈔訳",cls:"b4",sub:"ウエツフミ",desc:"豊後国に伝わる上記（ウエツフミ）の鈔訳（1877年、吉良義風）。原本は大分県立図書館で画像公開（CC BY）。",full:"鈔訳の全文取得可（NDL近代デジタルライブラリー）"},
+ {id:"hotsuma",name:"秀真伝",cls:"b5",sub:"ホツマツタエ",desc:"ヲシテ文字で記されたと伝わる文献。訳文が公開されている。",full:"訳文取得可（hotsuma.gr.jp）。原文翻字は書籍中心"},
+ {id:"fudoki",name:"風土記",cls:"b6",sub:"五風土記＋逸文",desc:"和銅6年（713）の官命で諸国が提出した地誌。現存は出雲・常陸・播磨・豊後・肥前の五か国と、他書引用の逸文（41か国189条）。一致率では1冊と数えます。",full:"五風土記＋逸文の原文取得可（栗田寛『標注古風土記』1899・『古風土記逸文』底本の公開テキスト／NDLデジタルコレクション）"},
+];
+const BOOKS2=[
+ {name:"会津風土記",cls:"c1",sub:"1666年",desc:"保科正之が編纂させた会津4郡の地誌。後世に風土記を名乗った地誌の早い例。",full:"書陵部画像公開あり（利用申請要）"},
+ {name:"筑前国続風土記",cls:"c2",sub:"1703年",desc:"貝原益軒による筑前15郡の地誌。",full:"写本画像（書陵部、申請要）。活字本は書籍・NDL送信"},
+ {name:"新編会津風土記",cls:"c3",sub:"1809年・120巻",desc:"会津藩の官撰地誌。村ごとに社寺・旧跡を記す。",full:"NDLデジタルコレクション・会津若松市デジタルアーカイブ"},
+ {name:"新編武蔵風土記稿",cls:"c4",sub:"1830年・265巻",desc:"幕府地誌調所が編んだ武蔵22郡（御府内除く）の地誌。全国編纂の意図で完成したのは武蔵・相模まで。",full:"NDLデジタルコレクション全文検索可・国立公文書館デジタルアーカイブ画像公開"},
+ {name:"新編相模国風土記稿",cls:"c5",sub:"1841年・125巻",desc:"幕府による相模国の地誌。",full:"NDLデジタルコレクション"},
+ {name:"日本地誌提要",cls:"c6",sub:"1874〜79年・77巻",desc:"明治の官撰全国地誌。全国分が完成した唯一の例。",full:"国立公文書館デジタルアーカイブ・NDLデジタルコレクション"},
+ {name:"延喜式神名帳",cls:"c1",sub:"927年",desc:"風土記ではないが近い棚。式内社2861処の一覧で、神社の古い記録として引かれる。",full:"國學院大學延喜式内社データベース・国立歴史民俗博物館「デジタル延喜式」"},
+];
+/* EPISODES_START */
+const EPS=[
+ {title:"天地開闢・造化三神",cells:{kojiki:"same",shoki:"diff",kuji:"same",uetsu:"diff",hotsuma:"same",fudoki:"none"},memo:"書紀は一書に異伝。上記は三十四柱の形。風土記（五風土記＋逸文）には天地生成の叙述を確認できない。"},
+ {title:"国生み・神生み",cells:{kojiki:"same",shoki:"same",kuji:"same",uetsu:"diff",hotsuma:"same",fudoki:"none"},memo:"上記は伊弉諾の巡幸として語る。風土記には国生み・島生みの叙述を確認できない。"},
+ {title:"天岩戸",cells:{kojiki:"same",shoki:"same",kuji:"same",uetsu:"diff",hotsuma:"diff",fudoki:"none"},memo:"先代旧事本紀巻第二にも記紀とほぼ一致する形である。上記は天照を天皇として描く歴史化された形。秀真伝はセオリツヒメの話と絡む。風土記には天岩戸の語を確認できない。"},
+ {title:"八岐大蛇退治",cells:{kojiki:"same",shoki:"same",kuji:"same",uetsu:"diff",hotsuma:"same",fudoki:"none"},memo:"先代旧事本紀巻第四にも酒・八門・尾から剣まで一致する形である。上記は大蛇が登場せず賊討伐に置き換わる。風土記には八岐・八俣の語を確認できない。"},
+ {title:"大国主の国造り・国譲り",cells:{kojiki:"same",shoki:"same",kuji:"same",uetsu:"diff",hotsuma:"same",fudoki:"diff"},memo:"上記は大汝命の国土経営。風土記は国譲りの形ではなく各地の国占め・地名由来として語る。"},
+ {title:"天孫降臨",cells:{kojiki:"same",shoki:"same",kuji:"same",uetsu:"diff",hotsuma:"same",fudoki:"diff"},memo:"上記は穂之饒々天皇の高千穂遷都。風土記逸文には日向・山城等の降臨伝承が断片的に残る。"},
+ {title:"火の神の誕生と母の死",cells:{kojiki:"same",shoki:"diff",kuji:"same",uetsu:"diff",hotsuma:"diff",fudoki:"diff"},memo:"書紀は本文になく一書にあり。先代旧事本紀巻第一にも母の死まで含めほぼ一致する形である。上記は母が死なず黄泉国から還御する。秀真伝は身代わりに焼かれて神上がる形。風土記は美濃国逸文に火神誕生の断片のみで母の死はない。"},
+ {title:"大国主と少彦名の我慢比べ",cells:{kojiki:"none",shoki:"none",kuji:"none",uetsu:"none",hotsuma:"none",fudoki:"same"},memo:"播磨国風土記・神前郡堲岡里。堲の荷を担ぐのと屎を我慢するのと、どちらが遠く行けるかの争い。他の5冊にはこの話を確認できない。"},
+ {title:"ウガヤフキアエズ朝73代",cells:{kojiki:"none",shoki:"none",kuji:"none",uetsu:"same",hotsuma:"none",fudoki:"none"},memo:"上記だけの伝承。"},
+];
+/* EPISODES_END */
+const LABEL={same:"あり・一致",diff:"あり・異なる",none:"なし",unknown:"未確認"};
+function shelf(spinesId,detailId,books){
+ const spines=document.getElementById(spinesId),detail=document.getElementById(detailId);
+ function show(b){detail.innerHTML="<h3>"+b.name+' <span class="tag">'+b.sub+'</span><span class="tag">'+b.full+"</span></h3><p>"+b.desc+"</p>";}
+ books.forEach(b=>{const el=document.createElement("button");el.className="book "+b.cls;el.innerHTML=b.name+"<small>"+b.sub+"</small>";el.onclick=()=>show(b);spines.appendChild(el);});
+ show(books[0]);return show;
+}
+const showBook=shelf("spines","bookdetail",BOOKS);
+shelf("spines2","bookdetail2",BOOKS2);
+/* 神社神名録の風土記チップからの着地：?book=fudoki&from=常陸国風土記 */
+(function(){
+ const q=new URLSearchParams(location.search);
+ if(q.get("book")==="fudoki"){
+  const b=BOOKS.find(x=>x.id==="fudoki");showBook(b);
+  const from=q.get("from");
+  document.getElementById("bookdetail").innerHTML+='<p class="note">内訳：出雲・常陸・播磨・豊後・肥前の五風土記＋他書引用の逸文（41か国189条）。'+(from?"この神の登場先は「"+from.replace(/[<>&"]/g,"")+"」です。":"")+"</p>";
+  document.getElementById("book-fudoki").scrollIntoView();
+ }
+})();
+function pct(ep){const s=BOOKS.filter(b=>ep.cells[b.id]==="same").length;return Math.round(s/BOOKS.length*100);}
+let minPct=0,onlyDiff=false;
+function render(){
+ const list=EPS.map(ep=>({...ep,p:pct(ep)})).sort((a,b)=>b.p-a.p)
+  .filter(ep=>ep.p>=minPct&&(!onlyDiff||Object.values(ep.cells).includes("diff")));
+ document.getElementById("count").textContent=list.length+"件表示中（全"+EPS.length+"件）";
+ document.getElementById("episodes").innerHTML=list.map(ep=>
+  '<article class="ep"><div class="ep-head"><h3>'+ep.title+'</h3><span class="pct">'+ep.p+'%</span></div>'+
+  '<div class="bar"><i style="width:'+ep.p+'%"></i></div>'+
+  '<div class="cells">'+BOOKS.map(b=>'<span class="cell '+ep.cells[b.id]+'">'+b.name+"："+LABEL[ep.cells[b.id]]+"</span>").join("")+"</div>"+
+  '<p class="note">'+ep.memo+"</p></article>").join("")||'<p class="note">条件に合うエピソードはありません。</p>';
+}
+document.querySelectorAll("#filters button").forEach(btn=>{
+ btn.onclick=()=>{minPct=+btn.dataset.min;
+  document.querySelectorAll("#filters button").forEach(x=>x.setAttribute("aria-pressed",x===btn?"true":"false"));
+  render();};
+});
+document.getElementById("onlyDiff").onchange=e=>{onlyDiff=e.target.checked;render();};
+render();
+</script>
+<script src="policy-snippet.js" defer></script>
+<!-- yd-all-tools --><script src="https://yorozu-dougubako.com/all-tools.js?v=581a9590bd" defer></script>
+<script src="mogura.js" defer></script>
+</body>
+</html>
