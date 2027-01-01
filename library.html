@@ -71,16 +71,16 @@ h2.sec-head::after{content:"";display:block;width:1px;height:26px;background:var
 .readlinks a,.readlinks button{font:inherit;font-size:12.5px;letter-spacing:.1em;background:none;border:1px solid var(--accent);border-radius:999px;padding:8px 18px;min-height:44px;color:var(--accent);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
 .readlinks a:hover,.readlinks button:hover{background:var(--accent);color:var(--paper)}
 .reader{margin-top:18px;border-top:1px solid var(--line);padding-top:16px;position:relative;z-index:1;max-height:70vh;overflow:auto;scroll-behavior:auto}
-.reader pre{white-space:pre-wrap;word-break:break-word;font-family:"Jigmo Library","Shippori Fallback",var(--serif);font-size:14px;line-height:2.05;color:var(--ink-soft);text-align:left;padding-right:6px}
+.reader pre{white-space:pre-wrap;word-break:break-word;font-family:"Jigmo Library","Shippori Fallback",var(--serif);font-size:16px;line-height:1.95;color:var(--ink);text-align:left;padding-right:6px;margin:0 0 1.2em}
 .reader-tools{display:flex;gap:8px 10px;flex-wrap:wrap;align-items:center;margin-top:18px;position:relative;z-index:1}
 .reader-tools button{font:inherit;font-size:12px;letter-spacing:.14em;background:none;border:1px solid var(--line);border-radius:999px;padding:8px 16px;min-height:44px;color:var(--ink-soft);cursor:pointer}
 .reader-tools button:hover{color:var(--accent);border-color:var(--accent)}
 .reader-tools button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
 .reader-hint{font-size:11.5px;color:var(--ink-faint);letter-spacing:.08em}
-.reader.vertical{width:100%;max-width:100%;height:min(68vh,620px);max-height:none;overflow-x:auto;overflow-y:hidden;writing-mode:vertical-rl;text-orientation:mixed;padding:8px 12px 16px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-.reader.vertical pre{line-height:1.95;margin-left:1.5em;padding-right:0;text-align:start}
+.reader.vertical{width:100%;max-width:100%;height:min(70vh,640px);max-height:none;overflow-x:auto;overflow-y:hidden;writing-mode:vertical-rl;text-orientation:upright;padding:10px 14px 18px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.reader.vertical pre{font-size:17px;line-height:1.85;letter-spacing:.04em;margin:0;padding-right:0;text-align:start}
 .reader.vertical mark{padding:2px 0}
-@media(max-width:640px){.reader.vertical{height:min(62vh,560px)}}
+@media(max-width:640px){.reader.vertical{height:min(68vh,620px)}}
 .tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 12px;font-size:11.5px;letter-spacing:.1em;color:var(--ink-soft);margin:0 4px 6px}
 .filters{display:flex;gap:8px 10px;flex-wrap:wrap;justify-content:center;align-items:center;margin:12px 0 22px}
 .filters button{font:inherit;font-size:12px;letter-spacing:.16em;background:none;border:1px solid var(--line);border-radius:999px;padding:8px 18px;min-height:44px;color:var(--ink-soft);cursor:pointer}
@@ -2944,6 +2944,9 @@ const EPS=[
 const LABEL={same:"あり・一致",diff:"あり・異なる",none:"なし",unknown:"未確認"};
 const textCache={};
 async function loadText(file){if(!textCache[file])textCache[file]=await (await fetch(file)).text();return textCache[file];}
+/* 表示用に半角英数記号を全角へ寄せる。縦書きで横倒し・字幅ばらつきになるのを防ぎ、列の間隔を揃える。
+   照合・飛び先キーワードは変換前の本文で行うので、チップの飛び先には影響しない。 */
+function readerText(s){return s.replace(/[!-~]/g,c=>String.fromCharCode(c.charCodeAt(0)+0xFEE0)).replace(/ /g,"　");}
 function renderReader(box,text,kw){
  box.innerHTML="";
  const paras=text.split(/\n\n+/);
@@ -2952,11 +2955,11 @@ function renderReader(box,text,kw){
   const pre=document.createElement("pre");
   if(kw&&p.includes(kw)&&!target){
    const i=p.indexOf(kw);
-   pre.appendChild(document.createTextNode(p.slice(0,i)));
-   const mark=document.createElement("mark");mark.textContent=kw;pre.appendChild(mark);
-   pre.appendChild(document.createTextNode(p.slice(i+kw.length)));
+   pre.appendChild(document.createTextNode(readerText(p.slice(0,i))));
+   const mark=document.createElement("mark");mark.textContent=readerText(kw);pre.appendChild(mark);
+   pre.appendChild(document.createTextNode(readerText(p.slice(i+kw.length))));
    target=mark;
-  }else pre.textContent=p;
+  }else pre.textContent=readerText(p);
   box.appendChild(pre);
  });
  return target;
