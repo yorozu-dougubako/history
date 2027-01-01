@@ -70,16 +70,17 @@ h2.sec-head::after{content:"";display:block;width:1px;height:26px;background:var
 .readlinks{display:flex;gap:8px 10px;flex-wrap:wrap;justify-content:center;margin-top:16px;position:relative;z-index:1}
 .readlinks a,.readlinks button{font:inherit;font-size:12.5px;letter-spacing:.1em;background:none;border:1px solid var(--accent);border-radius:999px;padding:8px 18px;min-height:44px;color:var(--accent);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
 .readlinks a:hover,.readlinks button:hover{background:var(--accent);color:var(--paper)}
-.reader{margin-top:18px;border-top:1px solid var(--line);padding-top:16px;position:relative;z-index:1;max-height:70vh;overflow:auto;scroll-behavior:auto}
-.reader pre{white-space:pre-wrap;word-break:break-word;font-family:"Jigmo Library","Shippori Fallback",var(--serif);font-size:16px;line-height:1.95;color:var(--ink);text-align:left;padding-right:6px;margin:0 0 1.2em}
+.reader{margin-top:18px;border-top:1px solid var(--line);padding-top:16px;position:relative;z-index:1;max-height:70vh;overflow:auto;scroll-behavior:auto;overflow-anchor:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.reader pre{white-space:pre-wrap;word-break:break-word;line-break:strict;font-family:"Jigmo Library","Shippori Fallback",var(--serif);font-size:16px;line-height:1.95;color:var(--ink);text-align:justify;padding-right:6px;margin:0 0 1.2em}
 .reader-tools{display:flex;gap:8px 10px;flex-wrap:wrap;align-items:center;margin-top:18px;position:relative;z-index:1}
 .reader-tools button{font:inherit;font-size:12px;letter-spacing:.14em;background:none;border:1px solid var(--line);border-radius:999px;padding:8px 16px;min-height:44px;color:var(--ink-soft);cursor:pointer}
 .reader-tools button:hover{color:var(--accent);border-color:var(--accent)}
 .reader-tools button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
 .reader-hint{font-size:11.5px;color:var(--ink-faint);letter-spacing:.08em}
 .reader.vertical{width:100%;max-width:100%;height:min(70vh,640px);max-height:none;overflow-x:auto;overflow-y:hidden;writing-mode:vertical-rl;text-orientation:upright;padding:10px 14px 18px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-.reader.vertical pre{font-size:17px;line-height:1.85;letter-spacing:.04em;margin:0;padding-right:0;text-align:start}
+.reader.vertical pre{font-size:17px;line-height:1.85;letter-spacing:0;margin:0 0 0 1.85em;padding-right:0;text-align:start}
 .reader.vertical mark{padding:2px 0}
+.reader.vertical pre:last-child{margin-left:0}
 @media(max-width:640px){.reader.vertical{height:min(68vh,620px)}}
 .tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 12px;font-size:11.5px;letter-spacing:.1em;color:var(--ink-soft);margin:0 4px 6px}
 .filters{display:flex;gap:8px 10px;flex-wrap:wrap;justify-content:center;align-items:center;margin:12px 0 22px}
@@ -2838,11 +2839,27 @@ async function loadText(file){if(!textCache[file])textCache[file]=await (await f
 /* 表示用に半角英数記号を全角へ寄せる。縦書きで横倒し・字幅ばらつきになるのを防ぎ、列の間隔を揃える。
    照合・飛び先キーワードは変換前の本文で行うので、チップの飛び先には影響しない。 */
 function readerText(s){return s.replace(/[!-~]/g,c=>String.fromCharCode(c.charCodeAt(0)+0xFEE0)).replace(/ /g,"　");}
+/* 元テキストの単独改行をそのまま出すと、縦書きでは短い列・横書きでは短い行が混ざってガタガタになる。
+   段落内の単独改行はつないで、枠の高さ(幅)に合わせて均一に流し込む。短い行(見出し・注記等)の
+   切れ目には全角空白を1つ入れて区切りだけ残す。段落の切れ目(空行)はそのまま。 */
+function readerPara(p){
+ const lines=p.split("\n").map(l=>l.replace(/[ \t]+$/,"")).filter(l=>l.trim()!=="");
+ let out="";
+ lines.forEach((l,i)=>{
+  if(i===0){out=l.replace(/^[ \t]+/,"");return;}
+  const prev=lines[i-1];
+  const sep=(prev.length<=40||l.length<=40)&&!/^[　 \t、。・）」』]/.test(l)&&!/[　 \t（「『]$/.test(prev)?"　":"";
+  out+=sep+l.replace(/^[ \t]+/,"");
+ });
+ return out;
+}
 function renderReader(box,text,kw){
  box.innerHTML="";
  const paras=text.split(/\n\n+/);
  let target=null;
- paras.forEach(p=>{
+ paras.forEach(raw=>{
+  const p=readerPara(raw);
+  if(!p)return;
   const pre=document.createElement("pre");
   if(kw&&p.includes(kw)&&!target){
    const i=p.indexOf(kw);
@@ -2877,6 +2894,21 @@ function scrollReaderTo(box,el){
  else box.scrollTop+=(r.top-br.top)-(box.clientHeight-r.height)/2;
 }
 const shelfShows={};
+const shelfRestores={};
+/* リロード時に元の位置へ戻す: ページのスクロール位置・開いていた詳細と本文・本文内の位置を
+   sessionStorageに保存し、再読み込み後に復元する(タブを閉じたら消える)。 */
+const STATE_KEY="library-view-state";
+let viewState={y:0,shelves:{}};
+try{const saved=sessionStorage.getItem(STATE_KEY);if(saved)viewState=JSON.parse(saved);}catch(e){}
+let saveTimer=null;
+function saveViewState(){
+ viewState.y=window.scrollY;
+ try{sessionStorage.setItem(STATE_KEY,JSON.stringify(viewState));}catch(e){}
+}
+function saveViewStateSoon(){if(saveTimer)return;saveTimer=setTimeout(()=>{saveTimer=null;saveViewState();},200);}
+window.addEventListener("scroll",saveViewStateSoon,{passive:true});
+window.addEventListener("pagehide",saveViewState);
+if("scrollRestoration" in history)history.scrollRestoration="manual";
 const YEAR_SHORT={"伝承上1222年頃編纂／鈔訳1877年":"鈔訳1877年","伝承上は古代／写本確認1775年・成立年推定":"写本1775年","平安初期頃・推定":"平安初期頃","伝承上は古代／写本発見1973年・成立年推定":"写本発見1973年","伝承上は古代／筆写1949年頃":"筆写1949年頃","伝承上は古代／発見公表1883年・成立は幕末頃推定":"幕末頃・推定","伝承上は寛政期／発見主張1948年":"発見主張1948年","伝承上は平安期／成立年推定":"平安期・推定","伝承上は古代／写本は幕末〜明治初期":"写本は幕末〜明治初期","伝承上は古代／成立年推定":"成立年推定"};
 function spineHTML(b,small){
  const title=b.name;
@@ -2890,19 +2922,35 @@ function spineHTML(b,small){
 }
 function shelf(spinesId,detailId,books){
  const spines=document.getElementById(spinesId),detail=document.getElementById(detailId);
- async function openHosted(b,file,kw){
+ async function openHosted(b,file,kw,fraction){
   show(b,false);
   const wrap=detail.querySelector(".readerwrap"),box=detail.querySelector(".reader");
   wrap.hidden=false;box.dataset.file=file;applyReaderMode();
   box.innerHTML='<p class="note">読み込み中…</p>';
-  try{const t=await loadText(file);const target=renderReader(box,t,kw);applyReaderMode();
-   if(target){scrollReaderTo(box,target);wrap.scrollIntoView({behavior:"smooth",block:"center"});
-    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(box.dataset.file===file&&target.isConnected)scrollReaderTo(box,target);});}
+  const st=viewState.shelves[detailId]||(viewState.shelves[detailId]={});
+  st.book=b.name;st.file=file;if(typeof fraction!=="number")st.fraction=0;
+  saveViewStateSoon();
+  try{
+   const t=await loadText(file);
+   /* 字雲フォント(約4.2MB)が後から差し替わると列が再配置されてズレるため、
+      フォントが揃ってから本文を描く。遅い回線では最大4秒で見切り描画する。 */
+   if(document.fonts&&document.fonts.load){
+    await Promise.race([
+     Promise.all([document.fonts.load('17px "Jigmo Library"',"古事記日本書紀風土記"),document.fonts.load('17px "Shippori Fallback"',"□")]).catch(()=>{}),
+     new Promise(r=>setTimeout(r,4000))]);
+   }
+   if(box.dataset.file!==file||wrap.hidden)return;
+   const target=renderReader(box,t,kw);applyReaderMode();
+   if(target){scrollReaderTo(box,target);if(typeof fraction!=="number")wrap.scrollIntoView({behavior:"smooth",block:"center"});}
+   else if(typeof fraction==="number")setReaderFraction(box,fraction);
    else{box.scrollLeft=0;box.scrollTop=0;}
   }catch(e){box.innerHTML='<p class="note">本文を読み込めませんでした。</p>';}
  }
  function show(b,scroll){
   detail.hidden=false;
+  const st=viewState.shelves[detailId]||(viewState.shelves[detailId]={});
+  if(st.book!==b.name){st.book=b.name;st.file="";st.fraction=0;}
+  saveViewStateSoon();
   let links="";
   if(Array.isArray(b.hosted))links+=b.hosted.map(h=>'<button type="button" data-file="'+h[1]+'">'+h[0]+"</button>").join("");
   if(b.read)links+=b.read.map(r=>'<a href="'+r[1]+'" target="_blank" rel="noopener">'+r[0]+"</a>").join("");
@@ -2918,12 +2966,17 @@ function shelf(spinesId,detailId,books){
     try{localStorage.setItem("library-reader-mode",readerMode);}catch(e){}
     applyReaderMode();
     if(mark)scrollReaderTo(box,mark);else setReaderFraction(box,f);
+    const st=viewState.shelves[detailId];if(st&&st.file){st.fraction=readerFraction(box);saveViewStateSoon();}
    };
   });
+  detail.querySelector(".reader").addEventListener("scroll",e=>{
+   const st=viewState.shelves[detailId];if(!st||!st.file)return;
+   st.fraction=readerFraction(e.currentTarget);saveViewStateSoon();
+  },{passive:true});
   detail.querySelectorAll("[data-file]").forEach(btn=>{
    btn.onclick=async()=>{
     const wrap=detail.querySelector(".readerwrap"),box=detail.querySelector(".reader");
-    if(!wrap.hidden&&box.dataset.file===btn.dataset.file){wrap.hidden=true;return;}
+    if(!wrap.hidden&&box.dataset.file===btn.dataset.file){wrap.hidden=true;const st=viewState.shelves[detailId];if(st){st.file="";st.fraction=0;}saveViewStateSoon();return;}
     await openHosted(b,btn.dataset.file,"");
    };
   });
@@ -2931,12 +2984,25 @@ function shelf(spinesId,detailId,books){
  books.forEach(b=>{const el=document.createElement("button");const unconfirmed=b.full==="公開先未確認";el.className="book "+b.cls+(books.length>12?" small":"")+(unconfirmed?" unconfirmed":"");el.innerHTML=spineHTML(b,books.length>12);if(unconfirmed){el.disabled=true;el.setAttribute("aria-disabled","true");el.title=b.name+"（公開先未確認）";el.setAttribute("aria-label",b.name+"（公開先未確認）");}else{el.onclick=()=>show(b,true);}spines.appendChild(el);});
  const api={show,openHosted};
  books.forEach(b=>{if(b.id)shelfShows[b.id]={api,book:b};});
+ shelfRestores[detailId]=async st=>{
+  const b=books.find(x=>x.name===st.book);if(!b)return;
+  if(st.file&&(b.hosted||[]).some(h=>h[1]===st.file))await openHosted(b,st.file,"",st.fraction||0);
+  else show(b,false);
+ };
  return show;
 }
 const showBook=shelf("spines","bookdetail",BOOKS);
 shelf("spines2","bookdetail2",BOOKS2);
 shelf("spines3","bookdetail3",BOOKS3);
 shelf("spines4","bookdetail4",BOOKS4);
+/* リロード復元: 開いていた詳細・本文を戻してからページ位置を合わせる */
+(async()=>{
+ if(new URLSearchParams(location.search).get("book")==="fudoki")return;
+ const entries=Object.entries(viewState.shelves||{});
+ if(!entries.length&&!viewState.y)return;
+ for(const [detailId,st] of entries){if(st&&st.book&&shelfRestores[detailId])await shelfRestores[detailId](st);}
+ if(viewState.y)window.scrollTo(0,viewState.y);
+})();
 /* 神社神名録の風土記チップからの着地：?book=fudoki&from=常陸国風土記 */
 (function(){
  const q=new URLSearchParams(location.search);
