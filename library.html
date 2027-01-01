@@ -121,7 +121,7 @@ button.cell.jump{cursor:pointer;font:inherit}button.cell.jump:hover{border-color
 <div class="wrap">
 
 <h2 class="sec-head">書架</h2>
-<p class="shelf-label">古代の出典（エピソード一致率の分母に含む7冊）</p>
+<p class="shelf-label">古代の出典（7冊・一致率の分母は延喜式神名帳を除く6冊）</p>
 <div class="shelf" id="book-fudoki"><div class="spines" id="spines"></div></div>
 <div class="bookdetail" id="bookdetail" hidden></div>
 <p class="note">竹内文書・九鬼文書は、原文の全文が一般公開されていないため、この棚の比較対象には入れていません（神様紹介の出典としては、公開資料で確認できた範囲だけを載せています）。秀真伝・上記は後世に成立・伝来した文献で、記紀とは記述が異なる場合があります。どちらが正しいかを断定する棚ではなく、記述の有無と違いを並べる棚です。</p>
@@ -129,7 +129,7 @@ button.cell.jump{cursor:pointer;font:inherit}button.cell.jump:hover{border-color
 <p class="shelf-label">後世の風土記・地誌（30点・一致率の分母には含めません）</p>
 <div class="shelf"><div class="spines" id="spines2"></div></div>
 <div class="bookdetail" id="bookdetail2" hidden></div>
-<p class="note">古代の風土記は713年の官命で諸国が提出したものですが、まとまって残るのは五か国と他書引用の逸文だけです。江戸時代以降、「風土記」を名乗る地誌が各地で編まれ、村ごとの社寺・伝承を記しました。古代の出典とは層が違うため棚を分け、エピソード一致率の分母にも含めていません（分母はメインどころの古代の出典7冊だけです）。グレーの短冊は公開先未確認の本で、押しても開きません（存在しないという意味ではありません）。</p>
+<p class="note">古代の風土記は713年の官命で諸国が提出したものですが、まとまって残るのは五か国と他書引用の逸文だけです。江戸時代以降、「風土記」を名乗る地誌が各地で編まれ、村ごとの社寺・伝承を記しました。古代の出典とは層が違うため棚を分け、エピソード一致率の分母にも含めていません（分母はメインどころの古代の出典のうち延喜式神名帳を除く6冊だけです）。グレーの短冊は公開先未確認の本で、押しても開きません（存在しないという意味ではありません）。</p>
 <p class="shelf-label">大小神社取調帳・神社明細帳類（都道府県ごと）</p>
 <div class="shelf"><div class="spines" id="spines3"></div></div>
 <div class="bookdetail" id="bookdetail3" hidden></div>
@@ -142,11 +142,11 @@ button.cell.jump{cursor:pointer;font:inherit}button.cell.jump:hover{border-color
 <p class="note">古史古伝は、成立・伝来に諸説がある後世の文献群です。ここでは公開資料で確認できた範囲だけを並べ、テキストで公開されているものはこの棚で読める形にし、画像が原本のものは原文画像へ案内し、取れないものはグレーの短冊にしています。記紀の記述とどちらが正しいかを断定する棚ではありません。エピソード一致率の分母には含めていません（全エピソードの判定が済んでいないため）。</p>
 
 <h2 class="sec-head">エピソード一致率</h2>
-<p>同じ出来事が、メインどころの古代の出典7冊（古事記・日本書紀・先代旧事本紀・上記鈔訳・秀真伝・風土記・延喜式神名帳）のうち何冊に「内容ほぼ一致」で載っているかをパーセンテージで示し、高い順に並べています。後世の風土記・地誌30点と古史古伝は分母に含めていません。風土記は五風土記＋逸文で1冊と数えます。内容が異なる形で載っている本は「異なる」と区別して数えません。「未確認」は、公開されている原文・訳文で裏が取れなかったもので、分母に含めたまま一致には数えていません。延喜式神名帳は神社の一覧でエピソードの照合対象ではないため、全件「未確認」として分母に入れています。そのため率は「確認できた一致」の下限です。</p>
+<p>同じ出来事が、メインどころの古代の出典6冊（古事記・日本書紀・先代旧事本紀・上記鈔訳・秀真伝・風土記）のうち何冊に「内容ほぼ一致」で載っているかをパーセンテージで示し、高い順に並べています。延喜式神名帳は神社の一覧でエピソードの照合対象ではないため分母から外し、後世の風土記・地誌30点と古史古伝も分母に含めていません。風土記は五風土記＋逸文で1冊と数えます。内容が異なる形で載っている本は「異なる」と区別して数えません。「未確認」は、公開されている原文・訳文で裏が取れなかったもので、分母に含めたまま一致には数えていません。そのため率は「確認できた一致」の下限です。</p>
 <div class="filters" id="filters" role="group" aria-label="一致率フィルター">
-<button data-min="57" aria-pressed="false">57%だけ（4冊一致）</button>
-<button data-min="43" aria-pressed="false">43%以上（3冊以上）</button>
-<button data-min="29" aria-pressed="false">29%以上（2冊以上）</button>
+<button data-min="67" aria-pressed="false">67%だけ（4冊一致）</button>
+<button data-min="50" aria-pressed="false">50%以上（3冊以上）</button>
+<button data-min="33" aria-pressed="false">33%以上（2冊以上）</button>
 <button data-min="0" aria-pressed="true">全部</button>
 <label><input type="checkbox" id="onlyDiff"> 「異なる」を含むものだけ</label>
 <span class="note" id="count"></span>
@@ -2947,7 +2947,7 @@ shelf("spines4","bookdetail4",BOOKS4);
   document.getElementById("book-fudoki").scrollIntoView();
  }
 })();
-const DENOM=BOOKS.length;/* 分母はメインどころの古代の出典7冊のみ(後世地誌30点は含めない) */function pct(ep){const s=BOOKS.filter(b=>ep.cells[b.id]==="same").length;return Math.round(s/DENOM*100);}
+const EP_BOOKS=BOOKS.filter(b=>b.id!=="engishiki");const DENOM=EP_BOOKS.length;/* 分母はメインどころの古代の出典6冊のみ(延喜式神名帳・後世地誌30点は含めない) */function pct(ep){const s=EP_BOOKS.filter(b=>ep.cells[b.id]==="same").length;return Math.round(s/DENOM*100);}
 function chipHtml(ep,b){
  const v=ep.cells[b.id]||"unknown";
  const label=b.name+"："+LABEL[v];
@@ -2980,7 +2980,7 @@ function render(){
  document.getElementById("episodes").innerHTML=list.map(ep=>
   '<article class="ep"><div class="ep-head"><h3>'+ep.title+'</h3><span class="pct">'+ep.p+'%</span></div>'+
   '<div class="bar"><i style="width:'+ep.p+'%"></i></div>'+
-  '<div class="cells">'+BOOKS.map(b=>chipHtml(ep,b)).join("")+'</div>'+
+  '<div class="cells">'+EP_BOOKS.map(b=>chipHtml(ep,b)).join("")+'</div>'+
   '<p class="note">'+ep.memo+"</p></article>").join("")||'<p class="note">条件に合うエピソードはありません。</p>';
 }
 document.querySelectorAll("#filters button").forEach(btn=>{
