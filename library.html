@@ -52,6 +52,8 @@ h2.sec-head::after{content:"";display:block;width:1px;height:26px;background:var
 .book.small small{font-size:10.5px}
 .book:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 4px rgba(245,241,232,.28)}
 .book:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.book.unconfirmed{filter:grayscale(1);opacity:.42;cursor:default;color:#f5f1e8;-webkit-text-fill-color:#f5f1e8}
+.book.unconfirmed:hover{transform:none;box-shadow:inset 0 0 0 4px rgba(245,241,232,.14)}
 .b1{background:#7a2e2e}.b2{background:#2e4055}.b3{background:#3d5548}.b4{background:#7a6230}.b5{background:#4f3d63}.b6{background:#7a4a2a}
 .c1{background:#4a5535}.c2{background:#633d47}.c3{background:#33555e}.c4{background:#6e5636}.c5{background:#474261}.c6{background:#65503a}
 .bookdetail{position:relative;border:1px solid var(--line);padding:30px 32px 24px;margin:26px auto 0;max-width:760px;background:transparent}
@@ -110,11 +112,11 @@ footer p{font-size:10.5px;color:var(--ink-faint);letter-spacing:.08em;line-heigh
 <p class="shelf-label">後世の風土記・地誌（紹介のみ。一致率の分母には入れていません）</p>
 <div class="shelf"><div class="spines" id="spines2"></div></div>
 <div class="bookdetail" id="bookdetail2"></div>
-<p class="note">古代の風土記は713年の官命で諸国が提出したものですが、まとまって残るのは五か国と他書引用の逸文だけです。江戸時代以降、「風土記」を名乗る地誌が各地で編まれ、村ごとの社寺・伝承を記しました。古代の出典とは層が違うため、棚を分けています。</p>
+<p class="note">古代の風土記は713年の官命で諸国が提出したものですが、まとまって残るのは五か国と他書引用の逸文だけです。江戸時代以降、「風土記」を名乗る地誌が各地で編まれ、村ごとの社寺・伝承を記しました。古代の出典とは層が違うため、棚を分けています。グレーの短冊は公開先未確認の本で、押しても開きません（存在しないという意味ではありません）。</p>
 <p class="shelf-label">大小神社取調帳・神社明細帳類（都道府県ごと）</p>
 <div class="shelf"><div class="spines" id="spines3"></div></div>
 <div class="bookdetail" id="bookdetail3"></div>
-<p class="note">明治初年、政府は各藩・県に大小神社の取調帳・明細帳を出させました。全国まとまった一冊ではなく、各地の公文書館・図書館に散らばっています。短冊を押すと、その地域で確認できた所蔵先と公開状況が出ます。「公開先未確認」は、ネットで画像・目録を確認できなかったという意味で、存在しないという意味ではありません。確認できた地域から順にリンクを足していきます。</p>
+<p class="note">明治初年、政府は各藩・県に大小神社の取調帳・明細帳を出させました。全国まとまった一冊ではなく、各地の公文書館・図書館に散らばっています。色の付いた短冊を押すと、その地域で確認できた所蔵先と公開状況が出ます。グレーの短冊は公開先未確認の地域で、押しても開きません。「公開先未確認」は、ネットで画像・目録を確認できなかったという意味で、存在しないという意味ではありません。確認できた地域から順にリンクを足していきます。</p>
 
 
 <h2 class="sec-head">エピソード一致率</h2>
@@ -184,7 +186,7 @@ function shelf(spinesId,detailId,books){
     }catch(e){box.innerHTML="<p class=\"note\">本文を読み込めませんでした。</p>";}}
   };
  }
- books.forEach(b=>{const el=document.createElement("button");el.className="book "+b.cls+(books.length>12?" small":"");el.innerHTML=b.name+"<small>"+b.sub+"</small>";el.onclick=()=>show(b,true);spines.appendChild(el);});
+ books.forEach(b=>{const el=document.createElement("button");const unconfirmed=b.full==="公開先未確認";el.className="book "+b.cls+(books.length>12?" small":"")+(unconfirmed?" unconfirmed":"");el.innerHTML=b.name+"<small>"+b.sub+"</small>";if(unconfirmed){el.disabled=true;el.setAttribute("aria-disabled","true");el.title=b.name+"（公開先未確認）";el.setAttribute("aria-label",b.name+"（公開先未確認）");}else{el.onclick=()=>show(b,true);}spines.appendChild(el);});
  show(books[0]);return show;
 }
 const showBook=shelf("spines","bookdetail",BOOKS);
