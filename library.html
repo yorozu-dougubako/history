@@ -104,15 +104,15 @@ footer p{font-size:10.5px;color:var(--ink-faint);letter-spacing:.08em;line-heigh
 <div class="wrap">
 
 <h2 class="sec-head">書架</h2>
-<p class="shelf-label">古代の出典（エピソード一致率の対象はこの6冊）</p>
+<p class="shelf-label">古代の出典（エピソード一致率の分母に含む6冊）</p>
 <div class="shelf" id="book-fudoki"><div class="spines" id="spines"></div></div>
 <div class="bookdetail" id="bookdetail"></div>
 <p class="note">竹内文書・九鬼文書は、原文の全文が一般公開されていないため、この棚の比較対象には入れていません（神様紹介の出典としては、公開資料で確認できた範囲だけを載せています）。秀真伝・上記は後世に成立・伝来した文献で、記紀とは記述が異なる場合があります。どちらが正しいかを断定する棚ではなく、記述の有無と違いを並べる棚です。</p>
 
-<p class="shelf-label">後世の風土記・地誌（紹介のみ。一致率の分母には入れていません）</p>
+<p class="shelf-label">後世の風土記・地誌（エピソード一致率の分母に含む31点）</p>
 <div class="shelf"><div class="spines" id="spines2"></div></div>
 <div class="bookdetail" id="bookdetail2"></div>
-<p class="note">古代の風土記は713年の官命で諸国が提出したものですが、まとまって残るのは五か国と他書引用の逸文だけです。江戸時代以降、「風土記」を名乗る地誌が各地で編まれ、村ごとの社寺・伝承を記しました。古代の出典とは層が違うため、棚を分けています。グレーの短冊は公開先未確認の本で、押しても開きません（存在しないという意味ではありません）。</p>
+<p class="note">古代の風土記は713年の官命で諸国が提出したものですが、まとまって残るのは五か国と他書引用の逸文だけです。江戸時代以降、「風土記」を名乗る地誌が各地で編まれ、村ごとの社寺・伝承を記しました。古代の出典とは層が違うため棚を分けていますが、エピソード一致率の分母には含めています。グレーの短冊は公開先未確認の本で、押しても開きません（存在しないという意味ではありません）。</p>
 <p class="shelf-label">大小神社取調帳・神社明細帳類（都道府県ごと）</p>
 <div class="shelf"><div class="spines" id="spines3"></div></div>
 <div class="bookdetail" id="bookdetail3"></div>
@@ -120,12 +120,12 @@ footer p{font-size:10.5px;color:var(--ink-faint);letter-spacing:.08em;line-heigh
 
 
 <h2 class="sec-head">エピソード一致率</h2>
-<p>同じ出来事が、対象の6冊のうち何冊に「内容ほぼ一致」で載っているかをパーセンテージで示し、高い順に並べています。内容が異なる形で載っている本は「異なる」と区別して数えません。「未確認」は、公開されている原文・訳文で裏が取れなかったものです。</p>
+<p>同じ出来事が、分母37冊（古代の出典6冊＋後世の風土記・地誌31点）のうち何冊に「内容ほぼ一致」で載っているかをパーセンテージで示し、高い順に並べています。風土記は五風土記＋逸文で1冊と数えます。内容が異なる形で載っている本は「異なる」と区別して数えません。「未確認」は、公開されている原文・訳文で裏が取れなかったもので、分母に含めたまま一致には数えていません。後世地誌31点は個別の全文照合が済んでいないため、現時点では全件「未確認」として分母に入れています。そのため率は「確認できた一致」の下限で、後世地誌の照合が進めば上がる可能性があります。</p>
 <div class="filters" id="filters" role="group" aria-label="一致率フィルター">
-<button data-min="100" aria-pressed="false">100%だけ</button>
-<button data-min="80" aria-pressed="false">80%以上</button>
-<button data-min="60" aria-pressed="false">60%以上</button>
-<button data-min="40" aria-pressed="false">40%以上</button>
+<button data-min="11" aria-pressed="false">11%だけ</button>
+<button data-min="8" aria-pressed="false">8%以上</button>
+<button data-min="5" aria-pressed="false">5%以上</button>
+<button data-min="3" aria-pressed="false">3%以上</button>
 <button data-min="0" aria-pressed="true">全部</button>
 <label><input type="checkbox" id="onlyDiff"> 「異なる」を含むものだけ</label>
 <span class="note" id="count"></span>
@@ -155,15 +155,474 @@ const BOOKS2=[{"name": "会津風土記", "cls": "c1", "sub": "福島・会津",
 const BOOKS3=[{"name": "北海道", "cls": "c1", "sub": "取調帳類", "desc": "神社明細並氏子取調帳・神社明細帳（明治8〜12年等）が文書館公開システムで目録公開。 所蔵・関係先：北海道立文書館。", "full": "目録公開（北海道立文書館）", "read": [["目録を見る（北海道立文書館・外部）", "https://www.bunsho.pref.hokkaido.lg.jp/monjokan/PvtSch/Details/XP00000880000148?returl=%2Fmonjokan%2FPvtSch%2FResultList%23XP00000880000148"]]}, {"name": "青森", "cls": "c2", "sub": "取調帳類", "desc": "この地域の大小神社取調帳・神社明細帳類について、ネットで画像・目録の公開先を確認できていません。各地の公文書館・図書館に残っている可能性があります。", "full": "公開先未確認"}, {"name": "岩手", "cls": "c3", "sub": "取調帳類", "desc": "この地域の大小神社取調帳・神社明細帳類について、ネットで画像・目録の公開先を確認できていません。各地の公文書館・図書館に残っている可能性があります。", "full": "公開先未確認"}, {"name": "宮城", "cls": "c4", "sub": "取調帳類", "desc": "この地域の大小神社取調帳・神社明細帳類について、ネットで画像・目録の公開先を確認できていません。各地の公文書館・図書館に残っている可能性があります。", "full": "公開先未確認"}, {"name": "秋田", "cls": "c5", "sub": "取調帳類", "desc": "秋田県庁文書（戦前）の寺社関係に神社明細帳を含むと事業年報に明記。 所蔵・関係先：秋田県公文書館。", "full": "所蔵確認・ネット画像未確認", "read": [["所蔵案内（秋田県事業年報PDF・外部）", "https://www.pref.akita.lg.jp/uploads/public/archive_0000049382_00/%E4%BB%A4%E5%92%8C7%E5%B9%B4%E5%BA%A8%E4%BA%8B%E6%A5%AD%E5%B9%B4%E5%A0%B1%EF%BC%88%E7%AC%AC32%E5%8F%B7%EF%BC%89.pdf"]]}, {"name": "山形", "cls": "c6", "sub": "取調帳類", "desc": "この地域の大小神社取調帳・神社明細帳類について、ネットで画像・目録の公開先を確認できていません。各地の公文書館・図書館に残っている可能性があります。", "full": "公開先未確認"}, {"name": "福島", "cls": "c1", "sub": "取調帳類", "desc": "この地域の大小神社取調帳・神社明細帳類について、ネットで画像・目録の公開先を確認できていません。各地の公文書館・図書館に残っている可能性があります。", "full": "公開先未確認"}, {"name": "茨城", "cls": "c2", "sub": "取調帳類", "desc": "この地域の大小神社取調帳・神社明細帳類について、ネットで画像・目録の公開先を確認できていません。各地の公文書館・図書館に残っている可能性があります。", "full": "公開先未確認"}, {"name": "栃木", "cls": "c3", "sub": "取調帳類", "desc": "この地域の大小神社取調帳・神社明細帳類について、ネットで画像・目録の公開先を確認できていません。各地の公文書館・図書館に残っている可能性があります。", "full": "公開先未確認"}, {"name": "群馬", "cls": "c4", "sub": "取調帳類", "desc": "この地域の大小神社取調帳・神社明細帳類について、ネットで画像・目録の公開先を確認できていません。各地の公文書館・図書館に残っている可能性があります。", "full": "公開先未確認"}, {"name": "埼玉", "cls": "c5", "sub": "取調帳類", "desc": "この地域の大小神社取調帳・神社明細帳類について、ネットで画像・目録の公開先を確認できていません。各地の公文書館・図書館に残っている可能性があります。", "full": "公開先未確認"}, {"name": "千葉", "cls": "c6", "sub": "取調帳類", "desc": "この地域の大小神社取調帳・神社明細帳類について、ネットで画像・目録の公開先を確認できていません。各地の公文書館・図書館に残っている可能性があります。", "full": "公開先未確認"}, {"name": "東京", "cls": "c1", "sub": "取調帳類", "desc": "神社取調書上帳調印に関する明治3年の書状がNDLサーチに掲載（デジタルコンテンツなし）。 所蔵・関係先：小川家文書ほか。", "full": "目録のみ・画像なし", "read": [["目録を見る（NDLサーチ・外部）", "https://ndlsearch.ndl.go.jp/books/R100000094-I22160"]]}, {"name": "神奈川", "cls": "c2", "sub": "取調帳類", "desc": "歴史資料所在目録に神社取調書上帳（明治3年）の所在が掲載。 所蔵・関係先：神奈川県立公文書館。", "full": "所在目録公開（PDF）", "read": [["所在目録を見る（神奈川県・外部）", "https://archives.pref.kanagawa.jp/2024/09/30/rekishishiryoushozaimokuroku3-6.pdf"]]}, {"name": "新潟", "cls": "c3", "sub": "取調帳類", "desc": "越後国魚沼郡牛ヶ嶋村神社取調書上帳（明治4年）がFamilySearchカタログにデジタル原本として掲載。 所蔵・関係先：新潟県立文書館（原本）。", "full": "カタログ公開（FamilySearch）", "read": [["カタログを見る（FamilySearch・外部）", "https://www.familysearch.org/search/catalog/2015636"]]}, {"name": "富山", "cls": "c4", "sub": "取調帳類", "desc": "この地域の大小神社取調帳・神社明細帳類について、ネットで画像・目録の公開先を確認できていません。各地の公文書館・図書館に残っている可能性があります。", "full": "公開先未確認"}, {"name": "石川", "cls": "c5", "sub": "取調帳類", "desc": "この地域の大小神社取調帳・神社明細帳類について、ネットで画像・目録の公開先を確認できていません。各地の公文書館・図書館に残っている可能性があります。", "full": "公開先未確認"}, {"name": "福井", "cls": "c6", "sub": "取調帳類", "desc": "この地域の大小神社取調帳・神社明細帳類について、ネットで画像・目録の公開先を確認できていません。各地の公文書館・図書館に残っている可能性があります。", "full": "公開先未確認"}, {"name": "山梨", "cls": "c1", "sub": "取調帳類", "desc": "この地域の大小神社取調帳・神社明細帳類について、ネットで画像・目録の公開先を確認できていません。各地の公文書館・図書館に残っている可能性があります。", "full": "公開先未確認"}, {"name": "長野", "cls": "c2", "sub": "取調帳類", "desc": "宮社取調書上帳並御觸御雛形等之書類（明治3年）が信州デジタルコモンズで公開。社名・祭神・社地等の報告様式を含む。 所蔵・関係先：県立長野図書館。", "full": "画像・目録公開（信州デジタルコモンズ）", "read": [["資料を見る（信州デジタルコモンズ・外部）", "https://shinshu-dcommons.pref.nagano.lg.jp/library/02OD5020310000"]]}, {"name": "岐阜", "cls": "c3", "sub": "取調帳類", "desc": "この地域の大小神社取調帳・神社明細帳類について、ネットで画像・目録の公開先を確認できていません。各地の公文書館・図書館に残っている可能性があります。", "full": "公開先未確認"}, {"name": "静岡", "cls": "c4", "sub": "取調帳類", "desc": "この地域の大小神社取調帳・神社明細帳類について、ネットで画像・目録の公開先を確認できていません。各地の公文書館・図書館に残っている可能性があります。", "full": "公開先未確認"}, {"name": "愛知", "cls": "c5", "sub": "取調帳類", "desc": "この地域の大小神社取調帳・神社明細帳類について、ネットで画像・目録の公開先を確認できていません。各地の公文書館・図書館に残っている可能性があります。", "full": "公開先未確認"}, {"name": "三重", "cls": "c6", "sub": "取調帳類", "desc": "この地域の大小神社取調帳・神社明細帳類について、ネットで画像・目録の公開先を確認できていません。各地の公文書館・図書館に残っている可能性があります。", "full": "公開先未確認"}, {"name": "滋賀", "cls": "c1", "sub": "取調帳類", "desc": "社寺明細帳全46冊（官幣社2・県社以下諸社15・寺院22等）がデジタルアーカイブで公開。祭神・由緒・境内坪数を記載。 所蔵・関係先：滋賀県立公文書館。", "full": "画像公開（滋賀県立公文書館）", "read": [["所蔵資料案内を見る（滋賀県立公文書館・外部）", "https://archives.pref.shiga.lg.jp/index.php/collections?view=category&id=23"]]}, {"name": "京都", "cls": "c2", "sub": "取調帳類", "desc": "この地域の大小神社取調帳・神社明細帳類について、ネットで画像・目録の公開先を確認できていません。各地の公文書館・図書館に残っている可能性があります。", "full": "公開先未確認"}, {"name": "大阪", "cls": "c3", "sub": "取調帳類", "desc": "明治元年の神社取調書上帳が富田林市史本文編に引用掲載。 所蔵・関係先：美具久留御魂神社文書ほか。", "full": "市史への引用公開（部分）", "read": [["引用箇所を見る（富田林市文化財デジタルアーカイブ・外部）", "https://adeac.jp/tondabayashi-city/texthtml/d000020/cp000002/ht000354"]]}, {"name": "兵庫", "cls": "c4", "sub": "取調帳類", "desc": "播磨国揖西郡栄村の神社取調書上帳（明治12年、祭神・由緒等）が貴重書デジタルアーカイブで公開。 所蔵・関係先：神戸大学附属図書館。", "full": "画像公開（神戸大学）", "read": [["資料を見る（神戸大学・外部）", "https://da.lib.kobe-u.ac.jp/da/sc/0100385846/"]]}, {"name": "奈良", "cls": "c5", "sub": "取調帳類", "desc": "この地域の大小神社取調帳・神社明細帳類について、ネットで画像・目録の公開先を確認できていません。各地の公文書館・図書館に残っている可能性があります。", "full": "公開先未確認"}, {"name": "和歌山", "cls": "c6", "sub": "取調帳類", "desc": "この地域の大小神社取調帳・神社明細帳類について、ネットで画像・目録の公開先を確認できていません。各地の公文書館・図書館に残っている可能性があります。", "full": "公開先未確認"}, {"name": "鳥取", "cls": "c1", "sub": "取調帳類", "desc": "この地域の大小神社取調帳・神社明細帳類について、ネットで画像・目録の公開先を確認できていません。各地の公文書館・図書館に残っている可能性があります。", "full": "公開先未確認"}, {"name": "島根", "cls": "c2", "sub": "取調帳類", "desc": "明治初年隠岐島神社調査と神社取調帳に関する研究論文が公開。 所蔵・関係先：隠岐島神社調査関係。", "full": "研究論文公開・帳簿画像未確認", "read": [["論文を見る（島根大学・外部）", "https://ir.lib.shimane-u.ac.jp/45230/files/8785"]]}, {"name": "岡山", "cls": "c3", "sub": "取調帳類", "desc": "この地域の大小神社取調帳・神社明細帳類について、ネットで画像・目録の公開先を確認できていません。各地の公文書館・図書館に残っている可能性があります。", "full": "公開先未確認"}, {"name": "広島", "cls": "c4", "sub": "取調帳類", "desc": "この地域の大小神社取調帳・神社明細帳類について、ネットで画像・目録の公開先を確認できていません。各地の公文書館・図書館に残っている可能性があります。", "full": "公開先未確認"}, {"name": "山口", "cls": "c5", "sub": "取調帳類", "desc": "旧藩別神社明細帳（明治3年提出、鎮座地・祭神・由緒の翻刻）が山口県立図書館の調べ方案内に掲載。 所蔵・関係先：山口県文書館・山口県神社庁。", "full": "翻刻書籍・ネット画像未確認", "read": [["調べ方案内を見る（山口県立図書館・外部）", "https://library.pref.yamaguchi.lg.jp/how_to_investigate/ymg_shrine_temple/"]]}, {"name": "徳島", "cls": "c6", "sub": "取調帳類", "desc": "明治12年神社明細帳の所在が阿波学会紀要の文書調査報告に掲載。 所蔵・関係先：三好市東祖谷総合支所ほか。", "full": "所在報告公開・画像未確認", "read": [["調査報告を見る（徳島県立図書館・外部）", "https://library.bunmori.tokushima.jp/digital/webkiyou/53/P143-154.pdf"]]}, {"name": "香川", "cls": "c1", "sub": "取調帳類", "desc": "この地域の大小神社取調帳・神社明細帳類について、ネットで画像・目録の公開先を確認できていません。各地の公文書館・図書館に残っている可能性があります。", "full": "公開先未確認"}, {"name": "愛媛", "cls": "c2", "sub": "取調帳類", "desc": "この地域の大小神社取調帳・神社明細帳類について、ネットで画像・目録の公開先を確認できていません。各地の公文書館・図書館に残っている可能性があります。", "full": "公開先未確認"}, {"name": "高知", "cls": "c3", "sub": "取調帳類", "desc": "この地域の大小神社取調帳・神社明細帳類について、ネットで画像・目録の公開先を確認できていません。各地の公文書館・図書館に残っている可能性があります。", "full": "公開先未確認"}, {"name": "福岡", "cls": "c4", "sub": "取調帳類", "desc": "三池藩への大小神社取調帳差出指示（明治4年）がJACARで公開。取調帳そのものではない。 所蔵・関係先：国立公文書館（太政類典）。", "full": "関連公文書公開（JACAR）", "read": [["資料を見る（JACAR・外部）", "https://www.jacar.archives.go.jp/das/meta/A15070955700"]]}, {"name": "佐賀", "cls": "c5", "sub": "取調帳類", "desc": "この地域の大小神社取調帳・神社明細帳類について、ネットで画像・目録の公開先を確認できていません。各地の公文書館・図書館に残っている可能性があります。", "full": "公開先未確認"}, {"name": "長崎", "cls": "c6", "sub": "取調帳類", "desc": "この地域の大小神社取調帳・神社明細帳類について、ネットで画像・目録の公開先を確認できていません。各地の公文書館・図書館に残っている可能性があります。", "full": "公開先未確認"}, {"name": "熊本", "cls": "c1", "sub": "取調帳類", "desc": "この地域の大小神社取調帳・神社明細帳類について、ネットで画像・目録の公開先を確認できていません。各地の公文書館・図書館に残っている可能性があります。", "full": "公開先未確認"}, {"name": "大分", "cls": "c2", "sub": "取調帳類", "desc": "この地域の大小神社取調帳・神社明細帳類について、ネットで画像・目録の公開先を確認できていません。各地の公文書館・図書館に残っている可能性があります。", "full": "公開先未確認"}, {"name": "宮崎", "cls": "c3", "sub": "取調帳類", "desc": "この地域の大小神社取調帳・神社明細帳類について、ネットで画像・目録の公開先を確認できていません。各地の公文書館・図書館に残っている可能性があります。", "full": "公開先未確認"}, {"name": "鹿児島", "cls": "c4", "sub": "取調帳類", "desc": "この地域の大小神社取調帳・神社明細帳類について、ネットで画像・目録の公開先を確認できていません。各地の公文書館・図書館に残っている可能性があります。", "full": "公開先未確認"}, {"name": "沖縄", "cls": "c5", "sub": "取調帳類", "desc": "この地域の大小神社取調帳・神社明細帳類について、ネットで画像・目録の公開先を確認できていません。各地の公文書館・図書館に残っている可能性があります。", "full": "公開先未確認"}];
 /* EPISODES_START */
 const EPS=[
- {title:"天地開闢・造化三神",cells:{kojiki:"same",shoki:"diff",kuji:"same",uetsu:"diff",hotsuma:"same",fudoki:"none"},memo:"書紀は一書に異伝。上記は三十四柱の形。風土記（五風土記＋逸文）には天地生成の叙述を確認できない。"},
- {title:"国生み・神生み",cells:{kojiki:"same",shoki:"same",kuji:"same",uetsu:"diff",hotsuma:"same",fudoki:"none"},memo:"上記は伊弉諾の巡幸として語る。風土記には国生み・島生みの叙述を確認できない。"},
- {title:"天岩戸",cells:{kojiki:"same",shoki:"same",kuji:"same",uetsu:"diff",hotsuma:"diff",fudoki:"none"},memo:"先代旧事本紀巻第二にも記紀とほぼ一致する形である。上記は天照を天皇として描く歴史化された形。秀真伝はセオリツヒメの話と絡む。風土記には天岩戸の語を確認できない。"},
- {title:"八岐大蛇退治",cells:{kojiki:"same",shoki:"same",kuji:"same",uetsu:"diff",hotsuma:"same",fudoki:"none"},memo:"先代旧事本紀巻第四にも酒・八門・尾から剣まで一致する形である。上記は大蛇が登場せず賊討伐に置き換わる。風土記には八岐・八俣の語を確認できない。"},
- {title:"大国主の国造り・国譲り",cells:{kojiki:"same",shoki:"same",kuji:"same",uetsu:"diff",hotsuma:"same",fudoki:"diff"},memo:"上記は大汝命の国土経営。風土記は国譲りの形ではなく各地の国占め・地名由来として語る。"},
- {title:"天孫降臨",cells:{kojiki:"same",shoki:"same",kuji:"same",uetsu:"diff",hotsuma:"same",fudoki:"diff"},memo:"上記は穂之饒々天皇の高千穂遷都。風土記逸文には日向・山城等の降臨伝承が断片的に残る。"},
- {title:"火の神の誕生と母の死",cells:{kojiki:"same",shoki:"diff",kuji:"same",uetsu:"diff",hotsuma:"diff",fudoki:"diff"},memo:"書紀は本文になく一書にあり。先代旧事本紀巻第一にも母の死まで含めほぼ一致する形である。上記は母が死なず黄泉国から還御する。秀真伝は身代わりに焼かれて神上がる形。風土記は美濃国逸文に火神誕生の断片のみで母の死はない。"},
- {title:"大国主と少彦名の我慢比べ",cells:{kojiki:"none",shoki:"none",kuji:"none",uetsu:"none",hotsuma:"none",fudoki:"same"},memo:"播磨国風土記・神前郡堲岡里。堲の荷を担ぐのと屎を我慢するのと、どちらが遠く行けるかの争い。他の5冊にはこの話を確認できない。"},
- {title:"ウガヤフキアエズ朝73代",cells:{kojiki:"none",shoki:"none",kuji:"none",uetsu:"same",hotsuma:"none",fudoki:"none"},memo:"上記だけの伝承。"},
+ {
+  "title": "天地開闢・造化三神",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "diff",
+   "kuji": "same",
+   "uetsu": "diff",
+   "hotsuma": "same",
+   "fudoki": "none"
+  },
+  "memo": "書紀は一書に異伝。上記は三十四柱の形。風土記には天地生成の叙述を確認できない。"
+ },
+ {
+  "title": "神世七代・天之浮橋と天沼矛",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "same",
+   "kuji": "same",
+   "uetsu": "diff",
+   "hotsuma": "diff",
+   "fudoki": "none"
+  },
+  "memo": "上記は斧鉞を授かり国々を巡幸する形で浮橋・沼矛なし。秀真伝は浮橋が契りの形。"
+ },
+ {
+  "title": "国生み・神生み",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "same",
+   "kuji": "same",
+   "uetsu": "diff",
+   "hotsuma": "same",
+   "fudoki": "none"
+  },
+  "memo": "上記は伊弉諾の巡幸として語る。風土記には国生み・島生みの叙述を確認できない。"
+ },
+ {
+  "title": "蛭子・淡島（最初の子）",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "diff",
+   "kuji": "same",
+   "uetsu": "diff",
+   "hotsuma": "diff",
+   "fudoki": "none"
+  },
+  "memo": "書紀本文の蛭児は日神・月神の次。上記・秀真伝は蛭子の扱いが異なる。"
+ },
+ {
+  "title": "火の神の誕生と母の死",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "diff",
+   "kuji": "same",
+   "uetsu": "diff",
+   "hotsuma": "diff",
+   "fudoki": "diff"
+  },
+  "memo": "書紀は一書にあり。上記は母が死なず還御。秀真伝は身代わりに焼かれる形。風土記は火神誕生の断片のみ。"
+ },
+ {
+  "title": "黄泉国訪問と千引岩",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "same",
+   "kuji": "same",
+   "uetsu": "diff",
+   "hotsuma": "diff",
+   "fudoki": "none"
+  },
+  "memo": "書紀は一書に千引岩。上記は迎えて還御し決別なし。秀真伝は千引岩の封印なし。"
+ },
+ {
+  "title": "禊と三貴子誕生",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "diff",
+   "kuji": "same",
+   "uetsu": "diff",
+   "hotsuma": "diff",
+   "fudoki": "none"
+  },
+  "memo": "書紀本文は出産の形で禊は一書。上記は天照・速進男の二神、秀真伝は夫婦の子として生まれる。"
+ },
+ {
+  "title": "食物神殺害",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "diff",
+   "kuji": "diff",
+   "uetsu": "unknown",
+   "hotsuma": "none",
+   "fudoki": "none"
+  },
+  "memo": "古事記は須佐之男が大宜都比売を、書紀一書・先代旧事本紀は月読が保食神を殺す形。上記は殺害の有無未確認。"
+ },
+ {
+  "title": "天照と須佐之男の誓約",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "same",
+   "kuji": "diff",
+   "uetsu": "unknown",
+   "hotsuma": "diff",
+   "fudoki": "none"
+  },
+  "memo": "先代旧事本紀は玉から六男神と数が違う。秀真伝は剣・玉から生む形なし。上記は未確認。"
+ },
+ {
+  "title": "須佐之男の暴虐と追放",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "same",
+   "kuji": "same",
+   "uetsu": "diff",
+   "hotsuma": "diff",
+   "fudoki": "none"
+  },
+  "memo": "上記は処罰・悔悟して元帥に任命される形。秀真伝は岩戸隠れなし。"
+ },
+ {
+  "title": "天岩戸",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "same",
+   "kuji": "same",
+   "uetsu": "diff",
+   "hotsuma": "diff",
+   "fudoki": "none"
+  },
+  "memo": "上記は天照を天皇として描く歴史化された形。秀真伝はセオリツヒメの話と絡む。風土記には語を確認できない。"
+ },
+ {
+  "title": "八岐大蛇退治",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "same",
+   "kuji": "same",
+   "uetsu": "diff",
+   "hotsuma": "same",
+   "fudoki": "none"
+  },
+  "memo": "上記は大蛇が登場せず賊討伐に置き換わる。風土記には八岐・八俣の語を確認できない。"
+ },
+ {
+  "title": "櫛名田比売との結婚・須賀宮",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "diff",
+   "kuji": "diff",
+   "uetsu": "diff",
+   "hotsuma": "diff",
+   "fudoki": "none"
+  },
+  "memo": "書紀・先代旧事本紀は大己貴誕生が直結する形。上記は清の新宮、秀真伝は筋が異なる。"
+ },
+ {
+  "title": "因幡の白兎",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "none",
+   "kuji": "same",
+   "uetsu": "diff",
+   "hotsuma": "none",
+   "fudoki": "diff"
+  },
+  "memo": "書紀にはなし。因幡国風土記逸文に白兎が鰐を欺く形で残る。上記は簡略化された形。"
+ },
+ {
+  "title": "根の堅洲国での試練",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "none",
+   "kuji": "same",
+   "uetsu": "diff",
+   "hotsuma": "none",
+   "fudoki": "none"
+  },
+  "memo": "書紀にはなし。上記は試練の末に正式に婚礼し宝を授与される形。"
+ },
+ {
+  "title": "大国主と少彦名の我慢比べ",
+  "cells": {
+   "kojiki": "none",
+   "shoki": "none",
+   "kuji": "none",
+   "uetsu": "none",
+   "hotsuma": "none",
+   "fudoki": "same"
+  },
+  "memo": "播磨国風土記・神前郡堲岡里。他の5冊にはこの話を確認できない。"
+ },
+ {
+  "title": "少彦名との国造り",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "same",
+   "kuji": "same",
+   "uetsu": "diff",
+   "hotsuma": "diff",
+   "fudoki": "diff"
+  },
+  "memo": "上記は外国へ渡航、秀真伝は淡島で神上がる形。風土記は巡行・温泉等の断片のみ。"
+ },
+ {
+  "title": "大国主の国造り・国譲り",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "same",
+   "kuji": "same",
+   "uetsu": "diff",
+   "hotsuma": "same",
+   "fudoki": "diff"
+  },
+  "memo": "上記は大汝命の国土経営。風土記は各地の国占め・地名由来として語る。"
+ },
+ {
+  "title": "天稚彦",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "same",
+   "kuji": "same",
+   "uetsu": "unknown",
+   "hotsuma": "diff",
+   "fudoki": "diff"
+  },
+  "memo": "書紀は一書。秀真伝は美濃で仮殯という別形。風土記は天探女の地名由来のみ。上記は未確認。"
+ },
+ {
+  "title": "葦原中国平定（使者の派遣）",
+  "cells": {
+   "kojiki": "diff",
+   "shoki": "same",
+   "kuji": "same",
+   "uetsu": "diff",
+   "hotsuma": "diff",
+   "fudoki": "none"
+  },
+  "memo": "古事記は建御雷と天鳥船神で経津主なし。上記・秀真伝は動機・中心が異なる。"
+ },
+ {
+  "title": "建御名方との力比べ",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "none",
+   "kuji": "same",
+   "uetsu": "unknown",
+   "hotsuma": "diff",
+   "fudoki": "none"
+  },
+  "memo": "書紀には建御名方が登場しない。秀真伝は手が氷・剣になる場面なし。上記は未確認。"
+ },
+ {
+  "title": "事代主の国譲り承諾",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "same",
+   "kuji": "same",
+   "uetsu": "diff",
+   "hotsuma": "diff",
+   "fudoki": "none"
+  },
+  "memo": "上記は投身の形。秀真伝は隠れず父と一緒に国を去ると答える。"
+ },
+ {
+  "title": "天孫降臨",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "same",
+   "kuji": "same",
+   "uetsu": "diff",
+   "hotsuma": "same",
+   "fudoki": "diff"
+  },
+  "memo": "上記は穂之饒々天皇の高千穂遷都。風土記逸文には降臨伝承が断片的に残る。"
+ },
+ {
+  "title": "猿田彦と天鈿女",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "same",
+   "kuji": "same",
+   "uetsu": "diff",
+   "hotsuma": "diff",
+   "fudoki": "diff"
+  },
+  "memo": "書紀は一書。上記は炭焼き発明が中心、秀真伝は鵜川で待ち受ける形。風土記は伊賀の猿田彦伝承。"
+ },
+ {
+  "title": "木花開耶姫と磐長姫",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "same",
+   "kuji": "same",
+   "uetsu": "diff",
+   "hotsuma": "diff",
+   "fudoki": "none"
+  },
+  "memo": "上記は返却話なし。秀真伝は磐長姫を確認できない。風土記は神名のみ。"
+ },
+ {
+  "title": "海幸山幸",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "same",
+   "kuji": "same",
+   "uetsu": "diff",
+   "hotsuma": "diff",
+   "fudoki": "none"
+  },
+  "memo": "上記は皇位の譲り合いが前提。秀真伝は兄弟の順序と釣針探しが異なる。"
+ },
+ {
+  "title": "綿津見の宮訪問（海神宮）",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "same",
+   "kuji": "same",
+   "uetsu": "diff",
+   "hotsuma": "diff",
+   "fudoki": "none"
+  },
+  "memo": "上記は豊玉姫の立后・出産が中心。秀真伝は鹿児島宮で海底の宮ではない。"
+ },
+ {
+  "title": "ウガヤフキアエズ朝73代",
+  "cells": {
+   "kojiki": "none",
+   "shoki": "none",
+   "kuji": "none",
+   "uetsu": "same",
+   "hotsuma": "none",
+   "fudoki": "none"
+  },
+  "memo": "上記だけの伝承。"
+ },
+ {
+  "title": "神武東征",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "same",
+   "kuji": "same",
+   "uetsu": "diff",
+   "hotsuma": "diff",
+   "fudoki": "diff"
+  },
+  "memo": "上記は飢饉救恤の巡撫が発端、秀真伝は世嗣紀盗写事件が発端。風土記は随行・先導の断片。"
+ },
+ {
+  "title": "三輪山伝説",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "diff",
+   "kuji": "unknown",
+   "uetsu": "none",
+   "hotsuma": "unknown",
+   "fudoki": "none"
+  },
+  "memo": "古事記は活玉依毘売、書紀は百襲姫が大物主の妻となる形。先代旧事本紀・秀真伝は未確認。上記は神武までで範囲外。"
+ },
+ {
+  "title": "崇神天皇と疫病・大物主祭祀",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "same",
+   "kuji": "unknown",
+   "uetsu": "none",
+   "hotsuma": "diff",
+   "fudoki": "none"
+  },
+  "memo": "秀真伝は独自の形で収録。先代旧事本紀は疫病記事の有無未確認。"
+ },
+ {
+  "title": "日本武尊の東征と草薙剣",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "same",
+   "kuji": "same",
+   "uetsu": "none",
+   "hotsuma": "diff",
+   "fudoki": "diff"
+  },
+  "memo": "秀真伝は独自叙述。風土記は地方伝承断片で草薙の語なし。上記は範囲外。"
+ },
+ {
+  "title": "神功皇后の三韓征伐",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "same",
+   "kuji": "same",
+   "uetsu": "none",
+   "hotsuma": "none",
+   "fudoki": "diff"
+  },
+  "memo": "風土記は播磨・肥前の神功伝承断片。秀真伝は景行朝までで届かない。"
+ },
+ {
+  "title": "応神天皇の誕生（胎中天皇）",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "same",
+   "kuji": "same",
+   "uetsu": "none",
+   "hotsuma": "none",
+   "fudoki": "none"
+  },
+  "memo": "風土記は応神の名のみで誕生譚なし。"
+ },
+ {
+  "title": "雄略天皇と一言主",
+  "cells": {
+   "kojiki": "same",
+   "shoki": "diff",
+   "kuji": "none",
+   "uetsu": "none",
+   "hotsuma": "none",
+   "fudoki": "none"
+  },
+  "memo": "書紀は一事主神と対等に近い形で献上なし。先代旧事本紀は系譜のみ。"
+ },
+ {
+  "title": "仏教伝来（欽明朝）",
+  "cells": {
+   "kojiki": "none",
+   "shoki": "same",
+   "kuji": "unknown",
+   "uetsu": "none",
+   "hotsuma": "none",
+   "fudoki": "none"
+  },
+  "memo": "古事記は推古まで収めるが仏教伝来の記事なし。先代旧事本紀は伝来記事の有無未確認。"
+ },
+ {
+  "title": "物部守屋の滅亡",
+  "cells": {
+   "kojiki": "none",
+   "shoki": "same",
+   "kuji": "none",
+   "uetsu": "none",
+   "hotsuma": "none",
+   "fudoki": "none"
+  },
+  "memo": "古事記は系譜のみ。先代旧事本紀に排仏運動の様子は記されていない。"
+ },
+ {
+  "title": "推古朝・聖徳太子の摂政",
+  "cells": {
+   "kojiki": "none",
+   "shoki": "same",
+   "kuji": "same",
+   "uetsu": "none",
+   "hotsuma": "none",
+   "fudoki": "none"
+  },
+  "memo": "古事記は推古が末尾だが系譜のみで摂政記事なし。"
+ },
+ {
+  "title": "壬申の乱",
+  "cells": {
+   "kojiki": "none",
+   "shoki": "same",
+   "kuji": "none",
+   "uetsu": "none",
+   "hotsuma": "none",
+   "fudoki": "none"
+  },
+  "memo": "日本書紀だけが収録範囲に含む。"
+ }
 ];
 /* EPISODES_END */
 const LABEL={same:"あり・一致",diff:"あり・異なる",none:"なし",unknown:"未確認"};
@@ -202,7 +661,7 @@ shelf("spines3","bookdetail3",BOOKS3);
   document.getElementById("book-fudoki").scrollIntoView();
  }
 })();
-function pct(ep){const s=BOOKS.filter(b=>ep.cells[b.id]==="same").length;return Math.round(s/BOOKS.length*100);}
+const DENOM=BOOKS.length+BOOKS2.length;function pct(ep){const s=BOOKS.filter(b=>ep.cells[b.id]==="same").length;return Math.round(s/DENOM*100);}
 let minPct=0,onlyDiff=false;
 function render(){
  const list=EPS.map(ep=>({...ep,p:pct(ep)})).sort((a,b)=>b.p-a.p)
@@ -211,7 +670,7 @@ function render(){
  document.getElementById("episodes").innerHTML=list.map(ep=>
   '<article class="ep"><div class="ep-head"><h3>'+ep.title+'</h3><span class="pct">'+ep.p+'%</span></div>'+
   '<div class="bar"><i style="width:'+ep.p+'%"></i></div>'+
-  '<div class="cells">'+BOOKS.map(b=>'<span class="cell '+ep.cells[b.id]+'">'+b.name+"："+LABEL[ep.cells[b.id]]+"</span>").join("")+"</div>"+
+  '<div class="cells">'+BOOKS.map(b=>'<span class="cell '+ep.cells[b.id]+'">'+b.name+"："+LABEL[ep.cells[b.id]]+"</span>").join("")+'<span class="cell unknown">後世地誌31点：未確認31</span></div>'+
   '<p class="note">'+ep.memo+"</p></article>").join("")||'<p class="note">条件に合うエピソードはありません。</p>';
 }
 document.querySelectorAll("#filters button").forEach(btn=>{
