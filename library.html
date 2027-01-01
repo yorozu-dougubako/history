@@ -166,11 +166,12 @@ const EPS=[
 const LABEL={same:"あり・一致",diff:"あり・異なる",none:"なし",unknown:"未確認"};
 function shelf(spinesId,detailId,books){
  const spines=document.getElementById(spinesId),detail=document.getElementById(detailId);
- function show(b){
+ function show(b,scroll){
   let links="";
   if(b.hosted==="itsubun")links+='<button type="button" data-hosted="itsubun">古風土記逸文の本文をここで読む（CC0）</button>';
   if(b.read)links+=b.read.map(r=>'<a href="'+r[1]+'" target="_blank" rel="noopener">'+r[0]+"</a>").join("");
   detail.innerHTML="<h3>"+b.name+' <span class="tag">'+b.sub+'</span><span class="tag">'+b.full+"</span></h3><p>"+b.desc+"</p>"+(links?'<div class="readlinks">'+links+"</div>":"")+'<div class="reader" hidden></div>';
+  if(scroll)detail.scrollIntoView({behavior:"smooth",block:"start"});
   const btn=detail.querySelector("[data-hosted]");
   if(btn)btn.onclick=async()=>{
    const box=detail.querySelector(".reader");
@@ -182,7 +183,7 @@ function shelf(spinesId,detailId,books){
     }catch(e){box.innerHTML="<p class=\"note\">本文を読み込めませんでした。</p>";}}
   };
  }
- books.forEach(b=>{const el=document.createElement("button");el.className="book "+b.cls+(books.length>12?" small":"");el.innerHTML=b.name+"<small>"+b.sub+"</small>";el.onclick=()=>show(b);spines.appendChild(el);});
+ books.forEach(b=>{const el=document.createElement("button");el.className="book "+b.cls+(books.length>12?" small":"");el.innerHTML=b.name+"<small>"+b.sub+"</small>";el.onclick=()=>show(b,true);spines.appendChild(el);});
  show(books[0]);return show;
 }
 const showBook=shelf("spines","bookdetail",BOOKS);
