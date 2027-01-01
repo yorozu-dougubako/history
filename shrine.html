@@ -297,7 +297,7 @@ document.documentElement.setAttribute("data-theme","dark");
 <nav aria-label="関連ツール" style="max-width:960px;margin:28px auto;padding:16px 20px;border:1px solid rgba(128,128,128,.45);border-radius:12px;line-height:1.6;">
   <h2 style="font-size:1.05rem;margin:0 0 8px;">関連ツール</h2>
   <ul style="margin:0;padding-left:1.2em;">
-    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.com/history/library.html" style="color:inherit;">出典の図書館</a> <span style="opacity:.65;font-size:.88em;">（歴史）</span></li>
+    <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.com/history/library.html" style="color:inherit;">神名録出典書庫</a> <span style="opacity:.65;font-size:.88em;">（歴史）</span></li>
     <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.com/history/guide-kami.html" style="color:inherit;">神々の系図の歩き方</a> <span style="opacity:.65;font-size:.88em;">（歴史）</span></li>
     <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.com/history/genealogy.html" style="color:inherit;">家系図</a> <span style="opacity:.65;font-size:.88em;">（歴史）</span></li>
     <li style="margin:.35em 0;"><a href="https://yorozu-dougubako.com/history/rulers.html" style="color:inherit;">世界の歴代の統治者</a> <span style="opacity:.65;font-size:.88em;">（歴史）</span></li>
@@ -1634,7 +1634,7 @@ function relLinks(names){if(!names||!names.length)return "—"; const seen=new S
 function fudokiChipsHTML(kami,p){
  const list=(window.SHRINE_KAMI_FUDOKI||{})[kami];if(!list||!list.length)return "";
  if(p&&MODES.some(m=>((p.modes||{})[m]||[]).length))return "";
- return '<h3>風土記に登場</h3><div class="fudoki-chips">'+list.map(n=>'<a class="fudoki-chip" href="library.html?book=fudoki&from='+encodeURIComponent(n)+'">'+esc(n)+'に登場</a>').join("")+'</div><p class="src">メインの書物には出典記述を確認できていません。チップを押すと出典の図書館の風土記の棚へ飛びます。</p>';
+ return '<h3>風土記に登場</h3><div class="fudoki-chips">'+list.map(n=>'<a class="fudoki-chip" href="library.html?book=fudoki&from='+encodeURIComponent(n)+'">'+esc(n)+'に登場</a>').join("")+'</div><p class="src">メインの書物には出典記述を確認できていません。チップを押すと神名録出典書庫の風土記の棚へ飛びます。</p>';
 }
 function renderProfile(kami){
 const canon=canonKami(kami);if(canon!==kami&&PROFILES[canon])kami=canon;
