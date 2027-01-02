@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>あなたに合う神社診断｜願い事とエリアから実在の神社を推薦｜歴史系ツール集</title>
+<meta name="description" content="願い事・エリア・人出の好みに答えると、神社神名録の実データ129社からあなたに合う神社を推薦。祭神・ご利益はデータにある分だけ表示し、神社神名録へリンクします。">
+<meta name="keywords" content="神社診断,パワースポット,ご利益,縁結び,厄除け,神社神名録">
+<link rel="canonical" href="https://yorozu-dougubako.com/history/shrine-shindan.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="歴史系ツール集">
+<meta property="og:title" content="あなたに合う神社診断｜願い事とエリアから実在の神社を推薦｜歴史系ツール集">
+<meta property="og:description" content="願い事・エリア・人出の好みに答えると、神社神名録の実データ129社からあなたに合う神社を推薦。祭神・ご利益はデータにある分だけ表示し、神社神名録へリンクします。">
+<meta property="og:url" content="https://yorozu-dougubako.com/history/shrine-shindan.html">
+<meta property="og:image" content="https://yorozu-dougubako.com/history/ogp-shrine.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://yorozu-dougubako.com/history/ogp-shrine.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "あなたに合う神社診断", "url": "https://yorozu-dougubako.com/history/shrine-shindan.html", "description": "願い事・エリア・人出の好みに答えると、神社神名録の実データ129社からあなたに合う神社を推薦。祭神・ご利益はデータにある分だけ表示し、神社神名録へリンクします。", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ja", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "診断の候補はどの神社ですか？", "acceptedAnswer": {"@type": "Answer", "text": "神社神名録の実データから抽出した、初詣の参拝者数が公表されている全国129社です。祭神・ご利益はデータにある分だけを表示し、推測では補っていません。"}}]}</script>
+<style>
+:root{--navy:#12283f;--navy2:#0b1a2c;--amber:#f2a007;--amber-d:#c77f02;--bg:#f4f2ec;--card:#fff;--ink:#1d2733;--mut:#68707c;--line:#ddd6c8;--red:#b03a2e;--soft:#fdf6e0;--sun:#b03a2e;--sat:#2b5ea7}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.65}
+header{background:linear-gradient(135deg,var(--navy2),var(--navy));color:#fff;padding:22px 16px 18px;border-bottom:4px solid var(--amber)}
+header .wrap{max-width:980px;margin:0 auto}header h1{margin:0;font-size:24px;letter-spacing:.04em}
+header h1 .accent{color:var(--amber)}header p{margin:6px 0 0;font-size:13px;color:#cfd9e4}
+.wrap{max-width:980px;margin:0 auto;padding:0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0;box-shadow:0 1px 3px rgba(18,40,63,.06)}
+.card h2{margin:0 0 10px;font-size:17px;color:var(--navy);border-left:5px solid var(--amber);padding-left:9px}
+.note{font-size:12.5px;color:var(--mut)}a{color:#1d4e89}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+input,select{font-size:16px;padding:9px 10px;border:1px solid #b9b2a2;border-radius:7px;background:#fff;color:var(--ink);max-width:100%}
+button{background:var(--navy);color:#fff;border:0;border-radius:7px;padding:10px 20px;font-size:15px;cursor:pointer;min-height:44px}
+button:hover{background:var(--amber-d)}
+.result{font-size:20px;font-weight:800;color:var(--navy);margin:12px 0 4px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--soft);color:var(--navy)}
+tr.hl td{background:var(--soft);font-weight:700}
+.scroll{overflow-x:auto}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.links a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 13px;text-decoration:none;font-size:13.5px}
+.links a:hover{border-color:var(--amber);background:var(--soft)}
+.ben{display:inline-block;background:var(--soft);border:1px solid #ecd9a0;border-radius:999px;padding:1px 9px;font-size:12px;margin:1px 2px 1px 0}
+.shrine{border:1px solid var(--line);border-radius:9px;padding:12px 14px;margin:10px 0;background:#fff}
+.shrine h3{margin:0 0 4px;font-size:16.5px;color:var(--navy)}
+.choice{display:block;width:100%;text-align:left;background:#fff;color:var(--ink);border:1.5px solid var(--line);margin:7px 0;padding:12px 14px;font-size:15px}
+.choice:hover{border-color:var(--amber);background:var(--soft)}
+footer{max-width:980px;margin:26px auto 0;padding:18px 16px 30px;border-top:1px solid var(--line);color:var(--mut);font-size:12.5px;text-align:center}
+.cal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.cal-title{font-size:20px;font-weight:800;color:var(--navy)}
+table.cal{table-layout:fixed}table.cal th{text-align:center;font-size:12.5px;color:var(--mut);background:#fff;border:0}
+table.cal td{height:60px;background:#fff;padding:5px 6px}
+table.cal td.empty{background:#faf8f2}td .dnum{font-size:14px;font-weight:700}
+td.sun .dnum{color:var(--sun)}td.sat .dnum{color:var(--sat)}
+td .rk{font-size:12.5px;color:var(--mut)}td.taian{background:var(--soft)}td.taian .rk{color:var(--amber-d);font-weight:800;font-size:13.5px}
+td.today{outline:3px solid var(--navy);outline-offset:-3px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>あなたに合う<span class="accent">神社診断</span></h1><p>願い事とエリアから、実データ129社の中からおすすめの神社を。</p></div></header>
+<div class="wrap">
+
+<div class="card"><h2>質問に答えて、あなたに合う神社を探す</h2>
+<p>候補は、神社神名録の実データから抽出した全国129社（初詣の参拝者数が公表されている神社）です。祭神・ご利益はデータにある分だけを表示し、推測では補いません。結果は娯楽としてお楽しみください。</p>
+<div id="quiz"></div>
+<div id="result" aria-live="polite"></div>
+</div>
+<script>
+"use strict";
+var SHRINES=[{"name": "明治神宮", "pref": "東京都", "city": "渋谷区", "basis": "明治天皇・昭憲皇太后", "bens": ["開運", "家内安全"], "num": "約319万人（2009年・正月三が日）"}, {"name": "伏見稲荷大社", "pref": "京都府", "city": "京都市", "basis": "宇迦之御魂大神（お稲荷さま総本宮）", "bens": ["商売繁盛", "五穀豊穣", "金運"], "num": "約277万人（2009年・正月三が日）"}, {"name": "鶴岡八幡宮", "pref": "神奈川県", "city": "鎌倉市", "basis": "応神天皇・神功皇后・比売神", "bens": ["勝運", "厄除け", "安産"], "num": "約251万人（2009年・正月三が日）"}, {"name": "住吉大社", "pref": "大阪府", "city": "大阪市", "basis": "住吉三神・神功皇后", "bens": ["交通安全", "厄除け", "安産"], "num": "約235万人（2009年・正月三が日）"}, {"name": "熱田神宮", "pref": "愛知県", "city": "名古屋市熱田区", "basis": "熱田大神（草薙神剣）", "bens": ["勝運", "厄除け"], "num": "約235万人（2009年・正月三が日）"}, {"name": "武蔵一宮氷川神社", "pref": "埼玉県", "city": "さいたま市大宮区", "basis": "須佐之男命・稲田姫命・大己貴命", "bens": ["縁結び", "家内安全"], "num": "約205万人（2009年・正月三が日、大宮氷川神社として発表）"}, {"name": "太宰府天満宮", "pref": "福岡県", "city": "太宰府市", "basis": "菅原道真公", "bens": ["学業成就", "合格祈願"], "num": "約204万人（2009年・正月三が日）"}, {"name": "生田神社", "pref": "兵庫県", "city": "神戸市", "basis": "稚日女尊", "bens": ["縁結び", "安産"], "num": "約155万人（2009年・正月三が日）"}, {"name": "宮地嶽神社", "pref": "福岡県", "city": "福津市", "basis": "神功皇后", "bens": ["商売繁盛", "開運"], "num": "約108万人（2009年・正月三が日）"}, {"name": "八坂神社", "pref": "京都府", "city": "京都市", "basis": "須佐之男命・櫛稲田姫命", "bens": ["厄除け", "疫病退散", "縁結び"], "num": "約105万人（2009年・正月三が日）"}, {"name": "湊川神社", "pref": "兵庫県", "city": "神戸市兵庫区", "basis": "楠木正成公", "bens": ["学業成就", "勝運"], "num": "約90万人（2009年・正月三が日）"}, {"name": "春日大社", "pref": "奈良県", "city": "奈良市", "basis": "春日四柱", "bens": ["縁結び", "勝運"], "num": "約82万人（2009年・正月三が日）"}, {"name": "笠間稲荷神社", "pref": "茨城県", "city": "", "basis": "宇迦之御魂神（日本三大稲荷）", "bens": ["商売繁盛", "五穀豊穣"], "num": "約81万人（2009年・正月三が日）"}, {"name": "北海道神宮", "pref": "北海道", "city": "札幌市中央区", "basis": "大国魂神・大那牟遅神・少彦名神・明治天皇", "bens": ["開運", "家内安全"], "num": "約79万人（2009年・正月三が日）"}, {"name": "橿原神宮", "pref": "奈良県", "city": "橿原市", "basis": "神武天皇", "bens": ["開運", "家内安全"], "num": "約76万人（2009年・正月三が日）"}, {"name": "長田神社", "pref": "兵庫県", "city": "神戸市須磨区", "basis": "事代主神（長田さん）", "bens": ["病気平癒", "厄除け"], "num": "約69万人（2009年・正月三が日）"}, {"name": "伊奈波神社", "pref": "岐阜県", "city": "", "basis": "五十瓊敷入彦命", "bens": ["家内安全", "商売繁盛"], "num": "約68万人（2009年・正月三が日）"}, {"name": "鹿島神宮", "pref": "茨城県", "city": "鹿嶋市", "basis": "武甕槌大神", "bens": ["勝運", "武道上達"], "num": "約67万人（2009年・正月三が日）"}, {"name": "宗像大社", "pref": "福岡県", "city": "宗像市", "basis": "宗像三女神", "bens": ["交通安全", "海上安全"], "num": "約67万人（2009年・正月三が日）"}, {"name": "祐徳稲荷神社", "pref": "佐賀県", "city": "", "basis": "倉稲魂大神（日本三大稲荷）", "bens": ["商売繁盛", "金運"], "num": "約65万人（2009年・正月三が日）"}, {"name": "千葉神社", "pref": "千葉県", "city": "千葉市", "basis": "北辰妙見尊星王", "bens": ["厄除け", "開運"], "num": "約63万人（2009年・正月三が日）"}, {"name": "三嶋大社", "pref": "静岡県", "city": "三島市", "basis": "大山祇命・事代主神", "bens": ["商売繁盛", "家内安全"], "num": "約62万人（2009年・正月三が日）"}, {"name": "広島護国神社", "pref": "広島県", "city": "広島市中区", "basis": "英霊を祀る社（ご利益の欄は設けていません）", "bens": [], "num": "約60万人（2009年・正月三が日）"}, {"name": "出雲大社", "pref": "島根県", "city": "出雲市", "basis": "大国主大神", "bens": ["縁結び", "家内安全"], "num": "約54万9千人（2026年・正月三が日）"}, {"name": "大阪天満宮", "pref": "大阪府", "city": "大阪市浪速区", "basis": "菅原道真公", "bens": ["学業成就", "合格祈願"], "num": "約53万人（2009年・正月三が日）"}, {"name": "筥崎宮", "pref": "福岡県", "city": "福岡市", "basis": "応神天皇・神功皇后・玉依姫命（敵国降伏）", "bens": ["勝運", "厄除け"], "num": "約53万人（2009年・正月三が日）"}, {"name": "静岡浅間神社", "pref": "静岡県", "city": "静岡市", "basis": "木花之佐久夜毘売命", "bens": ["安産", "縁結び"], "num": "約52万人（2009年・正月三が日）"}, {"name": "香取神宮", "pref": "千葉県", "city": "香取市", "basis": "経津主大神", "bens": ["勝運", "厄除け"], "num": "例年約50万人（正月三が日）"}, {"name": "大鳥神社", "pref": "大阪府", "city": "堺市西区", "basis": "日本武尊", "bens": ["開運", "勝運"], "num": "約50万人（2009年・正月三が日）"}, {"name": "大國魂神社", "pref": "東京都", "city": "国分寺市", "basis": "大國魂大神", "bens": ["縁結び", "厄除け"], "num": "例年初詣約50万人"}, {"name": "鷲尾愛宕神社", "pref": "福岡県", "city": "福岡市西区", "basis": "火産霊神（愛宕さま）", "bens": ["火防", "厄除け"], "num": "例年初詣約50万人"}, {"name": "大鳥大社", "pref": "大阪府", "city": "大阪市", "basis": "日本武尊", "bens": ["開運", "勝運"], "num": "約50万人（2009年・正月三が日）"}, {"name": "金刀比羅宮", "pref": "香川県", "city": "琴平町", "basis": "大物主神・崇徳天皇（こんぴらさん）", "bens": ["海上安全", "商売繁盛", "五穀豊穣"], "num": "約50万人見込み（2026年・正月三が日）"}, {"name": "大神神社", "pref": "奈良県", "city": "桜井市", "basis": "大物主大神", "bens": ["病気平癒", "縁結び"], "num": "約48万人（2009年・正月三が日）"}, {"name": "北野天満宮", "pref": "京都府", "city": "京都市", "basis": "菅原道真公", "bens": ["学業成就", "合格祈願"], "num": "約47万人（2009年・正月三が日）"}, {"name": "多賀大社", "pref": "滋賀県", "city": "犬上郡多賀町", "basis": "伊邪那岐大神・伊邪那美大神", "bens": ["健康長寿", "縁結び"], "num": "約46万人（2009年・正月三が日）"}, {"name": "鹽竈神社", "pref": "宮城県", "city": "塩竈市", "basis": "塩土老翁神・武甕槌神・経津主神", "bens": ["交通安全", "安産"], "num": "約45万人（2009年・正月三が日）"}, {"name": "竹駒神社", "pref": "宮城県", "city": "", "basis": "倉稲魂神（お稲荷さま）", "bens": ["商売繁盛", "五穀豊穣"], "num": "約45万人（2009年・正月三が日）"}, {"name": "西宮神社", "pref": "兵庫県", "city": "西宮市", "basis": "えびすさま総本社", "bens": ["商売繁盛", "金運"], "num": "約44万人（2009年・正月三が日）"}, {"name": "防府天満宮", "pref": "山口県", "city": "防府市", "basis": "菅原道真公", "bens": ["学業成就", "合格祈願"], "num": "約43万人（2009年・正月三が日）"}, {"name": "伊勢神宮（内宮・外宮）", "pref": "三重県", "city": "伊勢市", "basis": "天照大御神・豊受大御神", "bens": ["開運", "家内安全"], "num": "426,544人（2026年・正月三が日、内宮と外宮の合計）"}, {"name": "鷲宮神社", "pref": "埼玉県", "city": "久喜市", "basis": "天穂日命・武夷鳥命（お酉さま）", "bens": ["商売繁盛", "開運"], "num": "約42万人（2009年・正月三が日）"}, {"name": "加藤神社", "pref": "熊本県", "city": "熊本市", "basis": "加藤清正公", "bens": ["勝運", "厄除け"], "num": "約42万人（2009年・正月三が日）"}, {"name": "平安神宮", "pref": "京都府", "city": "京都市", "basis": "桓武天皇・孝明天皇", "bens": ["開運", "厄除け"], "num": "約40万人（2009年・正月三が日）"}, {"name": "多度大社", "pref": "三重県", "city": "", "basis": "天津彦根命（上げ馬神事）", "bens": ["勝運", "厄除け"], "num": "例年初詣約40万人"}, {"name": "宇佐神宮", "pref": "大分県", "city": "宇佐市", "basis": "八幡大神・比売大神・神功皇后", "bens": ["勝運", "厄除け", "安産"], "num": "例年初詣約40万人"}, {"name": "宇都宮二荒山神社", "pref": "栃木県", "city": "宇都宮市", "basis": "豊城入彦命", "bens": ["家内安全", "厄除け"], "num": "例年初詣約35万人（正月三が日）"}, {"name": "富士山本宮浅間大社", "pref": "静岡県", "city": "富士宮市", "basis": "木花之佐久夜毘売命", "bens": ["安産", "縁結び", "火防"], "num": "例年三が日約34万人（公式案内）"}, {"name": "真清田神社", "pref": "愛知県", "city": "", "basis": "天火明命", "bens": ["家内安全", "商売繁盛"], "num": "例年初詣約32万人"}, {"name": "熊野本宮大社", "pref": "和歌山県", "city": "田辺市", "basis": "熊野信仰（よみがえり）", "bens": ["厄除け", "健康長寿", "縁結び"], "num": "約30万5千人（2026年・正月三が日、各社寺による概数）"}, {"name": "湯島天満宮", "pref": "東京都", "city": "文京区", "basis": "菅原道真公", "bens": ["学業成就", "合格祈願"], "num": "例年初詣約30万人"}, {"name": "照国神社", "pref": "鹿児島県", "city": "", "basis": "島津斉彬公", "bens": ["開運", "学業成就"], "num": "例年初詣約30万人"}, {"name": "神田明神", "pref": "東京都", "city": "千代田区", "basis": "大国主命・少名毘古那命", "bens": ["商売繁盛", "縁結び", "厄除け"], "num": "例年初詣約30万人"}, {"name": "千代保稲荷神社", "pref": "岐阜県", "city": "海津市", "basis": "お稲荷さま（おちょぼさん）", "bens": ["商売繁盛", "金運"], "num": "例年初詣約28万人"}, {"name": "南宮大社", "pref": "岐阜県", "city": "", "basis": "金山彦命（鉱山・金属の守り）", "bens": ["商売繁盛", "金運"], "num": "例年初詣約27万人（過去3年平均）"}, {"name": "松尾大社", "pref": "京都府", "city": "京都市", "basis": "大山咋神・市杵島姫命（酒造の守り）", "bens": ["商売繁盛", "家内安全"], "num": "約25万人（2009年・正月三が日）"}, {"name": "富山縣護國神社", "pref": "富山県", "city": "", "basis": "英霊を祀る社（ご利益の欄は設けていません）", "bens": [], "num": "25万人見込み（2026年・12月31日〜1月3日）"}, {"name": "駒井日枝神社", "pref": "東京都", "city": "狛江市", "basis": "大山咋神", "bens": ["厄除け", "家内安全"], "num": "例年初詣約25万人"}, {"name": "宮崎神宮", "pref": "宮崎県", "city": "宮崎市", "basis": "神武天皇", "bens": ["開運", "家内安全"], "num": "例年初詣約25万人"}, {"name": "日枝神社", "pref": "富山県", "city": "", "basis": "大山咋神", "bens": ["厄除け", "商売繁盛"], "num": "25万人見込み（2026年・12月31日〜1月3日）"}, {"name": "熊野速玉大社", "pref": "和歌山県", "city": "新宮市", "basis": "熊野信仰（よみがえり）", "bens": ["厄除け", "健康長寿", "縁結び"], "num": "約25万人（2026年・正月三が日、各社寺による概数）"}, {"name": "盛岡八幡宮", "pref": "岩手県", "city": "", "basis": "応神天皇", "bens": ["勝運", "厄除け"], "num": "例年初詣約24.5万人"}, {"name": "津島神社", "pref": "愛知県", "city": "津島市", "basis": "建速須佐之男命（天王信仰）", "bens": ["厄除け", "疫病退散"], "num": "例年初詣約24.5万人"}, {"name": "彌彦神社", "pref": "新潟県", "city": "", "basis": "天香山命", "bens": ["開運", "家内安全"], "num": "例年約24万人（初詣）"}, {"name": "高瀬神社", "pref": "富山県", "city": "南砺市", "basis": "大国主命（なでうさぎ）", "bens": ["縁結び", "家内安全"], "num": "20万人見込み（2026年・12月31日〜1月3日）"}, {"name": "開成山大神宮", "pref": "福島県", "city": "", "basis": "天照大御神・豊受大御神", "bens": ["開運", "家内安全"], "num": "例年初詣約20万人"}, {"name": "氣多神社", "pref": "石川県", "city": "羽咋郡志賀町", "basis": "大国主命", "bens": ["縁結び", "家内安全"], "num": "例年初詣約20万人"}, {"name": "諏訪大社上社本宮", "pref": "長野県", "city": "諏訪市", "basis": "建御名方神", "bens": ["勝運", "五穀豊穣"], "num": "例年初詣約20万人"}, {"name": "砥鹿神社", "pref": "愛知県", "city": "", "basis": "大己貴命", "bens": ["交通安全", "家内安全"], "num": "例年初詣約20万人"}, {"name": "多田神社", "pref": "兵庫県", "city": "", "basis": "源満仲公ら多田源氏", "bens": ["勝運", "厄除け"], "num": "例年初詣約20万人"}, {"name": "賀茂御祖神社（下鴨神社）", "pref": "京都府", "city": "京都市", "basis": "玉依比売命", "bens": ["縁結び", "安産"], "num": "約20万人（2009年・正月三が日）"}, {"name": "愛媛県護国神社", "pref": "愛媛県", "city": "松山市", "basis": "英霊を祀る社（ご利益の欄は設けていません）", "bens": [], "num": "約19万人見込み（2026年・正月三が日）"}, {"name": "潮江天満宮", "pref": "高知県", "city": "高知市", "basis": "菅原道真公", "bens": ["学業成就", "合格祈願"], "num": "約19万人見込み（2026年・正月三が日、例年並み）"}, {"name": "越中総鎮守射水神社", "pref": "富山県", "city": "高岡市", "basis": "瓊瓊杵尊", "bens": ["家内安全", "商売繁盛"], "num": "17万人見込み（2026年・12月31日〜1月3日）"}, {"name": "赤穂大石神社", "pref": "兵庫県", "city": "", "basis": "大石内蔵助ら四十七義士", "bens": ["願望成就", "勝運"], "num": "例年初詣約17万人"}, {"name": "善知鳥神社", "pref": "青森県", "city": "", "basis": "宗像三女神", "bens": ["家内安全", "交通安全"], "num": "例年初詣約16万人"}, {"name": "青島神社", "pref": "宮崎県", "city": "宮崎市", "basis": "彦火火出見命・豊玉姫命", "bens": ["縁結び", "安産"], "num": "例年初詣約16万人"}, {"name": "博多總鎮守櫛田神社", "pref": "福岡県", "city": "福岡市博多区", "basis": "大幡主命・天照大御神・須佐之男命", "bens": ["商売繁盛", "健康長寿"], "num": "15万人以上見込み（2026年・三が日）"}, {"name": "鹿児島神宮", "pref": "鹿児島県", "city": "霧島市", "basis": "彦火火出見尊・豊玉比売命", "bens": ["安産", "家内安全"], "num": "15万人見込み（2026年・三が日）"}, {"name": "新潟県護国神社", "pref": "新潟県", "city": "新潟市中央区", "basis": "英霊を祀る社（ご利益の欄は設けていません）", "bens": [], "num": "例年約15万人（初詣）"}, {"name": "大宮八幡宮", "pref": "東京都", "city": "杉並区", "basis": "八幡さま", "bens": ["勝運", "厄除け", "安産"], "num": "例年初詣約15万人"}, {"name": "二見興玉神社", "pref": "三重県", "city": "伊勢市", "basis": "猿田彦大神・宇迦御魂大神（夫婦岩）", "bens": ["縁結び", "交通安全"], "num": "例年初詣約15万人"}, {"name": "近江神宮", "pref": "滋賀県", "city": "大津市", "basis": "天智天皇（漏刻）", "bens": ["学業成就", "開運"], "num": "例年初詣約15万人"}, {"name": "鵜戸神宮", "pref": "宮崎県", "city": "日南市", "basis": "鵜葺草葺不合命", "bens": ["安産", "縁結び"], "num": "例年初詣約15万人"}, {"name": "大麻比古神社", "pref": "徳島県", "city": "鳴門市", "basis": "大麻比古神・猿田彦神", "bens": ["交通安全", "厄除け", "安産"], "num": "例年初詣約15万人（正月三が日）"}, {"name": "諏訪大社下社秋宮", "pref": "長野県", "city": "諏訪郡下諏訪町", "basis": "建御名方神・八坂刀売神", "bens": ["勝運", "五穀豊穣"], "num": "例年初詣約14.6万人"}, {"name": "枚岡神社", "pref": "大阪府", "city": "", "basis": "天児屋根命・比売御神", "bens": ["家内安全", "開運"], "num": "例年初詣約13万人"}, {"name": "高良大社", "pref": "福岡県", "city": "久留米市", "basis": "高良玉垂命・八幡大神・住吉大神", "bens": ["厄除け", "家内安全"], "num": "例年初詣約13万人"}, {"name": "石清水八幡宮", "pref": "京都府", "city": "", "basis": "八幡大神", "bens": ["厄除け", "勝運"], "num": "約12.5万人（2009年・正月三が日）"}, {"name": "枚聞神社", "pref": "鹿児島県", "city": "指宿市", "basis": "大日孁貴命（開聞岳）", "bens": ["交通安全", "開運"], "num": "12万人見込み（2026年・三が日）"}, {"name": "伊佐須美神社", "pref": "福島県", "city": "", "basis": "伊弉諾尊・伊弉冉尊ら", "bens": ["家内安全", "商売繁盛"], "num": "例年初詣約12万人"}, {"name": "城南宮", "pref": "京都府", "city": "京都市", "basis": "国常立尊ら（方除の大社）", "bens": ["交通安全", "厄除け", "方除け"], "num": "約10万人（2009年・正月三が日）"}, {"name": "長岡天満宮", "pref": "京都府", "city": "", "basis": "菅原道真公", "bens": ["学業成就", "合格祈願"], "num": "約10万人（2009年・正月三が日）"}, {"name": "蒼柴神社", "pref": "新潟県", "city": "長岡市", "basis": "大国主命・少名毘古那神", "bens": ["家内安全", "開運"], "num": "例年約10万人（初詣）"}, {"name": "櫛引八幡宮", "pref": "青森県", "city": "八戸市", "basis": "応神天皇・神功皇后", "bens": ["勝運", "安産"], "num": "例年初詣約10万人"}, {"name": "太平山三吉神社", "pref": "秋田県", "city": "", "basis": "三吉霊神", "bens": ["勝運", "厄除け"], "num": "例年初詣約10万人"}, {"name": "山形県護国神社", "pref": "山形県", "city": "山形市", "basis": "英霊を祀る社（ご利益の欄は設けていません）", "bens": [], "num": "例年初詣約10万人"}, {"name": "安宅住吉神社", "pref": "石川県", "city": "", "basis": "住吉三神", "bens": ["交通安全", "厄除け"], "num": "例年初詣約10万人"}, {"name": "氣比神宮", "pref": "福井県", "city": "敦賀市", "basis": "伊奢沙別命（御食津大神）", "bens": ["交通安全", "厄除け"], "num": "例年初詣約10万人"}, {"name": "剣神社", "pref": "福井県", "city": "丹生郡越前町", "basis": "素盞嗚尊", "bens": ["勝運", "厄除け"], "num": "例年初詣約10万人"}, {"name": "靖国神社", "pref": "東京都", "city": "千代田区", "basis": "英霊を祀る社（ご利益の欄は設けていません）", "bens": [], "num": "例年初詣約10万人（内苑のみ）"}, {"name": "鷲神社", "pref": "東京都", "city": "台東区", "basis": "天日鷲命・日本武尊（酉の市）", "bens": ["商売繁盛", "開運"], "num": "例年初詣約10万人"}, {"name": "北口本宮冨士浅間神社", "pref": "山梨県", "city": "富士吉田市", "basis": "木花之佐久夜毘売命", "bens": ["安産", "縁結び", "火防"], "num": "例年初詣約10万人"}, {"name": "久能山東照宮", "pref": "静岡県", "city": "静岡市", "basis": "徳川家康公", "bens": ["勝運", "出世"], "num": "例年初詣約10万人"}, {"name": "來宮神社", "pref": "静岡県", "city": "熱海市", "basis": "大己貴命・五十猛命・日本武尊", "bens": ["健康長寿", "縁結び"], "num": "例年初詣約10万人"}, {"name": "日吉大社", "pref": "滋賀県", "city": "大津市", "basis": "大山咋神・大国主神", "bens": ["厄除け", "商売繁盛", "縁結び"], "num": "例年初詣約10万人"}, {"name": "柞原八幡宮", "pref": "大分県", "city": "大分市", "basis": "八幡さま", "bens": ["勝運", "厄除け", "安産"], "num": "例年初詣約10万人"}, {"name": "熊野大社", "pref": "山形県", "city": "", "basis": "伊邪那美命（東北のお伊勢さま）", "bens": ["縁結び", "厄除け"], "num": "例年初詣約10万人"}, {"name": "熊野那智大社", "pref": "和歌山県", "city": "那智勝浦町", "basis": "熊野信仰（よみがえり）", "bens": ["厄除け", "健康長寿", "縁結び"], "num": "約9万6千人（2026年・正月三が日、各社寺による概数）"}, {"name": "穂高神社", "pref": "長野県", "city": "安曇野市", "basis": "穂高見命（海陸交通守護）", "bens": ["交通安全", "家内安全"], "num": "例年初詣約9万人"}, {"name": "大崎八幡宮", "pref": "宮城県", "city": "仙台市青葉区", "basis": "応神天皇・神功皇后・仲哀天皇", "bens": ["勝運", "安産"], "num": "例年初詣約8万人"}, {"name": "橘神社", "pref": "長崎県", "city": "", "basis": "橘中佐命", "bens": ["家内安全", "開運"], "num": "例年初詣約8万人"}, {"name": "賀茂別雷神社（上賀茂神社）", "pref": "京都府", "city": "京都市", "basis": "賀茂別雷大神", "bens": ["厄除け", "開運"], "num": "約8万人（2009年・正月三が日）"}, {"name": "一之宮貫前神社", "pref": "群馬県", "city": "富岡市", "basis": "経津主神・姫大神", "bens": ["縁結び", "安産", "開運"], "num": "例年初詣約8万人"}, {"name": "麻賀多神社", "pref": "千葉県", "city": "佐倉市", "basis": "稚産霊命", "bens": ["家内安全", "開運"], "num": "例年三が日約7万人"}, {"name": "岩木山神社", "pref": "青森県", "city": "弘前市", "basis": "顕国魂神（岩木山）", "bens": ["家内安全", "五穀豊穣"], "num": "例年初詣約7万人"}, {"name": "大浦諏訪神社", "pref": "長崎県", "city": "長崎市", "basis": "建御名方神", "bens": ["厄除け", "家内安全"], "num": "例年初詣約7万人"}, {"name": "上杉神社", "pref": "山形県", "city": "", "basis": "上杉謙信公", "bens": ["学業成就", "勝運"], "num": "例年初詣約5万人"}, {"name": "東京大神宮", "pref": "東京都", "city": "千代田区", "basis": "天照大御神・豊受大神（東京のお伊勢さま）", "bens": ["縁結び"], "num": "例年初詣約5万人"}, {"name": "高千穂神社", "pref": "宮崎県", "city": "", "basis": "高千穂皇神", "bens": ["縁結び", "厄除け"], "num": "例年初詣約5万人"}, {"name": "宇倍神社", "pref": "鳥取県", "city": "鳥取市", "basis": "武内宿禰命", "bens": ["健康長寿", "商売繁盛", "厄除け"], "num": "約5万人見込み（2026年・正月三が日）"}, {"name": "吉備津神社", "pref": "岡山県", "city": "岡山市", "basis": "大吉備津彦命", "bens": ["厄除け", "縁結び", "安産"], "num": "例年初詣約5万人"}, {"name": "秋田県護国神社", "pref": "秋田県", "city": "", "basis": "英霊を祀る社（ご利益の欄は設けていません）", "bens": [], "num": "例年初詣約4万人"}, {"name": "宮古神社", "pref": "沖縄県", "city": "宮古島市", "basis": "熊野三神", "bens": ["家内安全", "交通安全"], "num": "例年約3万人（初詣）"}, {"name": "八海山尊神社", "pref": "新潟県", "city": "", "basis": "", "bens": [], "num": "例年約2万人（初詣）"}, {"name": "三条八幡宮", "pref": "新潟県", "city": "三条市", "basis": "八幡さま", "bens": ["勝運", "厄除け", "安産"], "num": "例年約1万人（初詣）"}, {"name": "春日山神社", "pref": "新潟県", "city": "", "basis": "上杉謙信公", "bens": ["学業成就", "勝運"], "num": "例年約7,000人（初詣）"}, {"name": "宝徳山稲荷大社", "pref": "新潟県", "city": "長岡市", "basis": "お稲荷さま", "bens": ["商売繁盛", "金運"], "num": "例年約3万5,000人（初詣）"}, {"name": "金峯神社", "pref": "新潟県", "city": "", "basis": "金山彦命", "bens": ["金運", "商売繁盛"], "num": "例年約1万5,000人（初詣）"}];
+var QUESTIONS=[
+ {q:"いま一番願いたいことは？",key:"ben",choices:["縁結び", "商売繁盛", "学業成就", "厄除け", "安産", "交通安全", "家内安全", "勝運", "開運", "金運", "健康長寿"]},
+ {q:"参拝したいエリアは？",key:"region",choices:["北海道・東北","関東","中部","近畿","中国・四国","九州・沖縄","どこでもよい"]},
+ {q:"人出の雰囲気は？",key:"crowd",choices:["賑わっている大きな神社がよい","静かに参拝したい","どちらでもよい"]},
+ {q:"もうひとつ、添えたい願いは？",key:"ben2",choices:["縁結び", "商売繁盛", "学業成就", "厄除け", "安産", "交通安全", "家内安全", "勝運", "開運", "金運", "健康長寿", "特になし"]}
+];
+var REGION={"北海道・東北":["北海道","青森県","岩手県","宮城県","秋田県","山形県","福島県"],
+"関東":["茨城県","栃木県","群馬県","埼玉県","千葉県","東京都","神奈川県"],
+"中部":["新潟県","富山県","石川県","福井県","山梨県","長野県","岐阜県","静岡県","愛知県"],
+"近畿":["三重県","滋賀県","京都府","大阪府","兵庫県","奈良県","和歌山県"],
+"中国・四国":["鳥取県","島根県","岡山県","広島県","山口県","徳島県","香川県","愛媛県","高知県"],
+"九州・沖縄":["福岡県","佐賀県","長崎県","熊本県","大分県","宮崎県","鹿児島県","沖縄県"]};
+var answers={},step=0;
+function crowdNum(s){var m=/約?([0-9,]+)万人/.exec(s.num||"");
+ return m?Number(m[1].replace(/,/g,"")):null;}
+function renderQ(){
+ var box=document.getElementById("quiz");
+ if(step>=QUESTIONS.length){box.innerHTML="";showResult();return;}
+ var q=QUESTIONS[step];
+ box.innerHTML="<p><strong>Q"+(step+1)+". "+q.q+"</strong></p>"+
+  q.choices.map(function(c,i){
+   return '<button type="button" class="choice" data-i="'+i+'">'+c+"</button>";}).join("");
+ box.querySelectorAll(".choice").forEach(function(b){
+  b.addEventListener("click",function(){
+   answers[q.key]=q.choices[Number(b.dataset.i)];step++;renderQ();});
+ });
+}
+function score(s){
+ var sc=0,why=[];
+ if(s.bens.indexOf(answers.ben)>=0){sc+=50;why.push("ご利益「"+answers.ben+"」");}
+ if(answers.ben2&&answers.ben2!=="特になし"&&s.bens.indexOf(answers.ben2)>=0){
+  sc+=25;why.push("ご利益「"+answers.ben2+"」");}
+ if(answers.region&&answers.region!=="どこでもよい"&&REGION[answers.region].indexOf(s.pref)>=0){
+  sc+=20;why.push(answers.region+"エリア");}
+ var n=crowdNum(s);
+ if(n!==null){
+  if(answers.crowd==="賑わっている大きな神社がよい"&&n>=50){sc+=10;why.push("初詣の人出が多い");}
+  if(answers.crowd==="静かに参拝したい"&&n<50){sc+=10;why.push("比較的静かに参拝できる規模");}
+ }
+ return{sc:sc,why:why};
+}
+function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function showResult(){
+ var ranked=SHRINES.map(function(s){var r=score(s);return{s:s,sc:r.sc,why:r.why};})
+  .sort(function(a,b){return b.sc-a.sc;}).slice(0,3);
+ var html="<h2>あなたにおすすめの神社</h2>";
+ ranked.forEach(function(r,i){
+  var s=r.s;
+  html+='<div class="shrine"><h3>'+(i+1)+"位："+esc(s.name)+"</h3>"+
+   "<p>"+esc(s.pref)+(s.city?"・"+esc(s.city):"")+"</p>"+
+   (s.basis?"<p>祭神："+esc(s.basis)+"</p>":"")+
+   "<p>ご利益："+s.bens.map(function(b){return '<span class="ben">'+esc(b)+"</span>";}).join("")+"</p>"+
+   (s.num?"<p class='note'>初詣参拝者数（公表値）："+esc(s.num)+"</p>":"")+
+   (r.why.length?"<p class='note'>おすすめ理由："+r.why.join("／")+"</p>":"")+
+   '<p><a href="shrine.html?q='+encodeURIComponent(s.name)+'">神社神名録で'+esc(s.name)+"を見る</a></p></div>";
+ });
+ html+='<p class="note">出典：神社神名録（初詣特集の実データ129社）。祭神・ご利益・参拝者数はデータにある分だけを表示しています。</p>';
+ html+='<p><button type="button" id="again">もう一度診断する</button></p>';
+ document.getElementById("result").innerHTML=html;
+ document.getElementById("again").addEventListener("click",function(){
+  answers={};step=0;document.getElementById("result").innerHTML="";renderQ();});
+}
+renderQ();
+</script>
+<div class="card"><h2>関連ツール</h2><div class="links"><a href="shrine-shindan.html">神社診断</a><a href="powerspot.html">県別パワースポット</a><a href="shrine.html">神社神名録</a><a href="hatsumode.html">初詣特集</a><a href="library.html">神名録出典書庫</a><a href="../uranai/yakudoshi.html">厄年早見表</a><a href="../uranai/wareki.html">和暦西暦変換</a></div></div>
+</div>
+<footer>
+<p>著作権は andy に帰属します。無断転載を禁止します（リンクは自由です）。iframe等による埋め込み表示は、埋め込み先できちんと動作するか確認したうえで自由です（動作は保証しません）。プログラムの複製・転用も禁止します。｜© 2026-2027 andy</p>
+<p>制作：andy × 熊八 🐾</p>
+<p><a href="https://yorozu-dougubako.com/privacy.html">プライバシーポリシー</a>　<a href="https://yorozu-dougubako.com/about.html">運営者情報</a></p>
+</footer>
+<!-- yd-all-tools --><script src="https://yorozu-dougubako.com/all-tools.js?v=581a9590bd" defer></script>
+</body>
+</html>
