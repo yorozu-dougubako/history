@@ -2927,20 +2927,18 @@ function scrollReaderTo(box,el){
 }
 const shelfShows={};
 const shelfRestores={};
-/* リロード時に元の位置へ戻す: ページのスクロール位置・開いていた詳細と本文・本文内の位置を
-   sessionStorageに保存し、再読み込み後に復元する(タブを閉じたら消える)。 */
+/* リロード復元: 開いていた詳細と本文・本文内の位置をsessionStorageに保存し、
+   再読み込み後に復元する(タブを閉じたら消える)。
+   ページのスクロール位置は全ページ共通ローダー(all-tools.js)の同じ構造で戻す。 */
 const STATE_KEY="library-view-state";
-let viewState={y:0,shelves:{}};
-try{const saved=sessionStorage.getItem(STATE_KEY);if(saved)viewState=JSON.parse(saved);}catch(e){}
+let viewState={shelves:{}};
+try{const saved=sessionStorage.getItem(STATE_KEY);if(saved){const parsed=JSON.parse(saved);if(parsed&&parsed.shelves)viewState={shelves:parsed.shelves};}}catch(e){}
 let saveTimer=null;
 function saveViewState(){
- viewState.y=window.scrollY;
  try{sessionStorage.setItem(STATE_KEY,JSON.stringify(viewState));}catch(e){}
 }
 function saveViewStateSoon(){if(saveTimer)return;saveTimer=setTimeout(()=>{saveTimer=null;saveViewState();},200);}
-window.addEventListener("scroll",saveViewStateSoon,{passive:true});
 window.addEventListener("pagehide",saveViewState);
-if("scrollRestoration" in history)history.scrollRestoration="manual";
 const YEAR_SHORT={"伝承上1222年頃編纂／鈔訳1877年":"鈔訳1877年","伝承上は古代／写本確認1775年・成立年推定":"写本1775年","平安初期頃・推定":"平安初期頃","伝承上は古代／写本発見1973年・成立年推定":"写本発見1973年","伝承上は古代／筆写1949年頃":"筆写1949年頃","伝承上は古代／発見公表1883年・成立は幕末頃推定":"幕末頃・推定","伝承上は寛政期／発見主張1948年":"発見主張1948年","伝承上は平安期／成立年推定":"平安期・推定","伝承上は古代／写本は幕末〜明治初期":"写本は幕末〜明治初期","伝承上は古代／成立年推定":"成立年推定"};
 function spineHTML(b,small){
  const title=b.name;
@@ -3015,13 +3013,12 @@ const showBook=shelf("spines","bookdetail",BOOKS);
 shelf("spines2","bookdetail2",BOOKS2);
 shelf("spines3","bookdetail3",BOOKS3);
 shelf("spines4","bookdetail4",BOOKS4);
-/* リロード復元: 開いていた詳細・本文を戻してからページ位置を合わせる */
+/* リロード復元: 開いていた詳細・本文を戻す(ページ位置は共通ローダーが戻す) */
 (async()=>{
  if(new URLSearchParams(location.search).get("book")==="fudoki")return;
  const entries=Object.entries(viewState.shelves||{});
- if(!entries.length&&!viewState.y)return;
+ if(!entries.length)return;
  for(const [detailId,st] of entries){if(st&&st.book&&shelfRestores[detailId])await shelfRestores[detailId](st);}
- if(viewState.y)window.scrollTo(0,viewState.y);
 })();
 /* 神社神名録の風土記チップからの着地：?book=fudoki&from=常陸国風土記 */
 (function(){
